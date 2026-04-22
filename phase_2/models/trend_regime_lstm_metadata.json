@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-03-11 19:02:15",
+  "feature_cols": [
+    "rate_of_change",
+    "close_normalized",
+    "return_skewness_30d",
+    "momentum_50d"
+  ],
+  "selected_feature_payload": {
+    "features": [
+      "rate_of_change",
+      "close_normalized",
+      "return_skewness_30d",
+      "momentum_50d"
+    ],
+    "selection_method": "mutual_information + correlation_threshold_0.9",
+    "num_candidates": 9,
+    "mi_scores": {
+      "rate_of_change": 0.2589868691592043,
+      "close_normalized": 0.07670804858596147,
+      "return_skewness_30d": 0.06398409617012701,
+      "momentum_50d": 0.051428802318827405
+    }
+  },
+  "seq_len": 60,
+  "num_classes": 5,
+  "state_names": [
+    "strong_bear",
+    "weak_bear",
+    "sideways",
+    "weak_bull",
+    "strong_bull"
+  ],
+  "class_weights": {
+    "strong_bear": 1.0887397527694702,
+    "weak_bear": 0.5927730202674866,
+    "sideways": 0.7468030452728271,
+    "weak_bull": 1.2436115741729736,
+    "strong_bull": 3.9782016277313232
+  },
+  "standardizer_mean": {
+    "rate_of_change": 3208.5335710587915,
+    "close_normalized": 0.1138803197444126,
+    "return_skewness_30d": -0.03023684338262205,
+    "momentum_50d": 0.31832222755912853
+  },
+  "standardizer_std": {
+    "rate_of_change": 10332.880947945107,
+    "close_normalized": 1.552719450151162,
+    "return_skewness_30d": 0.9312545752620408,
+    "momentum_50d": 1.2857133878495686
+  },
+  "training_args": {
+    "epochs": 100,
+    "batch_size": 32,
+    "learning_rate": 0.0005,
+    "patience": 10,
+    "seed": 42
+  },
+  "sequence_counts": {
+    "train": 7300,
+    "val": 3305,
+    "test": 3601,
+    "holdout": 3563
+  },
+  "best_epoch": 24,
+  "best_val_accuracy": 0.3328290468986384
+}

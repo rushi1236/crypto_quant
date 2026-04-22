@@ -1,0 +1,113 @@
+[2026-03-11 20:08:11,097] INFO: ================================================================================
+[2026-03-11 20:08:11,097] INFO: CROSS REGIME GNN TRAINING
+[2026-03-11 20:08:11,097] INFO: ================================================================================
+[2026-03-11 20:08:11,098] INFO: Device: cpu
+[2026-03-11 20:08:11,098] INFO: Loaded selected cross features: ['rolling_correlation_to_btc_30d', 'rolling_beta_to_btc_60d', 'correlation_change_7d', 'average_pairwise_correlation']
+[2026-03-11 20:08:11,142] INFO: Loaded train_features_2020_2022.parquet: 10700 rows x 57 columns
+[2026-03-11 20:08:11,158] INFO: Loaded val_features_2023.parquet: 4631 rows x 57 columns
+[2026-03-11 20:08:11,174] INFO: Loaded test_features_2024.parquet: 4758 rows x 57 columns
+[2026-03-11 20:08:11,191] INFO: Loaded holdout_features_2025.parquet: 4720 rows x 57 columns
+[2026-03-11 20:08:14,744] INFO: train graphs: 1037 samples, nodes=13, input_dim=4, mean_active_nodes=7.73
+[2026-03-11 20:08:16,286] INFO: val graphs: 365 samples, nodes=13, input_dim=4, mean_active_nodes=11.37
+[2026-03-11 20:08:17,955] INFO: test graphs: 366 samples, nodes=13, input_dim=4, mean_active_nodes=13.00
+[2026-03-11 20:08:19,536] INFO: holdout graphs: 363 samples, nodes=13, input_dim=4, mean_active_nodes=13.00
+[2026-03-11 20:08:19,537] INFO: Class weights: {'divergent': 1.3244, 'neutral': 0.6818, 'convergent': 1.285}
+[2026-03-11 20:08:21,192] INFO: Epoch 001 | train_loss=1.0197 train_acc=0.6066 | val_loss=0.9500 val_acc=0.6685
+[2026-03-11 20:08:21,194] INFO: Saved improved checkpoint to /tmp/cross_regime_gnn_smoke.pt
+[2026-03-11 20:08:21,315] INFO: Epoch 002 | train_loss=0.5839 train_acc=0.6876 | val_loss=0.5482 val_acc=0.8877
+[2026-03-11 20:08:21,316] INFO: Saved improved checkpoint to /tmp/cross_regime_gnn_smoke.pt
+[2026-03-11 20:08:21,484] INFO: Saved /tmp/cross_regime_gnn_smoke_metadata.json
+[2026-03-11 20:08:21,584] INFO: Saved /tmp/cross_regime_gnn_smoke_report.md
+[2026-03-11 20:08:21,585] INFO: Best validation accuracy: 0.8877 at epoch 2
+[2026-03-11 20:08:21,585] INFO: Test accuracy: 0.8279
+[2026-03-11 20:08:21,585] INFO: Holdout accuracy: 0.8595
+[2026-03-11 20:08:21,585] INFO: ================================================================================
+[2026-03-11 20:08:21,585] INFO: CROSS REGIME TRAINING COMPLETE
+[2026-03-11 20:08:21,585] INFO: ================================================================================
+[2026-03-11 20:08:50,752] INFO: ================================================================================
+[2026-03-11 20:08:50,753] INFO: CROSS REGIME GNN TRAINING
+[2026-03-11 20:08:50,753] INFO: ================================================================================
+[2026-03-11 20:08:50,753] INFO: Device: cpu
+[2026-03-11 20:08:50,753] INFO: Loaded selected cross features: ['rolling_correlation_to_btc_30d', 'rolling_beta_to_btc_60d', 'correlation_change_7d', 'average_pairwise_correlation']
+[2026-03-11 20:08:50,791] INFO: Loaded train_features_2020_2022.parquet: 10700 rows x 57 columns
+[2026-03-11 20:08:50,806] INFO: Loaded val_features_2023.parquet: 4631 rows x 57 columns
+[2026-03-11 20:08:50,821] INFO: Loaded test_features_2024.parquet: 4758 rows x 57 columns
+[2026-03-11 20:08:50,835] INFO: Loaded holdout_features_2025.parquet: 4720 rows x 57 columns
+[2026-03-11 20:08:54,353] INFO: train graphs: 1037 samples, nodes=13, input_dim=4, mean_active_nodes=7.73
+[2026-03-11 20:08:55,809] INFO: val graphs: 365 samples, nodes=13, input_dim=4, mean_active_nodes=11.37
+[2026-03-11 20:08:57,337] INFO: test graphs: 366 samples, nodes=13, input_dim=4, mean_active_nodes=13.00
+[2026-03-11 20:08:58,923] INFO: holdout graphs: 363 samples, nodes=13, input_dim=4, mean_active_nodes=13.00
+[2026-03-11 20:08:58,924] INFO: Class weights: {'divergent': 1.3244, 'neutral': 0.6818, 'convergent': 1.285}
+[2026-03-11 20:09:00,050] INFO: Epoch 001 | train_loss=1.0197 train_acc=0.6066 | val_loss=0.9500 val_acc=0.6685
+[2026-03-11 20:09:00,051] INFO: Saved improved checkpoint to /tmp/cross_regime_gnn_smoke.pt
+[2026-03-11 20:09:00,195] INFO: Epoch 002 | train_loss=0.5839 train_acc=0.6876 | val_loss=0.5482 val_acc=0.8877
+[2026-03-11 20:09:00,196] INFO: Saved improved checkpoint to /tmp/cross_regime_gnn_smoke.pt
+[2026-03-11 20:09:00,335] INFO: Saved /tmp/cross_regime_gnn_smoke_metadata.json
+[2026-03-11 20:09:00,424] INFO: Saved /tmp/cross_regime_gnn_smoke_report.md
+[2026-03-11 20:09:00,424] INFO: Best validation accuracy: 0.8877 at epoch 2
+[2026-03-11 20:09:00,424] INFO: Test accuracy: 0.8279
+[2026-03-11 20:09:00,425] INFO: Holdout accuracy: 0.8595
+[2026-03-11 20:09:00,425] INFO: ================================================================================
+[2026-03-11 20:09:00,425] INFO: CROSS REGIME TRAINING COMPLETE
+[2026-03-11 20:09:00,425] INFO: ================================================================================
+[2026-03-11 20:09:08,235] INFO: ================================================================================
+[2026-03-11 20:09:08,235] INFO: CROSS REGIME GNN TRAINING
+[2026-03-11 20:09:08,235] INFO: ================================================================================
+[2026-03-11 20:09:08,235] INFO: Device: cpu
+[2026-03-11 20:09:08,236] INFO: Loaded selected cross features: ['rolling_correlation_to_btc_30d', 'rolling_beta_to_btc_60d', 'correlation_change_7d', 'average_pairwise_correlation']
+[2026-03-11 20:09:08,278] INFO: Loaded train_features_2020_2022.parquet: 10700 rows x 57 columns
+[2026-03-11 20:09:08,290] INFO: Loaded val_features_2023.parquet: 4631 rows x 57 columns
+[2026-03-11 20:09:08,305] INFO: Loaded test_features_2024.parquet: 4758 rows x 57 columns
+[2026-03-11 20:09:08,317] INFO: Loaded holdout_features_2025.parquet: 4720 rows x 57 columns
+[2026-03-11 20:09:11,832] INFO: train graphs: 1037 samples, nodes=13, input_dim=4, mean_active_nodes=7.73
+[2026-03-11 20:09:13,314] INFO: val graphs: 365 samples, nodes=13, input_dim=4, mean_active_nodes=11.37
+[2026-03-11 20:09:14,867] INFO: test graphs: 366 samples, nodes=13, input_dim=4, mean_active_nodes=13.00
+[2026-03-11 20:09:16,519] INFO: holdout graphs: 363 samples, nodes=13, input_dim=4, mean_active_nodes=13.00
+[2026-03-11 20:09:16,520] INFO: Class weights: {'divergent': 1.3244, 'neutral': 0.6818, 'convergent': 1.285}
+[2026-03-11 20:09:17,641] INFO: Epoch 001 | train_loss=1.0197 train_acc=0.6066 | val_loss=0.9500 val_acc=0.6685
+[2026-03-11 20:09:17,643] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:17,784] INFO: Epoch 002 | train_loss=0.5839 train_acc=0.6876 | val_loss=0.5482 val_acc=0.8877
+[2026-03-11 20:09:17,785] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:17,928] INFO: Epoch 003 | train_loss=0.3088 train_acc=0.8669 | val_loss=0.2941 val_acc=0.9205
+[2026-03-11 20:09:17,929] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:18,069] INFO: Epoch 004 | train_loss=0.2042 train_acc=0.9180 | val_loss=0.1914 val_acc=0.9616
+[2026-03-11 20:09:18,070] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:18,211] INFO: Epoch 005 | train_loss=0.1556 train_acc=0.9364 | val_loss=0.1604 val_acc=0.9534
+[2026-03-11 20:09:18,355] INFO: Epoch 006 | train_loss=0.1326 train_acc=0.9421 | val_loss=0.1266 val_acc=0.9699
+[2026-03-11 20:09:18,356] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:18,498] INFO: Epoch 007 | train_loss=0.1118 train_acc=0.9643 | val_loss=0.1622 val_acc=0.9397
+[2026-03-11 20:09:18,638] INFO: Epoch 008 | train_loss=0.1092 train_acc=0.9566 | val_loss=0.1046 val_acc=0.9671
+[2026-03-11 20:09:18,778] INFO: Epoch 009 | train_loss=0.0956 train_acc=0.9634 | val_loss=0.0919 val_acc=0.9699
+[2026-03-11 20:09:18,779] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:18,920] INFO: Epoch 010 | train_loss=0.0823 train_acc=0.9624 | val_loss=0.0939 val_acc=0.9671
+[2026-03-11 20:09:19,062] INFO: Epoch 011 | train_loss=0.0902 train_acc=0.9595 | val_loss=0.0790 val_acc=0.9726
+[2026-03-11 20:09:19,063] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:19,207] INFO: Epoch 012 | train_loss=0.0788 train_acc=0.9662 | val_loss=0.1185 val_acc=0.9589
+[2026-03-11 20:09:19,353] INFO: Epoch 013 | train_loss=0.0716 train_acc=0.9711 | val_loss=0.0901 val_acc=0.9616
+[2026-03-11 20:09:19,500] INFO: Epoch 014 | train_loss=0.0775 train_acc=0.9614 | val_loss=0.0822 val_acc=0.9671
+[2026-03-11 20:09:19,622] INFO: Epoch 015 | train_loss=0.0701 train_acc=0.9769 | val_loss=0.1058 val_acc=0.9589
+[2026-03-11 20:09:19,749] INFO: Epoch 016 | train_loss=0.0787 train_acc=0.9720 | val_loss=0.0749 val_acc=0.9699
+[2026-03-11 20:09:19,895] INFO: Epoch 017 | train_loss=0.0760 train_acc=0.9720 | val_loss=0.0818 val_acc=0.9699
+[2026-03-11 20:09:20,071] INFO: Epoch 018 | train_loss=0.0819 train_acc=0.9691 | val_loss=0.0825 val_acc=0.9644
+[2026-03-11 20:09:20,196] INFO: Epoch 019 | train_loss=0.0700 train_acc=0.9691 | val_loss=0.1580 val_acc=0.9260
+[2026-03-11 20:09:20,352] INFO: Epoch 020 | train_loss=0.0803 train_acc=0.9730 | val_loss=0.0649 val_acc=0.9781
+[2026-03-11 20:09:20,353] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/cross_regime_gnn.pt
+[2026-03-11 20:09:20,529] INFO: Epoch 021 | train_loss=0.0640 train_acc=0.9691 | val_loss=0.0597 val_acc=0.9753
+[2026-03-11 20:09:20,670] INFO: Epoch 022 | train_loss=0.0640 train_acc=0.9730 | val_loss=0.0550 val_acc=0.9753
+[2026-03-11 20:09:20,844] INFO: Epoch 023 | train_loss=0.0625 train_acc=0.9691 | val_loss=0.1749 val_acc=0.9205
+[2026-03-11 20:09:20,960] INFO: Epoch 024 | train_loss=0.0682 train_acc=0.9730 | val_loss=0.0918 val_acc=0.9616
+[2026-03-11 20:09:21,081] INFO: Epoch 025 | train_loss=0.0547 train_acc=0.9788 | val_loss=0.0598 val_acc=0.9753
+[2026-03-11 20:09:21,218] INFO: Epoch 026 | train_loss=0.0562 train_acc=0.9730 | val_loss=0.0674 val_acc=0.9726
+[2026-03-11 20:09:21,411] INFO: Epoch 027 | train_loss=0.0640 train_acc=0.9730 | val_loss=0.0745 val_acc=0.9699
+[2026-03-11 20:09:21,548] INFO: Epoch 028 | train_loss=0.0546 train_acc=0.9778 | val_loss=0.1284 val_acc=0.9507
+[2026-03-11 20:09:21,710] INFO: Epoch 029 | train_loss=0.0617 train_acc=0.9730 | val_loss=0.0829 val_acc=0.9671
+[2026-03-11 20:09:21,867] INFO: Epoch 030 | train_loss=0.0573 train_acc=0.9740 | val_loss=0.0541 val_acc=0.9753
+[2026-03-11 20:09:21,867] INFO: Early stopping triggered at epoch 30
+[2026-03-11 20:09:21,982] INFO: Saved /home/rushi/crypto/phase_2/models/cross_regime_gnn_metadata.json
+[2026-03-11 20:09:22,071] INFO: Saved /home/rushi/crypto/phase_2/reports/cross_regime_accuracy.md
+[2026-03-11 20:09:22,071] INFO: Best validation accuracy: 0.9781 at epoch 20
+[2026-03-11 20:09:22,071] INFO: Test accuracy: 0.9317
+[2026-03-11 20:09:22,071] INFO: Holdout accuracy: 0.8072
+[2026-03-11 20:09:22,071] INFO: ================================================================================
+[2026-03-11 20:09:22,071] INFO: CROSS REGIME TRAINING COMPLETE
+[2026-03-11 20:09:22,071] INFO: ================================================================================

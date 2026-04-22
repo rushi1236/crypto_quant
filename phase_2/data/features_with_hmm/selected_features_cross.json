@@ -1,0 +1,11 @@
+{
+  "features": [
+    "rolling_correlation_to_btc_30d",
+    "rolling_beta_to_btc_60d",
+    "correlation_change_7d",
+    "average_pairwise_correlation"
+  ],
+  "selection_method": "use_all_cross_asset_features",
+  "num_candidates": 4,
+  "note": "Cross-sectional features define the regime, no selection needed"
+}

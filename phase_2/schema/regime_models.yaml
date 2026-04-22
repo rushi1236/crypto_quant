@@ -1,0 +1,578 @@
+# ============================================================================
+# REGIME DETECTION MODELS SPECIFICATION
+# Phase 2: Three Regime Models (Vol, Trend, Cross-Sectional)
+# ============================================================================
+#
+# Purpose: Detect market-wide regime states to guide PPO meta-model allocation
+#
+# Models:
+#   1. Volatility Regime (LSTM) - Is vol expanding/contracting?
+#   2. Directional Regime (LSTM) - Is market trending/chopping?
+#   3. Cross-Sectional Regime (GNN) - Are assets converging/diverging?
+#
+# Approach: Path A (HMM → LSTM)
+#   - Use HMM to generate probabilistic regime labels from historical data
+#   - Train LSTM/GNN to predict those labels given features
+#   - LSTM learns regime structure, generalizes to new features
+#
+# ============================================================================
+
+regime_detection:
+  philosophy: "Market-wide states, not asset-specific. Daily frequency, not intraday."
+  training_approach: "HMM generates labels → LSTM/GNN learns to predict labels"
+  
+  data_splits:
+    train:
+      start: "2020-01-01"
+      end: "2022-12-31"
+      purpose: "Model fitting"
+    
+    validation:
+      start: "2023-01-01"
+      end: "2023-12-31"
+      purpose: "Hyperparameter tuning, early stopping"
+    
+    test:
+      start: "2024-01-01"
+      end: "2024-12-31"
+      purpose: "Out-of-sample evaluation (never seen during training)"
+    
+    holdout:
+      start: "2025-01-01"
+      end: "2025-12-31"
+      purpose: "Final validation (absolutely never seen)"
+
+# ============================================================================
+# MODEL 1: VOLATILITY REGIME DETECTOR (LSTM)
+# ============================================================================
+
+vol_regime_model:
+  name: "Volatility Regime LSTM"
+  
+  objective: "Classify market volatility into discrete states (low/med/high/spike)"
+  
+  regime_states:
+    num_states: 4
+    
+    definitions:
+      low_vol:
+        description: "Calm market, low uncertainty"
+        annualized_vol_range: "<30%"
+        typical_duration: "Weeks to months"
+      
+      med_vol:
+        description: "Normal crypto volatility"
+        annualized_vol_range: "30-60%"
+        typical_duration: "Most common state"
+      
+      high_vol:
+        description: "Elevated uncertainty, large moves"
+        annualized_vol_range: "60-100%"
+        typical_duration: "Days to weeks"
+      
+      spike:
+        description: "Extreme volatility, liquidation cascades"
+        annualized_vol_range: ">100%"
+        typical_duration: "Hours to days (transient)"
+  
+  label_generation:
+    method: "HMM (Hidden Markov Model)"
+    library: "hmmlearn"
+    
+    step_1_feature_extraction:
+      input: "Daily OHLCV for all 13 assets (2020-2022 train period)"
+      features:
+        - "realized_vol_20d (rolling 20d std of log returns)"
+        - "atr_14d (14-period Average True Range)"
+        - "parkinson_vol (high-low range estimator)"
+        - "vol_of_vol (rolling std of realized vol)"
+        - "returns_squared (GARCH-like input)"
+      output: "Feature matrix [T×5] where T = num_days × num_assets"
+    
+    step_2_hmm_fitting:
+      model_type: "GaussianHMM"
+      n_components: 4
+      covariance_type: "full"
+      n_iter: 100
+      
+      initialization:
+        method: "kmeans"
+        rationale: "Cluster features into 4 groups as starting point"
+      
+      convergence_criteria:
+        tolerance: 1e-4
+        max_iterations: 100
+      
+      output: "Trained HMM with:"
+        - "Emission probabilities: P(features | state)"
+        - "Transition matrix: P(state_t | state_{t-1})"
+    
+    step_3_viterbi_decoding:
+      algorithm: "Viterbi (finds most likely state sequence)"
+      input: "Feature matrix [T×5] + trained HMM"
+      output: "State sequence [T] with labels {0,1,2,3}"
+      
+      smoothing: "Built into Viterbi (considers state persistence)"
+    
+    step_4_label_mapping:
+      method: "Map HMM states to regime labels based on realized vol"
+      logic: |
+        For each HMM state (0,1,2,3):
+          - Calculate mean realized vol for days in that state
+          - Assign label: low_vol (lowest mean) → spike (highest mean)
+      
+      output: "Labeled dataset: [date, ticker, features, regime_label]"
+  
+  architecture:
+    type: "LSTM with Attention"
+    framework: "PyTorch"
+    
+    input:
+      shape: "[batch, 30, 5]"
+      description: "30-day lookback window, 5 vol features per day"
+      
+      features:
+        - "realized_vol_20d"
+        - "atr_14d"
+        - "parkinson_vol"
+        - "vol_of_vol"
+        - "returns_squared"
+    
+    layers:
+      - layer: "LSTM"
+        units: 64
+        return_sequences: true
+        dropout: 0.2
+      
+      - layer: "Attention"
+        description: "Shows which of 30 days mattered most"
+        mechanism: "Scaled dot-product attention"
+      
+      - layer: "LSTM"
+        units: 32
+        return_sequences: false
+        dropout: 0.2
+      
+      - layer: "Dense"
+        units: 16
+        activation: "relu"
+      
+      - layer: "Dropout"
+        rate: 0.3
+      
+      - layer: "Dense (output)"
+        units: 4
+        activation: "softmax"
+    
+    output:
+      shape: "[batch, 4]"
+      description: "[P(low_vol), P(med_vol), P(high_vol), P(spike)]"
+  
+  training:
+    loss: "categorical_crossentropy"
+    optimizer: "Adam"
+    learning_rate: 0.001
+    
+    epochs: 100
+    batch_size: 32
+    
+    early_stopping:
+      monitor: "val_accuracy"
+      patience: 10
+      restore_best_weights: true
+    
+    data_augmentation: "None (time series, can't shuffle)"
+    
+    class_weights:
+      method: "inverse_frequency"
+      rationale: "Spike regime is rare, upweight to prevent model ignoring it"
+  
+  validation:
+    primary_metric: "accuracy"
+    target: ">70% on validation set (2023)"
+    
+    secondary_metrics:
+      - "precision_per_class"
+      - "recall_per_class (especially for spike regime)"
+      - "confusion_matrix"
+      - "regime_transition_accuracy (did model predict regime change?)"
+    
+    interpretability:
+      attention_visualization: "Heatmap showing which of 30 days mattered"
+      regime_transition_matrix: "Compare predicted vs actual transitions"
+  
+  deployment:
+    inference_frequency: "Daily (after market close UTC)"
+    retraining_frequency: "Weekly (rolling 3-year window)"
+    
+    model_versioning:
+      format: "vol_regime_v{date}.pt"
+      example: "vol_regime_v2025-01-15.pt"
+
+# ============================================================================
+# MODEL 2: DIRECTIONAL REGIME DETECTOR (LSTM)
+# ============================================================================
+
+trend_regime_model:
+  name: "Directional Regime LSTM"
+  
+  objective: "Classify market direction into trend states (bull/bear/sideways)"
+  
+  regime_states:
+    num_states: 5
+    
+    definitions:
+      strong_bull:
+        description: "Clear uptrend, higher highs"
+        forward_30d_return: ">15%"
+        typical_duration: "Weeks to months"
+      
+      weak_bull:
+        description: "Grinding higher, choppy but net positive"
+        forward_30d_return: "5-15%"
+        typical_duration: "Weeks"
+      
+      sideways:
+        description: "Range-bound, mean-reverting"
+        forward_30d_return: "-5% to +5%"
+        typical_duration: "Weeks"
+      
+      weak_bear:
+        description: "Grinding lower, choppy but net negative"
+        forward_30d_return: "-15% to -5%"
+        typical_duration: "Weeks"
+      
+      strong_bear:
+        description: "Clear downtrend, lower lows"
+        forward_30d_return: "<-15%"
+        typical_duration: "Weeks to months"
+  
+  label_generation:
+    method: "HMM on momentum features"
+    library: "hmmlearn"
+    
+    step_1_feature_extraction:
+      input: "Daily close prices for all 13 assets"
+      features:
+        - "close_normalized (z-score over 200d window)"
+        - "momentum_20d (20-day rate of change)"
+        - "momentum_50d (50-day rate of change)"
+        - "volume_normalized (relative to 30d avg)"
+      output: "Feature matrix [T×4]"
+    
+    step_2_hmm_fitting:
+      model_type: "GaussianHMM"
+      n_components: 5
+      covariance_type: "full"
+      n_iter: 100
+    
+    step_3_viterbi_decoding:
+      output: "State sequence [T]"
+    
+    step_4_label_mapping:
+      method: "Map states based on forward 30-day returns"
+      logic: |
+        For each HMM state:
+          - Calculate mean forward 30d return for that state
+          - Assign label based on return magnitude/direction
+      
+      validation: "Check if labels align with intuition (bull states have positive mean return)"
+  
+  architecture:
+    type: "LSTM with Multi-Head Attention"
+    framework: "PyTorch"
+    
+    input:
+      shape: "[batch, 60, 4]"
+      description: "60-day lookback (longer horizon for trends), 4 features"
+      
+      features:
+        - "close_normalized"
+        - "momentum_20d"
+        - "momentum_50d"
+        - "volume_normalized"
+    
+    layers:
+      - layer: "LSTM"
+        units: 128
+        return_sequences: true
+        dropout: 0.2
+      
+      - layer: "Multi-Head Attention"
+        heads: 4
+        description: "Captures multiple temporal patterns (short/medium/long trends)"
+      
+      - layer: "LSTM"
+        units: 64
+        return_sequences: false
+        dropout: 0.2
+      
+      - layer: "Dense"
+        units: 32
+        activation: "relu"
+      
+      - layer: "Dropout"
+        rate: 0.3
+      
+      - layer: "Dense (output)"
+        units: 5
+        activation: "softmax"
+    
+    output:
+      shape: "[batch, 5]"
+      description: "[P(strong_bull), P(weak_bull), P(sideways), P(weak_bear), P(strong_bear)]"
+  
+  training:
+    loss: "categorical_crossentropy"
+    optimizer: "Adam"
+    learning_rate: 0.0005
+    
+    epochs: 100
+    batch_size: 32
+    
+    early_stopping:
+      monitor: "val_accuracy"
+      patience: 10
+    
+    class_weights: "inverse_frequency"
+  
+  validation:
+    primary_metric: "accuracy"
+    target: ">65% on validation set"
+    
+    secondary_metrics:
+      - "precision for extreme states (strong_bull, strong_bear)"
+      - "false_positive_rate for sideways (don't call chop a trend)"
+      - "regime_duration_distribution (do predictions cluster or flip randomly?)"
+  
+  deployment:
+    inference_frequency: "Daily"
+    retraining_frequency: "Weekly"
+
+# ============================================================================
+# MODEL 3: CROSS-SECTIONAL REGIME DETECTOR (GNN)
+# ============================================================================
+
+cross_regime_model:
+  name: "Cross-Sectional Regime GNN"
+  
+  objective: "Detect if assets are moving together (convergent) or independently (divergent)"
+  
+  regime_states:
+    num_states: 3
+    
+    definitions:
+      convergent:
+        description: "Assets highly correlated, one factor drives everything"
+        avg_pairwise_correlation: ">0.75"
+        pca_pc1_explained_variance: ">70%"
+        typical_duration: "Weeks (during macro shocks, bull/bear markets)"
+      
+      neutral:
+        description: "Normal correlation structure"
+        avg_pairwise_correlation: "0.5-0.75"
+        pca_pc1_explained_variance: "50-70%"
+        typical_duration: "Most common state"
+      
+      divergent:
+        description: "Assets decorrelate, sector rotation matters"
+        avg_pairwise_correlation: "<0.5"
+        pca_pc1_explained_variance: "<50%"
+        typical_duration: "Days to weeks (rare, but high opportunity)"
+  
+  label_generation:
+    method: "Threshold-based (no HMM needed, labels are directly observable)"
+    
+    step_1_calculate_correlations:
+      input: "Daily returns for all 13 assets (30-day rolling window)"
+      calculation: "Pairwise correlation matrix [13×13] for each day"
+      
+    step_2_calculate_metrics:
+      avg_pairwise_corr: "Mean of upper triangle (excluding diagonal)"
+      pca_explained_var: "Run PCA on correlation matrix, take PC1 explained variance"
+    
+    step_3_assign_labels:
+      rules:
+        - "IF avg_corr > 0.75 AND pca_var > 0.70 → convergent"
+        - "ELIF avg_corr > 0.5 AND pca_var > 0.50 → neutral"
+        - "ELSE → divergent"
+      
+      smoothing: "3-day rolling mode to avoid label flipping"
+    
+    output: "Labeled dataset: [date, correlation_matrix, regime_label]"
+  
+  architecture:
+    type: "Graph Neural Network (GraphSAGE)"
+    framework: "PyTorch Geometric"
+    
+    input:
+      graph_construction:
+        nodes: "13 assets"
+        edges: "Weighted by 30-day rolling correlation"
+        edge_threshold: "Only include edges where |corr| > 0.3"
+        
+        node_features: "[3 features per node]"
+          - "returns_30d (cumulative 30-day return"
+          - "vol_30d (30-day realized volatility"
+          - "volume_30d (30-day average volume, normalized"
+      
+      shape: "Graph with 13 nodes, variable edges (depends on correlations)"
+    
+    layers:
+      - layer: "GraphConv"
+        out_channels: 32
+        aggregation: "mean"
+      
+      - layer: "ReLU + Dropout"
+        dropout_rate: 0.2
+      
+      - layer: "GraphConv"
+        out_channels: 16
+        aggregation: "mean"
+      
+      - layer: "Global Mean Pooling"
+        description: "Aggregate all node embeddings into single graph embedding"
+      
+      - layer: "Dense"
+        units: 32
+        activation: "relu"
+      
+      - layer: "Dense (output)"
+        units: 3
+        activation: "softmax"
+    
+    output:
+      shape: "[batch, 3]"
+      description: "[P(convergent), P(neutral), P(divergent)]"
+  
+  training:
+    loss: "categorical_crossentropy"
+    optimizer: "Adam"
+    learning_rate: 0.001
+    
+    epochs: 100
+    batch_size: 16
+    
+    early_stopping:
+      monitor: "val_accuracy"
+      patience: 10
+    
+    data_augmentation: "None"
+  
+  validation:
+    primary_metric: "accuracy"
+    target: ">70% on validation set"
+    
+    secondary_metrics:
+      - "agreement_with_pca (does GNN match PCA-based labels?)"
+      - "confusion_matrix"
+      - "regime_transition_sensitivity (detects convergent→divergent shifts?)"
+    
+    interpretability:
+      node_attention: "Which assets drove the regime classification?"
+      edge_importance: "Which correlations mattered most?"
+  
+  deployment:
+    inference_frequency: "Daily"
+    retraining_frequency: "Daily (fast to train, graph structure changes daily)"
+
+# ============================================================================
+# FEATURE SELECTION (Applied Before Training)
+# ============================================================================
+
+feature_selection:
+  timing: "After regime labels generated, before model training"
+  
+  methods:
+    correlation_analysis:
+      threshold: 0.9
+      action: "Drop features with correlation > 0.9"
+      example: "If bollinger_band_width and ATR correlate at 0.95, drop bollinger_band_width"
+    
+    mutual_information:
+      library: "sklearn.feature_selection.mutual_info_classif"
+      threshold: 0.05
+      action: "Drop features with MI < 0.05"
+    
+    ablation_study:
+      per_model: true
+      protocol: |
+        For each feature:
+          1. Train model WITHOUT that feature
+          2. Measure validation accuracy drop
+          3. If drop < 1% AND correlation > 0.9 → DROP feature
+          4. Otherwise → KEEP feature
+  
+  target_dimensions:
+    vol_regime: "5 features (or more if ablation shows all are important)"
+    trend_regime: "4 features (or more if needed)"
+    cross_regime: "Use all cross-asset features (they define the regime)"
+
+# ============================================================================
+# MODEL EVALUATION PROTOCOL
+# ============================================================================
+
+evaluation:
+  metrics:
+    accuracy:
+      description: "Overall classification accuracy"
+      target: ">70% for vol/cross, >65% for trend"
+    
+    precision_recall_per_class:
+      description: "Check if model ignores rare classes (spike, divergent)"
+      action: "If recall < 30% for rare class, adjust class weights"
+    
+    confusion_matrix:
+      description: "Which regimes get confused? (e.g., med_vol vs high_vol)"
+      action: "If adjacent regimes confused, might need more features or different architecture"
+    
+    regime_persistence:
+      description: "Do predicted regimes last realistic durations?"
+      check: "If model flips regimes daily, it's too noisy (add smoothing)"
+    
+    out_of_sample_degradation:
+      check: "Compare val (2023) accuracy to test (2024) accuracy"
+      acceptable: "Degradation < 10%"
+      action: "If degradation > 10%, model overfit → simplify or regularize more"
+  
+  visualization:
+    regime_timeline:
+      description: "Plot predicted vs actual regimes over time"
+      check: "Do major market events align with regime changes?"
+    
+    attention_heatmap:
+      description: "Which historical days mattered for prediction?"
+      check: "Does attention focus make intuitive sense?"
+    
+    feature_importance:
+      method: "SHAP values"
+      check: "Do important features align with domain knowledge?"
+
+# ============================================================================
+# DELIVERY ARTIFACTS
+# ============================================================================
+
+deliverables:
+  models:
+    - "models/vol_regime_lstm.pt"
+    - "models/trend_regime_lstm.pt"
+    - "models/cross_regime_gnn.pt"
+  
+  labels:
+    - "data/features/train_features_with_labels.parquet"
+    - "data/features/val_features_with_labels.parquet"
+    - "data/features/test_features_with_labels.parquet"
+  
+  reports:
+    - "reports/vol_regime_accuracy.md"
+    - "reports/trend_regime_accuracy.md"
+    - "reports/cross_regime_accuracy.md"
+    - "reports/feature_selection_results.md"
+  
+  visualizations:
+    - "notebooks/regime_timeline_plots.ipynb"
+    - "notebooks/attention_analysis.ipynb"
+
+# ============================================================================
+# END OF SPEC
+# ============================================================================

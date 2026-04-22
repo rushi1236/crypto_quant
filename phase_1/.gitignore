@@ -1,0 +1,6 @@
+data/ohlcv/
+data/manifest/*.bak
+data/manifest/*.orig
+__pycache__/
+*.pyc
+.env

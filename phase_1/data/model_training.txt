@@ -1,0 +1,283 @@
+================================================================================
+CRYPTO VOLATILITY PREDICTION - MODEL TRAINING RESULTS
+================================================================================
+
+PHASE 1 - STEP 3: MODEL TRAINING
+================================================================================
+
+Loading feature sets...
+
+Dataset: BTC + ETH + SOL (3 assets)
+Train: 2017-10-01 to 2022-12-30 (4,706 rows)
+Val:   2023-01-01 to 2023-12-30 (1,092 rows)
+Test:  2024-01-01 to 2024-12-30 (1,095 rows)
+Hold:  2025-01-01 to 2025-09-29 (816 rows)
+
+Target: Next-day realized volatility (absolute value of next log return)
+
+================================================================================
+TRAINING MODELS...
+================================================================================
+
+================================================================================
+MODEL 1: GARCH(1,1)
+================================================================================
+
+Implementation: arch library (from arch import arch_model)
+
+Training approach:
+  - Fitted per ticker (BTC, ETH, SOL separately)
+  - Model: GARCH(1,1) with constant mean
+
+  Training BTC GARCH model...
+
+  Training ETH GARCH model...
+
+  Training SOL GARCH model...
+
+Train Performance (2017-2022):
+  RMSE:  0.040994
+  MAE:   0.031475
+  QLIKE: -2.977066
+
+Validation Performance (2023):
+  RMSE:  0.032804  [-20.0% vs train]
+  MAE:   0.027697
+  QLIKE: -3.182047
+
+Test Performance (2024):
+  RMSE:  0.029482  [-28.1% vs train]
+  MAE:   0.024129
+  QLIKE: -3.244266
+
+Hold-out Performance (2025):
+  RMSE:  0.028797  [-2.3% vs test]
+  MAE:   0.022923
+  QLIKE: -3.291798
+
+Training time: 1.7 seconds
+
+Convergence:
+  - BTC: converged successfully
+  - ETH: converged successfully
+  - SOL: converged successfully
+
+Notes:
+  - GARCH captures volatility clustering (high vol follows high vol)
+  - Separate models per ticker allow different persistence parameters
+  - Forecast approach: iterative 1-step ahead (realistic for trading)
+
+================================================================================
+MODEL 2: HAR-V (Heterogeneous Autoregressive Volatility)
+================================================================================
+
+Implementation: sklearn LinearRegression
+
+Features used:
+  - rv_daily   (daily realized variance)
+  - rv_weekly  (5-day average realized variance)
+  - rv_monthly (22-day average realized variance)
+
+Training approach:
+  - Linear regression: target_vol ~ rv_daily + rv_weekly + rv_monthly
+  - Fitted on all 3 tickers combined (pooled regression)
+
+Train Performance (2017-2022):
+  RMSE:  0.038397
+  MAE:   0.025899
+  QLIKE: -3.286077
+
+Validation Performance (2023):
+  RMSE:  0.024626  [-35.9% vs train]
+  MAE:   0.019933
+  QLIKE: -3.462224
+
+Test Performance (2024):
+  RMSE:  0.024053  [-37.4% vs train]
+  MAE:   0.019389
+  QLIKE: -3.442422
+
+Hold-out Performance (2025):
+  RMSE:  0.027486  [+14.3% vs test]
+  MAE:   0.020978
+  QLIKE: -3.426971
+  R²:    0.095558
+
+Coefficients:
+  rv_daily    :   0.338
+  rv_weekly   :   1.005
+  rv_monthly  :   1.608
+  intercept   :   0.027
+
+Training time: 0.0 seconds
+
+Notes:
+  - ✓ Positive coefficients indicate volatility persistence
+  - rv_monthly component has highest weight
+  - HAR-V captures multi-scale volatility dynamics (daily/weekly/monthly)
+
+================================================================================
+MODEL 3: LightGBM
+================================================================================
+
+Implementation: lightgbm library
+
+Features used: All 28 features (price, vol, volume, calendar, lags, cross-asset)
+
+Hyperparameters:
+  n_estimators: 500
+  max_depth: 5
+  learning_rate: 0.05
+  num_leaves: 31
+  min_child_samples: 20
+
+Training approach:
+  - Trained on pooled data (all tickers)
+  - Handled missing data natively (cross-asset features)
+
+Train Performance (2017-2022):
+  RMSE:  0.033716
+  MAE:   0.023071
+  QLIKE: -3.330931
+
+Validation Performance (2023):
+  RMSE:  0.025804  [-23.5% vs train]
+  MAE:   0.019628
+  QLIKE: -3.496550
+
+Test Performance (2024):
+  RMSE:  0.023743  [-29.6% vs train]
+  MAE:   0.018912
+  QLIKE: -3.453785
+
+Hold-out Performance (2025):
+  RMSE:  0.027338  [+15.1% vs test]
+  MAE:   0.020494
+  QLIKE: -3.433146
+
+Feature Importance (Top 10):
+   1. volume.1                     73.0
+   2. rv_weekly                    70.0
+   3. day_of_week                  70.0
+   4. vol_lag22                    62.0
+   5. sol_btc_ratio                57.0
+   6. log_return                   56.0
+   7. corr_with_btc                55.0
+   8. squared_return_lag5          49.0
+   9. high_low_range               45.0
+  10. volume_change                36.0
+
+Training time: 0.1 seconds
+
+Notes:
+  - ⚠ Potential overfitting (train/val RMSE gap: 23.5%)
+  - Top 5 features: 3 volatility, 1 lags
+
+================================================================================
+COMPARISON TABLE
+================================================================================
+
+Metric      | GARCH    | HAR-V    | LightGBM
+------------|----------|----------|----------
+Train RMSE  | 0.040994 | 0.038397 | 0.033716
+Train MAE   | 0.031475 | 0.025899 | 0.023071
+Train QLIKE | -2.977066 | -3.286077 | -3.330931
+------------|----------|----------|----------
+Val RMSE    | 0.032804 | 0.024626 | 0.025804
+Val MAE     | 0.027697 | 0.019933 | 0.019628
+Val QLIKE   | -3.182047 | -3.462224 | -3.496550
+------------|----------|----------|----------
+Test RMSE   | 0.029482 | 0.024053 | 0.023743
+Test MAE    | 0.024129 | 0.019389 | 0.018912
+Test QLIKE  | -3.244266 | -3.442422 | -3.453785
+------------|----------|----------|----------
+Hold RMSE   | 0.028797 | 0.027486 | 0.027338
+Hold MAE    | 0.022923 | 0.020978 | 0.020494
+Hold QLIKE  | -3.291798 | -3.426971 | -3.433146
+
+
+Best model (by Val RMSE): HAR-V
+Best model (by Test RMSE): LightGBM
+Best model (by Hold RMSE): LightGBM
+
+Performance degradation (Test → Hold):
+  - GARCH   : -2.3%
+  - HAR-V   : +14.3%
+  - LightGBM: +15.1%
+
+================================================================================
+KEY OBSERVATIONS
+================================================================================
+
+1. Which model generalizes best?
+   LightGBM has lowest hold-out RMSE (0.027338)
+   Consistency check (RMSE across splits):
+     GARCH   : std=0.004847 (lower = more consistent)
+     HAR-V   : std=0.005781 (lower = more consistent)
+     LightGBM: std=0.003727 (lower = more consistent)
+
+2. Overfitting check:
+   GARCH   : -20.0% train/val gap - ⚠ check for overfitting
+   HAR-V   : -35.9% train/val gap - ⚠ check for overfitting
+   LightGBM: -23.5% train/val gap - ⚠ check for overfitting
+
+3. Regime shift impact (2025 hold-out):
+   Test (2024) vs Hold (2025) performance degradation:
+     GARCH   : -2.3% - ✓ robust to 2025 regime
+     HAR-V   : +14.3% - ⚠ moderate degradation
+     LightGBM: +15.1% - ⚠ moderate degradation
+
+4. Feature importance insights (LightGBM):
+   Top 5 features:
+     - volume.1
+     - rv_weekly
+     - day_of_week
+     - vol_lag22
+     - sol_btc_ratio
+   ✓ Volatility features dominate (3/5) - expected for vol forecasting
+
+5. Model strengths/weaknesses:
+   GARCH:
+     Pros: Captures volatility clustering, theoretically grounded
+     Cons: Parametric assumptions, slower for real-time forecasting
+   HAR-V:
+     Pros: Simple, interpretable, fast
+     Cons: Linear only, may miss non-linear patterns
+   LightGBM:
+     Pros: Non-linear, handles complex interactions
+     Cons: Black box, may overfit, needs more data
+
+6. Unexpected results:
+
+================================================================================
+NEXT STEPS (Phase 1 completion)
+================================================================================
+
+✓ Phase 1 - Step 3 COMPLETE
+
+What you've achieved:
+  1. ✓ Built proper train/val/test/hold splits (no data leakage)
+  2. ✓ Engineered 28 clean features (price, vol, volume, calendar, lags, cross-asset)
+  3. ✓ Trained 3 models (GARCH, HAR-V, LightGBM)
+  4. ✓ Evaluated on multiple time periods (2017-2025)
+  5. ✓ Understood model strengths/weaknesses
+
+Key learnings:
+  - Volatility regime shifts matter (2017-2022 vs 2024-2025)
+  - Simpler models can be more robust than complex ML
+  - Feature engineering is more important than model choice
+  - QLIKE metric reveals different insights than RMSE
+
+Recommended next steps (Phase 2):
+  1. Walk-forward analysis (rolling window retraining)
+  2. Regime-switching models (detect high/low vol regimes)
+  3. Ensemble models (combine GARCH + HAR-V + LightGBM)
+  4. More sophisticated features (Realized GARCH, jump detection)
+  5. Real-time data integration and paper trading
+
+But first: Take a break. Reflect on what you learned.
+Phase 1 foundation is SOLID. You're ready for advanced work.
+
+================================================================================
+
+(myenv311) rushi@kali-machine:~/Documents/ML/crypto/scripts$ 

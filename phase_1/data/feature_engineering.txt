@@ -1,0 +1,438 @@
+================================================================================
+CRYPTO VOLATILITY PREDICTION - TRAIN/VAL/TEST SPLIT
+================================================================================
+
+
+--- Processing BTC-USDT ---
+[LOAD] BTC-USDT: Found 2922 daily files
+[LOAD] BTC-USDT: Loaded 4,198,252 rows from 2017-09-30 to 2025-09-30
+[AGGREGATE] BTC-USDT: 2923 daily candles
+
+--- Processing ETH-USDT ---
+[LOAD] ETH-USDT: Found 2922 daily files
+[LOAD] ETH-USDT: Loaded 4,198,710 rows from 2017-09-30 to 2025-09-30
+[AGGREGATE] ETH-USDT: 2923 daily candles
+
+--- Processing SOL-USDT ---
+[LOAD] SOL-USDT: Found 1877 daily files
+[LOAD] SOL-USDT: Loaded 2,699,989 rows from 2020-08-11 to 2025-09-30
+[AGGREGATE] SOL-USDT: 1877 daily candles
+
+[COMBINE] Total daily data: 7723 rows across 3 symbols
+
+--- Splitting data by date ---
+
+--- Saving splits to /home/rushi/Documents/ML/crypto/data/processed ---
+✓ Saved: train.csv (4709 rows)
+✓ Saved: val.csv (1095 rows)                                                                                                                                                                                                               
+✓ Saved: test.csv (1098 rows)                                                                                                                                                                                                              
+✓ Saved: hold.csv (819 rows)                                                                                                                                                                                                               
+                                                                                                                                                                                                                                           
+================================================================================                                                                                                                                                           
+OUTPUT 1: DATA SPLIT SUMMARY                                                                                                                                                                                                               
+================================================================================                                                                                                                                                           
+                                                                                                                                                                                                                                           
+=== CRYPTO MARKETS ===                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                           
+Data Range: 2017-10-01 to 2025-09-30                                                                                                                                                                                                       
+                                                                                                                                                                                                                                           
+Assets:                                                                                                                                                                                                                                    
+  - BTC  (2017-10-01 to 2025-09-30)                                                                                                                                                                                                        
+  - ETH  (2017-10-01 to 2025-09-30)                                                                                                                                                                                                        
+  - SOL  (2020-08-11 to 2025-09-30)                                                                                                                                                                                                        
+                                                                                                                                                                                                                                           
+Split:                                                                                                                                                                                                                                     
+  Train:      2017-10-01 to 2022-12-31                                                                                                                                                                                                     
+  Validation: 2023-01-01 to 2023-12-31                                                                                                                                                                                                     
+  Test:       2024-01-01 to 2024-12-31                                                                                                                                                                                                     
+  Hold-out:   2025-01-01 to 2025-09-30                                                                                                                                                                                                     
+
+Total rows per split:
+
+  Train:
+    BTC: 1918 days
+    ETH: 1918 days
+    SOL:  873 days
+
+  Val:
+    BTC:  365 days
+    ETH:  365 days
+    SOL:  365 days
+
+  Test:
+    BTC:  366 days
+    ETH:  366 days
+    SOL:  366 days
+
+  Hold:
+    BTC:  273 days
+    ETH:  273 days
+    SOL:  273 days
+
+================================================================================
+✓ Data split complete. Files saved to data/processed/
+================================================================================
+
+
+--- Quick Sanity Checks ---
+✓ Train ends before Val starts: 2022-12-31 < 2023-01-01
+✓ Val ends before Test starts: 2023-12-31 < 2024-01-01
+✓ Test ends before Hold starts: 2024-12-31 < 2025-01-01
+✓ BTC: No missing dates
+✓ ETH: No missing dates
+✓ SOL: No missing dates
+
+================================================================================
+PHASE 1 - STEP 1 COMPLETE ✓
+================================================================================
+
+Next step: Feature engineering (Phase 1, Step 2)
+You now have clean train/val/test/hold splits ready for modeling.
+
+(myenv311) rushi@kali-machine:~/Documents/ML/crypto/scripts$ python feature_engineering.py
+
+================================================================================
+CRYPTO VOLATILITY PREDICTION - FEATURE ENGINEERING
+================================================================================
+
+--- Loading data splits ---
+✓ Loaded train: 4709 rows
+✓ Loaded val: 1095 rows
+✓ Loaded test: 1098 rows
+✓ Loaded hold: 819 rows
+
+--- Engineering features for TRAIN ---
+  Processing BTC...
+  Processing ETH...
+  Processing SOL...
+  Adding cross-asset features...
+  ✓ TRAIN: 4706 rows with 30 features
+
+--- Engineering features for VAL ---
+  Processing BTC...
+  Processing ETH...
+  Processing SOL...
+  Adding cross-asset features...
+  ✓ VAL: 1092 rows with 30 features
+
+--- Engineering features for TEST ---
+  Processing BTC...
+  Processing ETH...
+  Processing SOL...
+  Adding cross-asset features...
+  ✓ TEST: 1095 rows with 30 features
+
+--- Engineering features for HOLD ---
+  Processing BTC...
+  Processing ETH...
+  Processing SOL...
+  Adding cross-asset features...
+  ✓ HOLD: 816 rows with 30 features
+
+--- Saving feature sets to /home/rushi/Documents/ML/crypto/data/features ---
+✓ Saved: train_features.csv (4706 rows)
+✓ Saved: val_features.csv (1092 rows)
+✓ Saved: test_features.csv (1095 rows)
+✓ Saved: hold_features.csv (816 rows)
+
+================================================================================
+OUTPUT 2: FEATURE ENGINEERING SUMMARY
+================================================================================
+
+Total features created: 28
+
+Feature Categories:
+  - Price-based:  6 features
+  - Volatility:   8 features
+  - Volume:       2 features
+  - Calendar:     3 features
+  - Lags:         5 features
+  - Cross-asset:  4 features
+
+Feature List:
+   1. log_return                (price)
+   2. squared_return            (price)
+   3. abs_return                (price)
+   4. high_low_range            (price)
+   5. close_range               (price)
+   6. overnight_gap             (price)
+   7. realized_vol_5d           (volatility)
+   8. realized_vol_22d          (volatility)
+   9. realized_vol_60d          (volatility)
+  10. parkinson_vol             (volatility)
+  11. ewm_vol                   (volatility)
+  12. rv_daily                  (volatility)
+  13. rv_weekly                 (volatility)
+  14. rv_monthly                (volatility)
+  15. volume_change             (volume)
+  16. relative_volume           (volume)
+  17. day_of_week               (calendar)
+  18. month                     (calendar)
+  19. is_weekend                (calendar)
+  20. vol_lag1                  (lag)
+  21. vol_lag5                  (lag)
+  22. vol_lag22                 (lag)
+  23. squared_return_lag1       (lag)
+  24. squared_return_lag5       (lag)
+  25. eth_btc_ratio             (cross-asset)
+  26. corr_with_btc             (cross-asset)
+  27. sol_btc_ratio             (cross-asset)
+  28. btc_btc_ratio             (cross-asset)
+
+================================================================================
+
+
+================================================================================
+OUTPUT 3: SAMPLE DATA - TRAIN (First 10 rows)
+================================================================================
+
+      date ticker  log_return  squared_return  realized_vol_5d      volume      volume  is_weekend  target_vol  eth_btc_ratio
+2017-10-01    BTC         NaN             NaN              NaN  726.963685  726.963685           1    0.000347            NaN
+2017-10-02    BTC    0.000347        0.000000              NaN  655.756974  655.756974           0    0.016111            NaN
+2017-10-03    BTC   -0.016111        0.000260              NaN 1082.323563 1082.323563           0    0.023810            NaN
+2017-10-04    BTC   -0.023810        0.000567              NaN  868.465101  868.465101           0    0.019725            NaN
+2017-10-05    BTC    0.019725        0.000389              NaN  779.138638  779.138638           0    0.017681            NaN
+2017-10-06    BTC    0.017681        0.000313         0.019541  506.529176  506.529176           0    0.012284            NaN
+2017-10-07    BTC    0.012284        0.000151         0.020372  297.597500  297.597500           1    0.047896            NaN
+2017-10-08    BTC    0.047896        0.002294         0.025617  518.462004  518.462004           1    0.031179            NaN
+2017-10-09    BTC    0.031179        0.000972         0.014166  646.463145  646.463145           0    0.000813            NaN
+2017-10-10    BTC   -0.000813        0.000001         0.018626 1043.221773 1043.221773           0    0.007990            NaN
+
+================================================================================
+
+
+================================================================================
+OUTPUT 4: FEATURE STATISTICS
+================================================================================
+
+Feature: log_return
+  Train:  mean=0.000809, std=0.054070, min=-0.590534, max=0.377554, missing=0.1%
+  Val:    mean=0.003581, std=0.034883, min=-0.125565, max=0.281650, missing=0.3%
+  Test:   mean=0.001515, std=0.035221, min=-0.142967, max=0.175884, missing=0.3%
+
+Feature: squared_return
+  Train:  mean=0.002924, std=0.010684, min=0.000000, max=0.348731, missing=0.1%
+  Val:    mean=0.001229, std=0.003871, min=0.000000, max=0.079327, missing=0.3%
+  Test:   mean=0.001242, std=0.002395, min=0.000000, max=0.030935, missing=0.3%
+
+Feature: abs_return
+  Train:  mean=0.035979, std=0.040366, min=0.000000, max=0.590534, missing=0.1%
+  Val:    mean=0.022899, std=0.026548, min=0.000000, max=0.281650, missing=0.3%
+  Test:   mean=0.025784, std=0.024029, min=0.000009, max=0.175884, missing=0.3%
+
+Feature: high_low_range
+  Train:  mean=0.076107, std=0.060135, min=0.005546, max=0.891477, missing=0.0%
+  Val:    mean=0.048633, std=0.036117, min=0.003391, max=0.296605, missing=0.0%
+  Test:   mean=0.054610, std=0.033160, min=0.005976, max=0.301013, missing=0.0%
+
+Feature: close_range
+  Train:  mean=0.002257, std=0.053591, min=-0.445969, max=0.458712, missing=0.1%
+  Val:    mean=0.004207, std=0.035918, min=-0.118002, max=0.325314, missing=0.3%
+  Test:   mean=0.002138, std=0.035461, min=-0.133218, max=0.192300, missing=0.3%
+
+Feature: overnight_gap
+  Train:  mean=0.000006, std=0.000540, min=-0.007629, max=0.006188, missing=0.1%
+  Val:    mean=0.000002, std=0.000170, min=-0.000665, max=0.000741, missing=0.3%
+  Test:   mean=0.000001, std=0.000031, min=-0.000115, max=0.000217, missing=0.3%
+
+Feature: realized_vol_5d
+  Train:  mean=0.044517, std=0.030917, min=0.001931, max=0.302477, missing=0.3%
+  Val:    mean=0.028486, std=0.019267, min=0.001497, max=0.150150, missing=1.4%
+  Test:   mean=0.031441, std=0.015851, min=0.005083, max=0.113069, missing=1.4%
+
+Feature: realized_vol_22d
+  Train:  mean=0.048240, std=0.024155, min=0.008284, max=0.174056, missing=1.4%
+  Val:    mean=0.030167, std=0.014574, min=0.007102, max=0.090438, missing=6.0%
+  Test:   mean=0.033468, std=0.010496, min=0.013372, max=0.062069, missing=6.0%
+
+Feature: realized_vol_60d
+  Train:  mean=0.049861, std=0.019938, min=0.016480, max=0.121187, missing=3.8%
+  Val:    mean=0.029672, std=0.012041, min=0.014734, max=0.068979, missing=16.5%
+  Test:   mean=0.034501, std=0.008009, min=0.019177, max=0.054105, missing=16.4%
+
+Feature: parkinson_vol
+  Train:  mean=0.045865, std=0.035694, min=0.003333, max=0.467210, missing=0.0%
+  Val:    mean=0.029334, std=0.022124, min=0.002036, max=0.185422, missing=0.0%
+  Test:   mean=0.032926, std=0.020188, min=0.003585, max=0.184327, missing=0.0%
+
+Feature: ewm_vol
+  Train:  mean=0.048655, std=0.023527, min=0.007895, max=0.186810, missing=0.1%
+  Val:    mean=0.030732, std=0.016084, min=0.002286, max=0.103402, missing=0.5%
+  Test:   mean=0.034042, std=0.010341, min=0.014094, max=0.074292, missing=0.5%
+
+Feature: rv_daily
+  Train:  mean=0.002924, std=0.010684, min=0.000000, max=0.348731, missing=0.1%
+  Val:    mean=0.001229, std=0.003871, min=0.000000, max=0.079327, missing=0.3%
+  Test:   mean=0.001242, std=0.002395, min=0.000000, max=0.030935, missing=0.3%
+
+Feature: rv_weekly
+  Train:  mean=0.002925, std=0.005896, min=0.000005, max=0.083238, missing=0.3%
+  Val:    mean=0.001210, std=0.001984, min=0.000006, max=0.018794, missing=1.4%
+  Test:   mean=0.001243, std=0.001293, min=0.000031, max=0.010236, missing=1.4%
+
+Feature: rv_monthly
+  Train:  mean=0.002935, std=0.003573, min=0.000066, max=0.028951, missing=1.4%
+  Val:    mean=0.001141, std=0.001313, min=0.000048, max=0.009301, missing=6.0%
+  Test:   mean=0.001234, std=0.000752, min=0.000176, max=0.004085, missing=6.0%
+
+Feature: volume_change
+  Train:  mean=0.100397, std=0.570159, min=-0.974966, max=12.461984, missing=0.1%
+  Val:    mean=0.137337, std=0.666325, min=-0.804273, max=7.711563, missing=0.3%
+  Test:   mean=0.141451, std=0.658216, min=-0.759499, max=5.342227, missing=0.3%
+
+Feature: relative_volume
+  Train:  mean=1.039529, std=0.535159, min=0.043716, max=6.185071, missing=1.2%
+  Val:    mean=0.996468, std=0.509640, min=0.106527, max=5.007485, missing=5.2%
+  Test:   mean=1.000760, std=0.534932, min=0.186455, max=6.462177, missing=5.2%
+
+Feature: day_of_week
+  Train:  mean=2.998725, std=1.999681, min=0.000000, max=6.000000, missing=0.0%
+  Val:    mean=3.000000, std=2.000916, min=0.000000, max=6.000000, missing=0.0%
+  Test:   mean=2.991781, std=2.004320, min=0.000000, max=6.000000, missing=0.0%
+
+Feature: month
+  Train:  mean=6.805355, std=3.498647, min=1.000000, max=12.000000, missing=0.0%
+  Val:    mean=6.510989, std=3.442186, min=1.000000, max=12.000000, missing=0.0%
+  Test:   mean=6.498630, std=3.445548, min=1.000000, max=12.000000, missing=0.0%
+
+Feature: is_weekend
+  Train:  mean=0.285168, std=0.451542, min=0.000000, max=1.000000, missing=0.0%
+  Val:    mean=0.285714, std=0.451961, min=0.000000, max=1.000000, missing=0.0%
+  Test:   mean=0.284932, std=0.451588, min=0.000000, max=1.000000, missing=0.0%
+
+Feature: vol_lag1
+  Train:  mean=0.044528, std=0.030918, min=0.001931, max=0.302477, missing=0.4%
+  Val:    mean=0.028474, std=0.019285, min=0.001497, max=0.150150, missing=1.6%
+  Test:   mean=0.031450, std=0.015863, min=0.005083, max=0.113069, missing=1.6%
+
+Feature: vol_lag5
+  Train:  mean=0.044602, std=0.030912, min=0.001931, max=0.302477, missing=0.6%
+  Val:    mean=0.028350, std=0.019232, min=0.001497, max=0.150150, missing=2.7%
+  Test:   mean=0.031438, std=0.015935, min=0.005083, max=0.113069, missing=2.7%
+
+Feature: vol_lag22
+  Train:  mean=0.044798, std=0.030979, min=0.001931, max=0.302477, missing=1.7%
+  Val:    mean=0.028017, std=0.019296, min=0.001497, max=0.150150, missing=7.4%
+  Test:   mean=0.031277, std=0.016103, min=0.005083, max=0.113069, missing=7.4%
+
+Feature: squared_return_lag1
+  Train:  mean=0.002925, std=0.010687, min=0.000000, max=0.348731, missing=0.1%
+  Val:    mean=0.001230, std=0.003876, min=0.000000, max=0.079327, missing=0.5%
+  Test:   mean=0.001245, std=0.002398, min=0.000000, max=0.030935, missing=0.5%
+
+Feature: squared_return_lag5
+  Train:  mean=0.002929, std=0.010698, min=0.000000, max=0.348731, missing=0.4%
+  Val:    mean=0.001227, std=0.003894, min=0.000000, max=0.079327, missing=1.6%
+  Test:   mean=0.001248, std=0.002408, min=0.000000, max=0.030935, missing=1.6%
+
+Feature: eth_btc_ratio
+  Train:  mean=0.048162, std=0.022265, min=0.016418, max=0.112953, missing=59.3%
+  Val:    mean=0.063323, std=0.006193, min=0.050429, max=0.077432, missing=66.7%
+  Test:   mean=0.047237, std=0.007440, min=0.032560, max=0.060171, missing=66.7%
+
+Feature: corr_with_btc
+  Train:  mean=0.844934, std=0.237498, min=-0.593144, max=1.000000, missing=1.3%
+  Val:    mean=0.847214, std=0.155267, min=0.325974, max=1.000000, missing=5.5%
+  Test:   mean=0.852507, std=0.131106, min=0.443699, max=1.000000, missing=5.5%
+
+Feature: sol_btc_ratio
+  Train:  mean=0.001467, std=0.001152, min=0.000050, max=0.004204, missing=81.5%
+  Val:    mean=0.000956, std=0.000378, min=0.000531, max=0.002775, missing=66.7%
+  Test:   mean=0.002353, std=0.000198, min=0.001865, max=0.002951, missing=66.7%
+
+Feature: btc_btc_ratio
+  Train:  mean=1.000000, std=0.000000, min=1.000000, max=1.000000, missing=59.3%
+  Val:    mean=1.000000, std=0.000000, min=1.000000, max=1.000000, missing=66.7%
+  Test:   mean=1.000000, std=0.000000, min=1.000000, max=1.000000, missing=66.7%
+
+
+================================================================================
+OUTPUT 5: TARGET VARIABLE ANALYSIS
+================================================================================
+
+Target: next_day_realized_volatility
+Definition: Standard deviation of next 1-day return (shifted by -1)
+
+Train Distribution:
+  Count:  4,706
+  Mean:   0.035959
+  Median: 0.023410
+  Std:    0.040361
+  Min:    0.000000
+  Max:    0.590534
+  25th percentile: 0.009866
+  75th percentile: 0.047668
+
+Validation Distribution:
+  Count:  1,092
+  Mean:   0.022845
+  Median: 0.014295
+  Std:    0.026532
+  Min:    0.000000
+  Max:    0.281650
+  25th percentile: 0.004912
+  75th percentile: 0.031086
+
+Test Distribution:
+  Count:  1,095
+  Mean:   0.025737
+  Median: 0.018809
+  Std:    0.024013
+  Min:    0.000009
+  Max:    0.175884
+  25th percentile: 0.008023
+  75th percentile: 0.036599
+
+Observations:
+  - Target is right-skewed (mean > median)
+  - Train/Val/Test means: 0.035959 / 0.022845 / 0.025737
+  - ✓ Train/test means are similar (diff: 28.4% - no major regime shift)
+
+================================================================================
+
+
+================================================================================
+OUTPUT 6: SANITY CHECKS
+================================================================================
+
+Check 1: No Look-Ahead Bias
+  Sample row index: 2353
+  Feature date: 2018-12-11
+  Target value: 0.018627
+  ✓ Target is calculated from NEXT day's return (shift(-1) applied)
+  ✓ All features use data up to date t
+  ✓ Target uses data from date t+1
+  ✓ PASS
+
+Check 2: No Temporal Overlap
+  Train end: 2022-12-30
+  Val start: 2023-01-01
+  ✓ No overlap
+
+  Val end: 2023-12-30
+  Test start: 2024-01-01
+  ✓ No overlap
+
+Check 3: Missing Data
+  Train missing: 7.6% (due to rolling windows at start)
+  Val missing: 9.2%
+  Test missing: 9.2%
+  ✓ Acceptable (missing only from initial rolling window setup)
+
+Check 4: Data Leakage
+  Rolling features: Calculated fresh on each split using only past data ✓
+  No normalization applied yet (will use train stats when needed) ✓
+  Cross-asset features: Use only contemporaneous data ✓
+  ✓ No leakage detected
+
+================================================================================
+
+
+================================================================================
+PHASE 1 - STEP 2 COMPLETE ✓
+================================================================================
+
+Next step: Model training (Phase 1, Step 3)
+You now have clean features ready for GARCH, HAR-V, and LightGBM.
+
+(myenv311) rushi@kali-machine:~/Documents/ML/crypto/scripts$ 

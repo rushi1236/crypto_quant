@@ -1,0 +1,285 @@
+# ============================================================================
+# DATA AGGREGATION SPECIFICATION
+# Phase 2: 1-Minute OHLCV → Daily OHLCV
+# ============================================================================
+#
+# Purpose: Transform high-frequency 1-minute candles into daily bars for
+#          regime detection and feature engineering
+#
+# Input:   data/ohlcv/SYMBOL-USDT/YYYY-MM-DD.parquet (1-minute bars)
+# Output:  data/aggregates/SYMBOL-USDT_daily.parquet (daily bars)
+#
+# ============================================================================
+
+aggregation:
+  name: "1-Minute to Daily OHLCV Aggregation"
+  version: "1.0"
+  
+  input:
+    base_dir: "data/ohlcv"
+    file_pattern: "{symbol}-USDT/{date}.parquet"
+    format: "parquet"
+    
+    expected_structure:
+      columns: ["ts", "open", "high", "low", "close", "volume"]
+      ts_unit: "milliseconds (Unix epoch)"
+      rows_per_file: "~1440 (24h × 60min)"
+    
+    assets:
+      - "BTC-USDT"
+      - "ETH-USDT"
+      - "SOL-USDT"
+      - "DOGE-USDT"
+      - "ADA-USDT"
+      - "BNB-USDT"
+      - "AVAX-USDT"
+      - "LINK-USDT"
+      - "UNI-USDT"
+      - "AAVE-USDT"
+      - "LDO-USDT"
+      - "SHIB-USDT"
+      - "ARB-USDT"
+    
+    date_ranges:
+      BTC-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+        note: "Gap fill from 2025-10-01 (existing data up to 2025-09-30)"
+      
+      ETH-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+        note: "Gap fill from 2025-10-01"
+      
+      SOL-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+        note: "Gap fill from 2025-10-01"
+      
+      DOGE-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+        note: "Gap fill from 2025-10-01"
+      
+      ADA-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+        note: "Gap fill from 2025-10-01"
+      
+      BNB-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+      
+      AVAX-USDT:
+        start: "2020-09-23"
+        end: "2025-12-30"
+        note: "Binance listing date"
+      
+      LINK-USDT:
+        start: "2020-01-01"
+        end: "2025-12-30"
+      
+      UNI-USDT:
+        start: "2020-09-18"
+        end: "2025-12-30"
+        note: "Binance listing date"
+      
+      AAVE-USDT:
+        start: "2020-10-16"
+        end: "2025-12-30"
+        note: "Binance listing date"
+      
+      LDO-USDT:
+        start: "2022-05-10"
+        end: "2025-12-30"
+        note: "Binance listing date"
+      
+      SHIB-USDT:
+        start: "2021-05-11"
+        end: "2025-12-30"
+        note: "Binance listing date"
+      
+      ARB-USDT:
+        start: "2023-04-18"
+        end: "2025-12-30"
+        note: "Binance listing date (actual data available from this date)"
+  
+  output:
+    base_dir: "data/aggregates"
+    file_pattern: "{symbol}_daily.parquet"
+    format: "parquet"
+    compression: "snappy"
+    
+    schema:
+      columns:
+        - name: "date"
+          dtype: "date"
+          description: "Trading day (YYYY-MM-DD)"
+        
+        - name: "open"
+          dtype: "float64"
+          description: "First 1-min candle open price of the day (UTC 00:00)"
+        
+        - name: "high"
+          dtype: "float64"
+          description: "Maximum price across all 1-min candles in the day"
+        
+        - name: "low"
+          dtype: "float64"
+          description: "Minimum price across all 1-min candles in the day"
+        
+        - name: "close"
+          dtype: "float64"
+          description: "Last 1-min candle close price of the day (UTC 23:59)"
+        
+        - name: "volume"
+          dtype: "float64"
+          description: "Sum of volume across all 1-min candles in the day"
+        
+        - name: "num_candles"
+          dtype: "int32"
+          description: "Number of 1-min candles aggregated (quality check, expect ~1440)"
+  
+  aggregation_logic:
+    groupby: "date"
+    
+    rules:
+      open: "first"
+      high: "max"
+      low: "min"
+      close: "last"
+      volume: "sum"
+      num_candles: "count"
+    
+    timestamp_handling:
+      input_tz: "UTC"
+      output_tz: "UTC"
+      day_boundary: "00:00 UTC"
+      note: "Extract date from millisecond timestamp, group by date"
+    
+    edge_cases:
+      partial_days:
+        policy: "include_if_min_candles_met"
+        min_candles: 1000
+        rationale: "Allow partial days (e.g., exchange downtime, recent incomplete days)"
+      
+      missing_dates:
+        policy: "skip"
+        rationale: "Do not interpolate or forward-fill. Missing days stay missing."
+      
+      duplicate_timestamps:
+        policy: "keep_last"
+        rationale: "If duplicate timestamps exist within a day, keep the last occurrence"
+  
+  validation:
+    pre_aggregation:
+      - check: "input_files_exist"
+        action: "Verify all expected date files exist for each asset"
+        on_failure: "Log missing dates, continue with available data"
+      
+      - check: "schema_match"
+        action: "Verify input parquet has required columns [ts, open, high, low, close, volume]"
+        on_failure: "Raise error, halt aggregation for that asset"
+      
+      - check: "timestamp_ordering"
+        action: "Verify timestamps within each file are monotonically increasing"
+        on_failure: "Sort by timestamp, log warning"
+    
+    post_aggregation:
+      - check: "ohlc_consistency"
+        rules:
+          - "high >= max(open, close)"
+          - "low <= min(open, close)"
+          - "open > 0 and close > 0"
+        on_failure: "Log inconsistent rows, flag for manual review"
+      
+      - check: "expected_row_count"
+        rule: "Number of daily rows ≈ number of trading days in date range"
+        tolerance: "±5% (allow for missing days)"
+        on_failure: "Log warning if outside tolerance"
+      
+      - check: "no_duplicates"
+        rule: "Each date appears exactly once per asset"
+        on_failure: "Raise error, do not save output"
+      
+      - check: "candle_count_sanity"
+        rule: "num_candles >= 1000 for all rows (allow partial days)"
+        on_failure: "Log days with low candle count"
+  
+  execution:
+    parallelization:
+      strategy: "per_asset"
+      rationale: "Each asset can be aggregated independently (no cross-asset dependencies)"
+      workers: 4
+      note: "Process 4 assets in parallel to speed up aggregation"
+    
+    memory_management:
+      chunk_size: 365
+      rationale: "Process 1 year of data at a time to avoid loading entire 5-year dataset"
+      note: "Load 365 daily files → aggregate → write output → release memory"
+    
+    progress_tracking:
+      logging_level: "INFO"
+      log_frequency: "per_asset"
+      log_format: "[{timestamp}] {asset}: Aggregated {num_days} days → {output_file}"
+      
+    error_handling:
+      on_file_not_found: "Log warning, skip that date, continue"
+      on_schema_mismatch: "Raise error, halt aggregation for that asset"
+      on_aggregation_failure: "Log error, save partial results, continue to next asset"
+  
+  output_validation_report:
+    format: "markdown"
+    filename: "data/aggregates/aggregation_report.md"
+    
+    contents:
+      - section: "Summary"
+        metrics:
+          - "Total assets processed"
+          - "Total days aggregated per asset"
+          - "Date range coverage per asset"
+          - "Missing dates count"
+      
+      - section: "Quality Checks"
+        metrics:
+          - "OHLC consistency pass rate"
+          - "Days with low candle count (<1000)"
+          - "Duplicate dates found"
+      
+      - section: "Asset Details"
+        per_asset:
+          - "First date, last date"
+          - "Total rows"
+          - "Missing dates list (if any)"
+          - "Average candles per day"
+
+# ============================================================================
+# USAGE EXAMPLE
+# ============================================================================
+
+usage:
+  command: "python scripts/01_aggregate_to_daily.py --config schema/aggregate.yaml"
+  
+  expected_runtime: "10-20 minutes for 13 assets × 2000 days (with parallelization)"
+  
+  output_files:
+    - "data/aggregates/BTC-USDT_daily.parquet"
+    - "data/aggregates/ETH-USDT_daily.parquet"
+    - "data/aggregates/... (13 total files)"
+    - "data/aggregates/aggregation_report.md"
+
+# ============================================================================
+# CHANGELOG
+# ============================================================================
+
+changelog:
+  - version: "1.0"
+    date: "2025-01-06"
+    changes:
+      - "Initial specification"
+      - "13 assets with asset-specific date ranges"
+      - "Daily OHLCV aggregation from 1-minute candles"
+
+# ============================================================================
+# END OF SPEC
+# ============================================================================

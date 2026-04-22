@@ -1,0 +1,492 @@
+# ============================================================================
+# REGIME LABELING SPECIFICATION
+# Phase 2: HMM-Based Regime Label Generation
+# ============================================================================
+#
+# Purpose: Generate probabilistic regime labels for training LSTM/GNN models
+# Approach: Path A (HMM → LSTM) for rigor and interpretability
+#
+# Input:   data/features/train_features_2020_2022.parquet (+ val/test)
+# Output:  Same files with added regime label columns
+#
+# ============================================================================
+
+regime_labeling:
+  name: "HMM-Based Regime Label Generation"
+  version: "1.0"
+  philosophy: "Generate probabilistic labels using Hidden Markov Models, then train LSTMs to predict those labels"
+  
+  approach:
+    method: "Path A (HMM → LSTM)"
+    rationale: |
+      HMM provides principled, interpretable regime assignments based on:
+      1. Emission probabilities (what feature values are typical in each regime?)
+      2. Transition probabilities (how likely to switch vs persist?)
+      3. Viterbi algorithm smoothing (temporally consistent regime sequences)
+      
+      LSTMs then learn to predict these HMM-generated labels from features.
+  
+  input:
+    features_dir: "data/features"
+    files:
+      train: "train_features_2020_2022.parquet"
+      val: "val_features_2023.parquet"
+      test: "test_features_2024.parquet"
+      holdout: "holdout_features_2025.parquet"
+    
+    required_columns:
+      - "date"
+      - "ticker"
+      - "realized_vol_20d"        # For Vol Regime HMM
+      - "momentum_20d"             # For Trend Regime HMM
+      - "rolling_correlation_to_btc_30d"  # For Cross-Sectional Regime
+  
+  output:
+    same_files: true
+    note: "Append regime label columns to existing feature files"
+    
+    new_columns:
+      vol_regime:
+        - "vol_regime_label"       # Discrete: 0=low, 1=med, 2=high, 3=spike
+        - "vol_regime_prob_low"    # P(low vol)
+        - "vol_regime_prob_med"    # P(medium vol)
+        - "vol_regime_prob_high"   # P(high vol)
+        - "vol_regime_prob_spike"  # P(spike)
+      
+      trend_regime:
+        - "trend_regime_label"     # Discrete: 0=strong_bear, 1=weak_bear, 2=sideways, 3=weak_bull, 4=strong_bull
+        - "trend_regime_prob_strong_bear"
+        - "trend_regime_prob_weak_bear"
+        - "trend_regime_prob_sideways"
+        - "trend_regime_prob_weak_bull"
+        - "trend_regime_prob_strong_bull"
+      
+      cross_regime:
+        - "cross_regime_label"     # Discrete: 0=divergent, 1=neutral, 2=convergent
+        - "cross_regime_prob_divergent"
+        - "cross_regime_prob_neutral"
+        - "cross_regime_prob_convergent"
+
+# ============================================================================
+# VOL REGIME LABELING (HMM on Realized Volatility)
+# ============================================================================
+
+vol_regime_hmm:
+  name: "Volatility Regime HMM"
+  
+  input_feature: "realized_vol_20d"
+  asset_handling: "pooled"
+  note: "Train one HMM on all 13 assets combined (market-wide volatility regimes)"
+  
+  states:
+    n_states: 4
+    interpretation:
+      0: "low_vol"       # < 30% annualized
+      1: "medium_vol"    # 30-60% annualized
+      2: "high_vol"      # 60-100% annualized
+      3: "spike"         # > 100% annualized
+  
+  hmm_config:
+    library: "hmmlearn"
+    model_type: "GaussianHMM"
+    
+    hyperparameters:
+      n_components: 4
+      covariance_type: "diag"
+      n_iter: 100
+      random_state: 42
+      init_params: "stmc"  # Initialize: start probs, transition, means, covars
+      
+    initialization:
+      method: "GMM_pretrain"
+      note: "Fit Gaussian Mixture Model first, use cluster centers as HMM mean initialization"
+      
+      gmm_config:
+        n_components: 4
+        covariance_type: "full"
+        n_init: 10
+        random_state: 42
+  
+  training:
+    data_source: "train_features_2020_2022.parquet"
+    
+    preprocessing:
+      - "Drop NaN values in realized_vol_20d"
+      - "Convert to annualized percentage (multiply by sqrt(365))"
+      - "Reshape to [n_samples, 1] for HMM input"
+    
+    fit_procedure:
+      step_1: "Fit GMM on realized_vol_20d → get 4 cluster centers"
+      step_2: "Initialize HMM means with GMM centers"
+      step_3: "Fit HMM using Baum-Welch EM algorithm"
+      step_4: "Extract learned transition matrix and emission params"
+    
+    validation:
+      convergence_check: "HMM log-likelihood should increase monotonically"
+      cluster_separation: "Check if 4 states have distinct mean values"
+      transition_sanity: "Diagonal of transition matrix should be > 0.7 (regime persistence)"
+  
+  inference:
+    method: "Viterbi algorithm"
+    purpose: "Find most likely state sequence given observations"
+    note: "This ensures temporally consistent regime labels (no single-day flips)"
+    
+    apply_to:
+      - "train_features_2020_2022.parquet"
+      - "val_features_2023.parquet"
+      - "test_features_2024.parquet"
+      - "holdout_features_2025.parquet"
+    
+    output_per_row:
+      - "vol_regime_label: int (0-3)"
+      - "vol_regime_prob_*: float (state probabilities from forward-backward algorithm)"
+  
+  post_processing:
+    smoothing:
+      method: "3-day rolling mode"
+      rationale: "Avoid label noise from single-day HMM uncertainty"
+      implementation: "If HMM says [2,3,2] over 3 days, label all as 2 (mode)"
+    
+    sanity_checks:
+      - check: "low_vol state has lowest mean realized_vol"
+        action: "If not, re-label states by increasing vol"
+      
+      - check: "State distribution reasonable"
+        rule: "No state should be >60% of data (would indicate collapse)"
+        action: "Log warning if violated"
+
+# ============================================================================
+# TREND REGIME LABELING (HMM on Forward Returns)
+# ============================================================================
+
+trend_regime_hmm:
+  name: "Trend Regime HMM"
+  
+  input_feature: "forward_30d_return"
+  note: "Calculate 30-day forward return for each row, use as HMM observation"
+  
+  feature_engineering:
+    formula: "(close[t+30] - close[t]) / close[t]"
+    handling: "Shift returns by -30 to avoid look-ahead bias"
+    validation: "Last 30 rows of train will have NaN forward returns (expected)"
+  
+  asset_handling: "pooled"
+  note: "Train one HMM on all 13 assets combined (market-wide trend regimes)"
+  
+  states:
+    n_states: 5
+    interpretation:
+      0: "strong_bear"   # < -15% forward return
+      1: "weak_bear"     # -15% to -5%
+      2: "sideways"      # -5% to +5%
+      3: "weak_bull"     # +5% to +15%
+      4: "strong_bull"   # > +15%
+  
+  hmm_config:
+    library: "hmmlearn"
+    model_type: "GaussianHMM"
+    
+    hyperparameters:
+      n_components: 5
+      covariance_type: "diag"
+      n_iter: 100
+      random_state: 42
+    
+    initialization:
+      method: "GMM_pretrain"
+      gmm_config:
+        n_components: 5
+        covariance_type: "full"
+        n_init: 10
+        random_state: 42
+  
+  training:
+    data_source: "train_features_2020_2022.parquet"
+    
+    preprocessing:
+      - "Calculate forward_30d_return"
+      - "Drop rows where forward_30d_return is NaN"
+      - "Convert to percentage"
+      - "Reshape to [n_samples, 1]"
+    
+    fit_procedure:
+      step_1: "Fit GMM on forward returns → 5 cluster centers"
+      step_2: "Sort clusters by mean (strong_bear to strong_bull)"
+      step_3: "Initialize HMM with sorted means"
+      step_4: "Fit HMM"
+    
+    validation:
+      convergence_check: "Log-likelihood increases"
+      state_ordering: "mean[state_0] < mean[state_1] < ... < mean[state_4]"
+      transition_sanity: "Bull → bear transitions should be < 0.1 (rare)"
+  
+  inference:
+    method: "Viterbi algorithm"
+    apply_to: "All feature files (train/val/test/holdout)"
+    
+    output_per_row:
+      - "trend_regime_label: int (0-4)"
+      - "trend_regime_prob_*: float (5 state probabilities)"
+  
+  post_processing:
+    smoothing:
+      method: "7-day rolling mode"
+      rationale: "Trend regimes are stickier than vol regimes, need more smoothing"
+    
+    sanity_checks:
+      - check: "strong_bull state has positive mean return"
+        action: "Re-label if violated"
+      
+      - check: "sideways state is centered near 0%"
+        rule: "|mean| < 3%"
+        action: "Log warning if violated"
+
+# ============================================================================
+# CROSS-SECTIONAL REGIME LABELING (Threshold-Based, Not HMM)
+# ============================================================================
+
+cross_sectional_regime:
+  name: "Cross-Sectional Regime (Correlation-Based)"
+  
+  approach: "Threshold-based (not HMM)"
+  rationale: |
+    Cross-sectional regime is defined by correlation structure, which is already
+    well-captured by pairwise correlation and PCA. HMM adds no value here.
+    Use simple thresholds validated by PCA explained variance.
+  
+  input_features:
+    primary: "average_pairwise_correlation"
+    validation: "pca_pc1_explained_variance"
+  
+  asset_handling: "daily"
+  note: "Calculate correlation matrix each day across all 13 assets"
+  
+  states:
+    n_states: 3
+    interpretation:
+      0: "divergent"    # Low correlation, assets move independently
+      1: "neutral"      # Medium correlation
+      2: "convergent"   # High correlation, market-wide moves
+  
+  labeling_logic:
+    method: "Percentile-based thresholds"
+    
+    step_1_calculate_metric:
+      formula: "average_pairwise_correlation = mean of all 13×12/2 correlations"
+      validation: "pca_pc1_explained_variance > 0.7 confirms convergence"
+    
+    step_2_fit_thresholds:
+      data: "train_features_2020_2022.parquet"
+      method: "Calculate percentiles of average_pairwise_correlation"
+      
+      thresholds:
+        convergent: "> 75th percentile (top 25% of correlation days)"
+        divergent: "< 25th percentile (bottom 25%)"
+        neutral: "Between 25th and 75th percentile"
+    
+    step_3_apply_labels:
+      if: "avg_corr > p75"
+      then: "label = 2 (convergent)"
+      
+      elif: "avg_corr < p25"
+      then: "label = 0 (divergent)"
+      
+      else: "label = 1 (neutral)"
+  
+  validation:
+    pca_check:
+      convergent_state: "PC1 explained variance should be > 70%"
+      divergent_state: "PC1 explained variance should be < 50%"
+      action: "Log warning if violated"
+  
+  output_per_row:
+    - "cross_regime_label: int (0-2)"
+    - "cross_regime_prob_divergent: float (0 or 1, deterministic)"
+    - "cross_regime_prob_neutral: float (0 or 1)"
+    - "cross_regime_prob_convergent: float (0 or 1)"
+    
+  note: "Probabilities are one-hot encoded (deterministic thresholds, not HMM"
+  
+  post_processing:
+    smoothing:
+      method: "5-day rolling mode"
+      rationale: "Correlation structure changes slowly, smooth out noise"
+
+# ============================================================================
+# IMPLEMENTATION WORKFLOW
+# ============================================================================
+
+implementation:
+  script: "scripts/03_generate_regime_labels.py"
+  
+  execution_order:
+    step_1:
+      task: "Load train_features_2020_2022.parquet"
+      validate: "Check required columns exist"
+    
+    step_2:
+      task: "Vol Regime HMM"
+      substeps:
+        - "Preprocess realized_vol_20d"
+        - "Fit GMM → initialize HMM"
+        - "Fit HMM on train data"
+        - "Apply Viterbi to train/val/test/holdout"
+        - "Add vol_regime_* columns"
+    
+    step_3:
+      task: "Trend Regime HMM"
+      substeps:
+        - "Calculate forward_30d_return"
+        - "Fit GMM → initialize HMM"
+        - "Fit HMM on train data"
+        - "Apply Viterbi to all datasets"
+        - "Add trend_regime_* columns"
+    
+    step_4:
+      task: "Cross-Sectional Regime (Thresholds)"
+      substeps:
+        - "Calculate average_pairwise_correlation daily"
+        - "Fit percentile thresholds on train data"
+        - "Apply thresholds to all datasets"
+        - "Add cross_regime_* columns"
+    
+    step_5:
+      task: "Save updated feature files"
+      output:
+        - "data/features/train_features_2020_2022.parquet (with regime labels)"
+        - "data/features/val_features_2023.parquet (with regime labels)"
+        - "data/features/test_features_2024.parquet (with regime labels)"
+        - "data/features/holdout_features_2025.parquet (with regime labels)"
+    
+    step_6:
+      task: "Generate regime labeling report"
+      output: "data/features/regime_labeling_report.md"
+  
+  expected_runtime: "15-30 minutes for 13 assets × 5 years"
+  
+  dependencies:
+    - "hmmlearn"
+    - "sklearn (for GMM initialization)"
+    - "numpy, pandas"
+
+# ============================================================================
+# VALIDATION & QUALITY CHECKS
+# ============================================================================
+
+validation:
+  hmm_convergence:
+    check: "HMM log-likelihood increases during training"
+    threshold: "Must converge within 100 iterations"
+    action: "If not converged, increase n_iter or check data quality"
+  
+  state_separation:
+    vol_regime:
+      check: "4 states have distinct mean values"
+      rule: "mean[state_i+1] > mean[state_i] + 0.05"
+      action: "If states overlap, reduce n_states or investigate data"
+    
+    trend_regime:
+      check: "5 states ordered by mean return"
+      rule: "mean[strong_bear] < mean[weak_bear] < ... < mean[strong_bull]"
+      action: "If not ordered, re-label states"
+  
+  transition_matrix:
+    vol_regime:
+      diagonal_persistence: "> 0.7 (regimes should be sticky)"
+      rare_transitions: "spike → low_vol should be < 0.05"
+    
+    trend_regime:
+      diagonal_persistence: "> 0.75 (trends persist longer)"
+      directional_transitions: "strong_bull → strong_bear < 0.02 (rare flips)"
+  
+  label_distribution:
+    check: "No single state dominates"
+    rule: "Each state should be 10-40% of data"
+    action: "If one state is >60%, HMM might have collapsed to one cluster"
+  
+  temporal_consistency:
+    check: "Smoothing reduces label noise"
+    rule: "After smoothing, single-day regime flips should be < 5% of data"
+    action: "If too many flips, increase smoothing window"
+
+# ============================================================================
+# OUTPUT REPORT TEMPLATE
+# ============================================================================
+
+regime_labeling_report:
+  format: "markdown"
+  location: "data/features/regime_labeling_report.md"
+  
+  sections:
+    summary:
+      - "Total rows labeled (train/val/test/holdout)"
+      - "Date range per dataset"
+      - "HMM convergence status (converged? iterations?)"
+    
+    vol_regime:
+      - "State distribution (% in each of 4 states)"
+      - "Mean realized vol per state"
+      - "Transition matrix (4×4)"
+      - "Example regime sequence (BTC, 2024-01-01 to 2024-01-31)"
+    
+    trend_regime:
+      - "State distribution (% in each of 5 states)"
+      - "Mean forward return per state"
+      - "Transition matrix (5×5)"
+      - "Example regime sequence"
+    
+    cross_regime:
+      - "State distribution (% in each of 3 states)"
+      - "Percentile thresholds used (p25, p75)"
+      - "PCA validation (PC1 explained variance by regime)"
+      - "Example regime sequence"
+    
+    validation_checks:
+      - "All checks passed? (yes/no per check)"
+      - "Warnings or issues found"
+
+# ============================================================================
+# USAGE EXAMPLE
+# ============================================================================
+
+usage:
+  command: "python scripts/03_generate_regime_labels.py --config schema/regime_labeling.yaml"
+  
+  expected_output:
+    - "Updated feature files with 13 new regime columns each"
+    - "regime_labeling_report.md with HMM diagnostics"
+    - "Saved HMM models (optional): models/vol_regime_hmm.pkl"
+
+# ============================================================================
+# NEXT STEPS (After Labeling)
+# ============================================================================
+
+next_steps:
+  - script: "scripts/04_train_vol_regime.py"
+    input: "train_features_2020_2022.parquet (with vol_regime labels)"
+    goal: "Train LSTM to predict vol_regime_label from features"
+  
+  - script: "scripts/05_train_trend_regime.py"
+    input: "train_features_2020_2022.parquet (with trend_regime labels)"
+    goal: "Train LSTM to predict trend_regime_label"
+  
+  - script: "scripts/06_train_cross_regime.py"
+    input: "train_features_2020_2022.parquet (with cross_regime labels)"
+    goal: "Train GNN to predict cross_regime_label"
+
+# ============================================================================
+# CHANGELOG
+# ============================================================================
+
+changelog:
+  - version: "1.0"
+    date: "2025-01-06"
+    changes:
+      - "Initial specification"
+      - "HMM for Vol and Trend regimes (Path A approach)"
+      - "Threshold-based for Cross-Sectional regime"
+      - "GMM initialization for HMM stability"
+
+# ============================================================================
+# END OF SPEC
+# ============================================================================

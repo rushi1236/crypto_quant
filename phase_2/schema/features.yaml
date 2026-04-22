@@ -1,0 +1,408 @@
+# ============================================================================
+# FEATURE ENGINEERING SPECIFICATION
+# Phase 2: Regime-Aware Trading System
+# ============================================================================
+#
+# Philosophy: 80% Quant (statistical/ML) + 20% TA (mathematically sound only)
+# Approach: Calculate all candidate features, then do feature selection
+# Target: Feed three regime models (Vol, Trend, Cross-Sectional)
+#
+# ============================================================================
+
+feature_universe:
+  total_philosophy: "Phase 1 was volatility-focused. Phase 2 adds regime-specific features."
+  
+  split_ratio:
+    quant_features: 80  # Statistical, ML-derived, microstructure
+    ta_features: 20     # Only mathematically justified TA
+  
+  data_requirements:
+    minimum: "Daily OHLCV for 13 assets (2020-2025)"
+    optional: "Deribit implied vol, Binance orderbook depth"
+    future: "On-chain metrics, funding rates"
+
+# ============================================================================
+# CORE FEATURES (Have Data, Know They're Relevant)
+# ============================================================================
+
+core_features:
+  description: "These features are calculable from current data and have clear regime relevance"
+  
+  volatility_core:
+    source: "Daily OHLCV aggregates"
+    features:
+      - name: "realized_vol_5d"
+        formula: "Rolling 5-day std of log returns"
+        regime_target: "Vol Regime (short-term vol changes)"
+        
+      - name: "realized_vol_10d"
+        formula: "Rolling 10-day std of log returns"
+        regime_target: "Vol Regime (medium-term vol)"
+        
+      - name: "realized_vol_20d"
+        formula: "Rolling 20-day std of log returns"
+        regime_target: "Vol Regime (primary vol measure)"
+        
+      - name: "realized_vol_60d"
+        formula: "Rolling 60-day std of log returns"
+        regime_target: "Vol Regime (long-term vol baseline)"
+      
+      - name: "atr_14d"
+        formula: "14-period Average True Range"
+        regime_target: "Vol Regime (range-based vol)"
+        
+      - name: "parkinson_vol"
+        formula: "sqrt((1/(4*ln(2))) * (ln(high/low))^2)"
+        regime_target: "Vol Regime (intraday range estimator)"
+        
+      - name: "garman_klass_vol"
+        formula: "0.5*(ln(high/low))^2 - (2*ln(2)-1)*(ln(close/open))^2"
+        regime_target: "Vol Regime (more efficient than Parkinson)"
+        note: "Uses open, high, low, close → better estimator"
+      
+      - name: "vol_of_vol"
+        formula: "Rolling 20d std of realized_vol_20d"
+        regime_target: "Vol Regime (detects regime transitions)"
+        
+      - name: "volume_volatility"
+        formula: "Rolling 20d std of daily volume"
+        regime_target: "Vol Regime (liquidity vol proxy)"
+      
+      - name: "returns_squared"
+        formula: "Daily log return squared"
+        regime_target: "Vol Regime (GARCH-like input)"
+  
+  price_momentum_core:
+    source: "Daily close prices"
+    features:
+      - name: "log_return"
+        formula: "ln(close[t] / close[t-1])"
+        regime_target: "Trend Regime (daily directional move)"
+        
+      - name: "momentum_20d"
+        formula: "(close[t] - close[t-20]) / close[t-20]"
+        regime_target: "Trend Regime (short-term trend)"
+        
+      - name: "momentum_50d"
+        formula: "(close[t] - close[t-50]) / close[t-50]"
+        regime_target: "Trend Regime (medium-term trend)"
+        
+      - name: "close_normalized"
+        formula: "z-score of close over 200d rolling window"
+        regime_target: "Trend Regime (price level relative to history)"
+        
+      - name: "linear_regression_slope_20d"
+        formula: "Slope of linear fit on close[t-20:t]"
+        regime_target: "Trend Regime (objective trend measure)"
+        
+      - name: "rate_of_change_10d"
+        formula: "(close[t] - close[t-10]) / close[t-10]"
+        regime_target: "Trend Regime (short-term velocity)"
+  
+  volume_core:
+    source: "Daily volume"
+    features:
+      - name: "volume_normalized"
+        formula: "volume[t] / rolling_mean(volume, 30d)"
+        regime_target: "Trend Regime (volume confirmation)"
+        
+      - name: "volume_change"
+        formula: "(volume[t] - volume[t-1]) / volume[t-1]"
+        regime_target: "Trend Regime (volume acceleration)"
+  
+  cross_asset_core:
+    source: "Multi-asset returns matrix"
+    features:
+      - name: "rolling_correlation_to_btc_30d"
+        formula: "Pearson correlation of returns[asset, BTC] over 30d"
+        regime_target: "Cross-Sectional Regime (convergence measure)"
+        
+      - name: "rolling_beta_to_btc_60d"
+        formula: "Cov(asset, BTC) / Var(BTC) over 60d"
+        regime_target: "Cross-Sectional Regime (systematic risk)"
+        
+      - name: "correlation_change_7d"
+        formula: "corr[t] - corr[t-7]"
+        regime_target: "Cross-Sectional Regime (regime shift detector)"
+        
+      - name: "pca_pc1_explained_variance"
+        formula: "Explained variance ratio of first principal component"
+        regime_target: "Cross-Sectional Regime (market-wide factor)"
+        note: "Run PCA on 13-asset return matrix daily"
+        
+      - name: "average_pairwise_correlation"
+        formula: "Mean of all pairwise correlations (13 assets)"
+        regime_target: "Cross-Sectional Regime (simple convergence metric)"
+
+# ============================================================================
+# CANDIDATE FEATURES (Calculate, Then Feature Selection)
+# ============================================================================
+
+candidate_features:
+  description: "Mathematically sound, but need to test if they improve model performance"
+  
+  statistical_moments:
+    rationale: "Capture tail risk and distribution shape"
+    selection_criteria: "Keep if mutual information with target > threshold"
+    
+    features:
+      - name: "returns_skewness_30d"
+        formula: "Skewness of 30d log returns"
+        hypothesis: "Predicts asymmetric vol spikes (crash vs melt-up)"
+        regime_target: "Vol Regime (tail risk indicator)"
+        
+      - name: "returns_kurtosis_30d"
+        formula: "Kurtosis of 30d log returns"
+        hypothesis: "Detects fat-tailed regimes (extreme moves)"
+        regime_target: "Vol Regime (tail behavior)"
+  
+  technical_indicators_20pct:
+    rationale: "Only mathematically justified, no magic lines"
+    selection_criteria: "Keep if non-redundant with core features"
+    
+    features:
+      - name: "adx_14d"
+        formula: "Average Directional Index (14-period)"
+        hypothesis: "Measures trend strength (not direction)"
+        regime_target: "Trend Regime (trend vs chop classifier)"
+        
+      - name: "bollinger_band_width"
+        formula: "(upper_band - lower_band) / middle_band"
+        hypothesis: "Volatility proxy (standardized channel)"
+        regime_target: "Vol Regime (confirms vol expansion/contraction)"
+        note: "Redundant with ATR? Test correlation."
+  
+  lag_features:
+    rationale: "Capture regime persistence (volatility clustering, trend momentum)"
+    selection_criteria: "Keep if autocorrelation of target is significant"
+    
+    features:
+      - name: "vol_lag1"
+        formula: "realized_vol_20d[t-1]"
+        hypothesis: "Volatility clusters (high vol follows high vol)"
+        regime_target: "Vol Regime (persistence indicator)"
+        
+      - name: "vol_lag5"
+        formula: "realized_vol_20d[t-5]"
+        hypothesis: "Medium-term vol memory"
+        regime_target: "Vol Regime"
+        
+      - name: "momentum_lag1"
+        formula: "momentum_20d[t-1]"
+        hypothesis: "Trends persist (momentum begets momentum)"
+        regime_target: "Trend Regime"
+
+# ============================================================================
+# FUTURE FEATURES (Need Additional Data Sources)
+# ============================================================================
+
+future_features:
+  description: "High-value features requiring new data pipelines"
+  implementation_timeline: "After core regime models trained (Week 4+)"
+  
+  implied_volatility:
+    source: "Deribit Options API"
+    timeline: "Week 4 (after spot models proven)"
+    
+    features:
+      - name: "implied_vol_30d_atm"
+        formula: "ATM 30-day implied vol from options"
+        hypothesis: "Market's forward vol expectation"
+        regime_target: "Vol Regime (predictive vs realized vol gap)"
+        data_availability: "BTC and ETH only (liquid option markets)"
+        
+      - name: "vol_risk_premium"
+        formula: "implied_vol - realized_vol"
+        hypothesis: "When positive, market expects vol increase"
+        regime_target: "Vol Regime (regime change predictor)"
+  
+  microstructure:
+    source: "Binance Orderbook Depth API"
+    timeline: "Week 5+ (if time permits)"
+    rate_limit_concern: "High frequency requests, may hit limits"
+    
+    features:
+      - name: "bid_ask_spread_bps"
+        formula: "(ask - bid) / mid * 10000"
+        hypothesis: "Widening spread = stress/uncertainty"
+        regime_target: "Vol Regime (liquidity stress indicator)"
+        
+      - name: "volume_imbalance"
+        formula: "(buy_volume - sell_volume) / total_volume"
+        hypothesis: "Directional pressure"
+        regime_target: "Trend Regime (flow direction)"
+        note: "Requires trade-level data (buy/sell tagged)"
+        
+      - name: "trade_intensity"
+        formula: "Number of trades per hour"
+        hypothesis: "High intensity = regime transition"
+        regime_target: "Vol Regime"
+        
+      - name: "large_trade_frequency"
+        formula: "Count of trades > $100k per day"
+        hypothesis: "Whale activity predicts moves"
+        regime_target: "Trend Regime"
+  
+  derivatives:
+    source: "Binance Futures API"
+    timeline: "Week 5+"
+    
+    features:
+      - name: "funding_rate"
+        formula: "Perpetual futures funding rate (8h)"
+        hypothesis: "Extreme funding = overheated/oversold"
+        regime_target: "Trend Regime (sentiment proxy)"
+        
+      - name: "open_interest_change"
+        formula: "(OI[t] - OI[t-1]) / OI[t-1]"
+        hypothesis: "Rising OI = position building"
+        regime_target: "Trend Regime (conviction measure)"
+        
+      - name: "liquidations_24h"
+        formula: "Total USD liquidated in last 24h"
+        hypothesis: "Liquidation cascades mark regime extremes"
+        regime_target: "Vol Regime (crash risk)"
+  
+  sentiment:
+    source: "LangChain News Pipeline (Week 5)"
+    timeline: "Week 5 (LLM integration phase)"
+    
+    features:
+      - name: "news_sentiment_score"
+        formula: "LLM-aggregated sentiment (-1 to +1)"
+        hypothesis: "News drives regime shifts"
+        regime_target: "All three regimes (external shock detector)"
+        note: "Retrain models after this is available"
+
+# ============================================================================
+# META FEATURES (For PPO Agent, Not Regime Models)
+# ============================================================================
+
+meta_features:
+  description: "Outputs of regime models, used by PPO agent for allocation decisions"
+  usage: "These are NOT inputs to regime models (circular). They're inputs to meta-model."
+  
+  regime_model_outputs:
+    - name: "vol_regime_probs"
+      formula: "[P(low), P(med), P(high), P(spike)] from Vol LSTM"
+      usage: "PPO agent uses to decide position sizing"
+      
+    - name: "trend_regime_probs"
+      formula: "[P(strong_bull), P(weak_bull), P(sideways), P(weak_bear), P(strong_bear)] from Trend LSTM"
+      usage: "PPO agent uses to decide long/short bias"
+      
+    - name: "cross_regime_probs"
+      formula: "[P(convergent), P(neutral), P(divergent)] from GNN"
+      usage: "PPO agent uses to decide diversification vs concentration"
+  
+  regime_derived:
+    - name: "vol_regime_entropy"
+      formula: "-sum(p * log(p)) for vol_regime_probs"
+      usage: "Measures model uncertainty (high entropy = unsure)"
+      
+    - name: "trend_regime_persistence"
+      formula: "Number of consecutive days in current trend regime"
+      usage: "Detects when trend is exhausted"
+      
+    - name: "cross_regime_transition_prob"
+      formula: "1 - max(cross_regime_probs)"
+      usage: "High when near regime boundary"
+      
+    - name: "regime_alignment"
+      formula: "Cosine similarity of [vol, trend, cross] regime vectors"
+      usage: "Do all models agree, or conflicting signals?"
+
+# ============================================================================
+# FORBIDDEN FEATURES (Never Use)
+# ============================================================================
+
+forbidden_features:
+  rationale: "Chartism, not quant. No statistical basis."
+  
+  never_use:
+    - "RSI (arbitrary overbought/oversold levels)"
+    - "MACD (lagging, redundant with price)"
+    - "Fibonacci retracements (numerology)"
+    - "Elliott waves (pattern fitting)"
+    - "Ichimoku cloud (overcomplicated MAs)"
+    - "Stochastic oscillator (bounded indicators are arbitrary)"
+    - "Support/resistance lines (subjective)"
+  
+  reasoning: "If it has 'overbought/oversold' or support/resistance, it's not quant."
+
+# ============================================================================
+# FEATURE SELECTION PROTOCOL
+# ============================================================================
+
+feature_selection:
+  timing: "After calculating all core + candidate features, before training models"
+  
+  methods:
+    correlation_analysis:
+      goal: "Remove redundant features (correlation > 0.9)"
+      example: "If bollinger_band_width and ATR correlate > 0.9, drop one"
+      
+    mutual_information:
+      goal: "Rank features by predictive power of target (regime label)"
+      library: "sklearn.feature_selection.mutual_info_classif"
+      threshold: "Keep features with MI > 0.05"
+      
+    ablation_study:
+      goal: "Test if removing feature X hurts model accuracy"
+      protocol:
+        - "Train model with all features → baseline accuracy"
+        - "For each feature: retrain without it → measure accuracy drop"
+        - "Drop features where accuracy drop < 1%"
+  
+  target_dimensions:
+    vol_regime_lstm: "Select top 5 features"
+    trend_regime_lstm: "Select top 4 features"
+    cross_sectional_gnn: "Use all cross-asset features (they're the regime definition)"
+
+# ============================================================================
+# IMPLEMENTATION NOTES
+# ============================================================================
+
+implementation:
+  aggregation:
+    input: "1-minute OHLCV parquet files per asset per day"
+    output: "Single daily features parquet: [date, ticker, feature1, feature2, ...]"
+    structure: "Long format (one row per asset per day)"
+    
+  data_pipeline:
+    step_1: "Aggregate 1-min → daily OHLCV (high, low, open, close, volume)"
+    step_2: "Calculate single-asset features (vol, momentum, price)"
+    step_3: "Calculate cross-asset features (correlations, PCA)"
+    step_4: "Generate regime labels (HMM for vol/trend, threshold for cross)"
+    step_5: "Feature selection (correlation, MI, ablation)"
+    step_6: "Save final feature set for model training"
+  
+  file_output:
+    training_set: "data/features/train_features_2020_2022.parquet"
+    validation_set: "data/features/val_features_2023.parquet"
+    test_set: "data/features/test_features_2024.parquet"
+    holdout_set: "data/features/holdout_features_2025.parquet"
+
+# ============================================================================
+# VALIDATION CHECKLIST
+# ============================================================================
+
+validation:
+  before_training:
+    - "No NaN values in features (or strategy for handling them)"
+    - "No look-ahead bias (all features use t-1 or earlier data)"
+    - "Train/val/test/holdout have no temporal overlap"
+    - "Feature distributions are stable across splits (no regime-specific features)"
+    - "Cross-asset features calculated correctly (no self-correlation bugs)"
+  
+  post_selection:
+    - "Selected features are interpretable (can explain why model chose them)"
+    - "Feature importance matches intuition (vol features important for vol regime)"
+    - "No redundant features remaining (correlation matrix clean)"
+
+# ============================================================================
+# END OF FEATURES SPEC
+# ============================================================================
+
+
+

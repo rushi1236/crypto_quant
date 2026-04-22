@@ -1,0 +1,14 @@
+[2026-03-11 17:33:51,883] INFO: ================================================================================
+[2026-03-11 17:33:51,883] INFO: FEATURE SELECTION
+[2026-03-11 17:33:51,883] INFO: ================================================================================
+[2026-03-11 17:33:51,930] INFO: Loaded train_features_2020_2022.parquet: 10700 rows x 57 columns
+[2026-03-11 17:33:52,784] INFO: vol selection complete: 21 candidates, 5 selected
+[2026-03-11 17:33:53,150] INFO: trend selection complete: 9 candidates, 4 selected
+[2026-03-11 17:33:53,155] INFO: cross selection complete: 4 usable features retained
+[2026-03-11 17:33:53,157] INFO: Saved /home/rushi/crypto/phase_2/data/features_with_hmm/selected_features_vol.json
+[2026-03-11 17:33:53,157] INFO: Saved /home/rushi/crypto/phase_2/data/features_with_hmm/selected_features_trend.json
+[2026-03-11 17:33:53,157] INFO: Saved /home/rushi/crypto/phase_2/data/features_with_hmm/selected_features_cross.json
+[2026-03-11 17:33:53,177] INFO: Saved /home/rushi/crypto/phase_2/data/features_with_hmm/feature_selection_report.md
+[2026-03-11 17:33:53,177] INFO: ================================================================================
+[2026-03-11 17:33:53,177] INFO: FEATURE SELECTION COMPLETE
+[2026-03-11 17:33:53,177] INFO: ================================================================================

@@ -1,0 +1,393 @@
+# ============================================================================
+# CRYPTO MARKETS - FEATURE ENGINEERING
+# ============================================================================
+# Project: Quantitative Trading System for Crypto Markets
+# Phase: Feature Engineering for Volatility Prediction
+# Purpose: YC-backed Quant Startup Interview Specification
+# ============================================================================
+
+metadata:
+  project: "Crypto Markets Quant Trading"
+  component: "Feature Engineering & Target Creation"
+  version: "1.0"
+  status: "Production Ready"
+  total_features: 28
+  
+  feature_categories:
+    - "6 price-based"
+    - "8 volatility"
+    - "2 volume"
+    - "3 calendar"
+    - "5 lags"
+    - "4 cross-asset (crypto-specific)"
+
+# ============================================================================
+# 1. SYSTEM OVERVIEW
+# ============================================================================
+system_overview:
+  objective: |
+    Create 28 features for daily crypto volatility prediction, including:
+    - Traditional features (price, volume, volatility)
+    - Cross-asset features (BTC as reference asset)
+    - Temporal features WITHOUT look-ahead bias
+    
+    CRITICAL INNOVATION: Cross-asset features (ETH/BTC ratio, correlation)
+    capture crypto market structure where BTC dominates.
+  
+  philosophy:
+    no_look_ahead: "All features use data up to time t, target uses t+1"
+    24_7_markets: "No weekend gaps, but weekend patterns still exist"
+    btc_reference: "BTC is market leader (like Nifty for Indian stocks)"
+    
+  pipeline:
+    input: "Daily OHLCV (train/val/test/hold CSV files)"
+    processing: "Per-ticker features → cross-asset features → merge"
+    output: "Feature sets with target_vol column"
+
+# ============================================================================
+# 2. FEATURE CATEGORIES
+# ============================================================================
+features:
+  price_based:
+    count: 6
+    list:
+      - "log_return: log(close[t]/close[t-1]) - daily returns"
+      - "squared_return: log_return² - GARCH input"
+      - "abs_return: |log_return| - volatility proxy"
+      - "high_low_range: (high-low)/close - intraday volatility"
+      - "close_range: pct_change(close) - simple return"
+      - "overnight_gap: (open-close[t-1])/close[t-1] - 24/7 gap"
+  
+  volatility:
+    count: 8
+    list:
+      - "realized_vol_5d: rolling_std(log_return, 5) - short-term vol"
+      - "realized_vol_22d: rolling_std(log_return, 22) - monthly vol"
+      - "realized_vol_60d: rolling_std(log_return, 60) - quarterly vol"
+      - "parkinson_vol: sqrt((1/(4*ln(2))) * (ln(high/low))²) - Parkinson 1980"
+      - "ewm_vol: ewm_std(log_return, span=22) - exponentially weighted"
+      - "rv_daily: squared_return - HAR-V daily component"
+      - "rv_weekly: rolling_mean(squared_return, 5) - HAR-V weekly"
+      - "rv_monthly: rolling_mean(squared_return, 22) - HAR-V monthly (Corsi 2009)"
+  
+  volume:
+    count: 2
+    list:
+      - "volume_change: volume/volume[t-1] - 1 - volume shock detector"
+      - "relative_volume: volume/rolling_mean(volume,20) - above/below average"
+    note: "Crypto volume is noisy (wash trading), relative measures more reliable"
+  
+  calendar:
+    count: 3
+    list:
+      - "day_of_week: date.dayofweek (0=Mon, 6=Sun) - weekday patterns"
+      - "month: date.month (1-12) - seasonal patterns"
+      - "is_weekend: (dayofweek >= 5).astype(int) - 24/7 but patterns differ"
+    note: "Crypto trades 24/7 but weekend patterns exist (lower volume, higher vol)"
+  
+  lags:
+    count: 5
+    list:
+      - "vol_lag1: realized_vol_5d.shift(1) - yesterday's vol"
+      - "vol_lag5: realized_vol_5d.shift(5) - last week's vol"
+      - "vol_lag22: realized_vol_5d.shift(22) - last month's vol"
+      - "squared_return_lag1: squared_return.shift(1) - GARCH"
+      - "squared_return_lag5: squared_return.shift(5) - weekly variance"
+    purpose: "Capture autoregressive nature of volatility (volatility clustering)"
+  
+  cross_asset:
+    count: 4
+    list:
+      - "eth_btc_ratio: ETH_close/BTC_close - ETH relative strength"
+      - "sol_btc_ratio: SOL_close/BTC_close - SOL relative strength"
+      - "corr_with_btc: rolling_corr(ticker_return, BTC_return, 30) - BTC correlation"
+      - "btc_btc_ratio: 1.0 (constant) - BTC reference"
+    
+    crypto_innovation: |
+      Unlike equities (Nifty as composite index), crypto uses BTC as reference:
+      - BTC dominates 40-60% market cap
+      - Altcoins follow BTC directionally
+      - ETH/BTC ratio is actively traded pair
+      
+      Implementation: Pivot data, calculate ratios/correlations, BTC gets 1.0/1.0
+
+# ============================================================================
+# 3. TARGET VARIABLE
+# ============================================================================
+target_variable:
+  name: "target_vol"
+  definition: "Next-day realized volatility (absolute return)"
+  
+  formula: "abs(log_return).shift(-1)"
+  
+  implementation: |
+    # CRITICAL: shift(-1) to get NEXT day's volatility
+    target = np.abs(log_return).shift(-1)
+  
+  temporal_structure:
+    features: "All features use data up to time t"
+    target: "Uses data from time t+1 (shift(-1))"
+    verification: "Feature date < Target date (no look-ahead)"
+  
+  statistics:
+    train:
+      count: 4706
+      mean: 0.035959
+      median: 0.023410
+      std: 0.040361
+      min: 0.000000
+      max: 0.590534
+      
+    validation:
+      count: 1092
+      mean: 0.022845
+      median: 0.014295
+      std: 0.026532
+      
+    test:
+      count: 1095
+      mean: 0.025737
+      median: 0.018809
+      std: 0.024013
+  
+  distribution: "Right-skewed (mean > median), typical for volatility"
+  
+  regime_shift: "Train/test differ by 28.4% (mild regime change)"
+
+# ============================================================================
+# 4. TEMPORAL HANDLING (NO LOOK-AHEAD BIAS)
+# ============================================================================
+temporal_safety:
+  critical_rule: "Features at time t, target at time t+1"
+  
+  implementation_pattern:
+    per_ticker_processing: |
+      for ticker in ['BTC', 'ETH', 'SOL']:
+          ticker_df = df[df['ticker'] == ticker].sort_values('date')
+          
+          # Features use .shift(1), .shift(5), .rolling() - PAST ONLY
+          features['vol_lag1'] = realized_vol_5d.shift(1)
+          features['log_return'] = log(close / close.shift(1))
+          
+          # Target uses .shift(-1) - FUTURE
+          target = abs(log_return).shift(-1)
+  
+  verification:
+    sanity_check: |
+      Sample row index: 2353
+      Feature date: 2018-12-11
+      Target value: 0.018627 (from 2018-12-12)
+      
+      ✓ Feature date < Target date (no look-ahead)
+  
+  why_per_ticker: |
+    Process each ticker separately, then combine. This ensures:
+    - Rolling windows calculated correctly (no data bleeding across tickers)
+    - Cross-asset features added AFTER per-ticker features
+    - Clean temporal boundaries
+
+# ============================================================================
+# 5. FEATURE STATISTICS
+# ============================================================================
+feature_statistics:
+  high_volatility_features:
+    log_return:
+      train: "mean=0.000809, std=0.054070 (5.4% daily vol)"
+      note: "Crypto is ~3x more volatile than equities (1.5-2% daily)"
+      
+    abs_return:
+      train: "mean=0.035979 (3.6% mean absolute return)"
+      note: "Compare to Indian equities: 1.24% mean absolute return"
+      
+    high_low_range:
+      train: "mean=0.076107 (7.6% intraday range)"
+      note: "Compare to Indian equities: 2.3% intraday range"
+  
+  cross_asset_patterns:
+    eth_btc_ratio:
+      train: "mean=0.048162, std=0.022265"
+      range: "0.016 to 0.113 (ETH is 1.6% to 11.3% of BTC price)"
+      missing: "59.3% in train (SOL data starts Aug 2020)"
+      
+    corr_with_btc:
+      train: "mean=0.844934, std=0.237498"
+      interpretation: "ETH/SOL ~84% correlated with BTC (high)"
+      range: "-0.59 to 1.0 (occasionally decorrelates)"
+      
+    sol_btc_ratio:
+      train: "mean=0.001467 (SOL is 0.15% of BTC price)"
+      missing: "81.5% in train (launched Aug 2020)"
+  
+  missing_data_patterns:
+    rolling_windows: "~1-4% missing (initial rows of each ticker)"
+    cross_asset: "59-82% missing (SOL launched mid-training period)"
+    handling: "Models handle missing natively (LightGBM) or drop rows (HAR-V)"
+
+# ============================================================================
+# 6. SANITY CHECKS
+# ============================================================================
+sanity_checks:
+  check_1_no_look_ahead:
+    test: "Features at time t, target at time t+1"
+    verification: "Sample row: feature_date=2018-12-11, target from 2018-12-12"
+    result: "✓ PASS"
+    
+  check_2_no_temporal_overlap:
+    test: "Train end < Val start < Test start"
+    verification: |
+      Train end: 2022-12-30
+      Val start: 2023-01-01
+      Val end: 2023-12-30
+      Test start: 2024-01-01
+    result: "✓ PASS (no overlap)"
+    
+  check_3_missing_data:
+    train: "7.6% missing (rolling window initialization)"
+    val: "9.2% missing"
+    test: "9.2% missing"
+    result: "✓ Acceptable (missing from initial setup, not gaps)"
+    
+  check_4_data_leakage:
+    rolling_features: "Calculated fresh on each split using only past data ✓"
+    normalization: "Not applied yet (will use train stats when needed) ✓"
+    cross_asset: "Use only contemporaneous data ✓"
+    result: "✓ No leakage detected"
+
+# ============================================================================
+# 7. OUTPUT FILES
+# ============================================================================
+output_files:
+  train: "data/features/train_features.csv (4,706 rows × 37 cols)"
+  val: "data/features/val_features.csv (1,092 rows × 37 cols)"
+  test: "data/features/test_features.csv (1,095 rows × 37 cols)"
+  hold: "data/features/hold_features.csv (816 rows × 37 cols)"
+  
+  columns:
+    metadata: "date, ticker (2 columns)"
+    ohlcv: "open, high, low, close, volume (5 columns)"
+    features: "28 engineered features"
+    target: "target_vol (1 column)"
+    total: "37 columns"
+
+# ============================================================================
+# 8. CRYPTO VS EQUITIES COMPARISON
+# ============================================================================
+crypto_vs_equities:
+  volatility_levels:
+    crypto: "3.6% mean daily absolute return"
+    equities: "1.2% mean daily absolute return"
+    ratio: "3x more volatile"
+    
+  market_structure:
+    crypto: "BTC as reference asset (40-60% market cap)"
+    equities: "Nifty 50 as market index (weighted average)"
+    difference: "Crypto has dominant leader, not composite index"
+    
+  trading_patterns:
+    crypto: "24/7 trading (no weekends/holidays)"
+    equities: "Mon-Fri only (weekends = gaps)"
+    implication: "Weekend patterns exist but no missing data"
+    
+  cross_asset_features:
+    crypto: "ETH/BTC ratio, correlation with BTC"
+    equities: "nifty_return, nifty_vol"
+    crypto_advantage: "Direct pair relationships (ETH/BTC is traded pair)"
+
+# ============================================================================
+# 9. INTERVIEW TALKING POINTS
+# ============================================================================
+interview_highlights:
+  technical_depth:
+    crypto_domain_knowledge:
+      - "BTC as reference asset (not composite index like Nifty)"
+      - "ETH/BTC ratio is actively traded pair"
+      - "24/7 markets but weekend patterns exist"
+      - "3x equity volatility (5.4% vs 1.6% daily std)"
+      
+    feature_engineering:
+      - "28 features across 6 categories"
+      - "HAR-V components (Corsi 2009 academic standard)"
+      - "Parkinson high-low estimator (variance estimation)"
+      - "Cross-asset correlation (30-day rolling)"
+      
+    temporal_safety:
+      - "Per-ticker processing (no data bleeding)"
+      - "Features at t, target at t+1 (shift(-1))"
+      - "Sanity checks verify no look-ahead bias"
+  
+  what_makes_impressive:
+    crypto_specific_innovation: |
+      Cross-asset features are crypto-specific innovation:
+      - ETH/BTC ratio (0.016 to 0.113 range)
+      - 30-day rolling correlation (mean 0.84)
+      - BTC as reference (not composite index)
+      Shows understanding of crypto market structure, not just
+      copying equity strategies.
+    
+    production_mindset: |
+      - Per-ticker processing (clean boundaries)
+      - Missing data handled properly (SOL launched mid-period)
+      - Temporal verification (sanity check on sample row)
+      - Feature statistics documented (interview-ready)
+    
+    academic_rigor: |
+      - HAR-V components (Corsi 2009)
+      - Parkinson volatility (1980 paper)
+      - Exponentially weighted volatility (Riskmetrics)
+      Shows familiarity with volatility forecasting literature.
+  
+  key_achievements:
+    - "28 features (6 categories including cross-asset)"
+    - "Cross-asset features (crypto-specific innovation)"
+    - "No look-ahead bias (verified with sanity checks)"
+    - "7,723 → 7,709 rows (only 14 lost to shift(-1))"
+    - "Production-ready (missing data handled, temporal safety)"
+
+# ============================================================================
+# 10. NEXT STEPS
+# ============================================================================
+pipeline_progression:
+  current_stage: "✓ Feature Engineering (Phase 1, Step 2 complete)"
+  
+  next_stage: "Phase 1, Step 3: Model Training"
+  
+  models_to_train:
+    garch: "Per-ticker GARCH(1,1) (econometric baseline)"
+    harv: "HAR-V using rv_daily/weekly/monthly components"
+    lightgbm: "Gradient boosting with all 28 features"
+    
+  expected_challenges:
+    high_volatility: "Crypto is 3x more volatile → predictions harder"
+    regime_changes: "Crypto cycles (bull 2017, bear 2018, bull 2021, etc.)"
+    cross_asset: "ETH/SOL behavior differs in bull vs bear markets"
+
+# ============================================================================
+# CONCLUSION
+# ============================================================================
+conclusion:
+  summary: |
+    Engineered 28 features for crypto volatility prediction:
+    - 6 price-based (log returns, squared returns, ranges)
+    - 8 volatility (HAR-V components, Parkinson, EWM)
+    - 2 volume (change, relative)
+    - 3 calendar (day of week, month, weekend)
+    - 5 lags (autoregressive components)
+    - 4 cross-asset (ETH/BTC ratio, correlation - CRYPTO-SPECIFIC)
+    
+    Temporal safety verified: no look-ahead bias, clean splits.
+  
+  metrics:
+    features: 28
+    output_rows: "7,709 (only 14 lost to shift(-1))"
+    missing_data: "7-9% (rolling windows, acceptable)"
+    cross_asset_innovation: "4 features (BTC reference)"
+  
+  ready_for:
+    - "Model training (GARCH, HAR-V, LightGBM)"
+    - "Technical interviews (explain cross-asset features)"
+    - "Production deployment (temporal safety verified)"
+    - "Academic publication (HAR-V, Parkinson, proper methodology)"
+
+# ============================================================================
+# END OF SPECIFICATION
+# ============================================================================

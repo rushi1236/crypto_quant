@@ -1,0 +1,1207 @@
+# ============================================================================
+# PHASE 2 SPECIFICATION: CRYPTO QUANT TRADING (ML + RL FOCUSED)
+# From Research to Live Deployment with Regime-Aware Intelligence
+# ============================================================================
+#
+# Focus: 90% Crypto | 10% Dalal Street (Validation + Pivot Protocol)
+# Timeline: 9 weeks to live trading with real capital
+# Capital: ₹15,000 (~$180 USD) learning → earning stakes
+# Philosophy: Deploy profitable regime-aware system backed by modern ML/RL
+#
+# YC-Friendly Tech: PyTorch, GNN, PPO, LangChain, SQL
+# Quant Focus: 80% statistical/ML features, 20% mathematically-sound TA
+#
+# ============================================================================
+
+project:
+  name: "Crypto Regime-Aware Trading System - Phase 2"
+  version: "2.0"
+  start_date: "2025-01-06"
+  target_live_date: "2025-02-24"  # Week 7 (after 6 weeks of development + paper trading)
+  
+objectives:
+  primary: "Deploy live regime-adaptive trading system that survives drawdowns and compounds capital"
+  secondary: "Build YC-demonstrable ML/RL infrastructure with explainable regime intelligence"
+  
+  success_criteria:
+    - "Three regime models (vol/trend/cross-sectional) achieve >70% regime classification accuracy on 2024 data"
+    - "PPO agent achieves positive Sortino ratio in paper trading (min 0.3)"
+    - "Risk rules enforced 100% (no overrides during emotional states)"
+    - "Live trading deployed by Week 7 with ₹15k capital"
+    - "System documented for external review (blog post + GitHub)"
+  
+  not_objectives:
+    - "Beat BTC immediately (that's Phase 3 goal after system stabilizes)"
+    - "Achieve specific return target (focus on process, not outcome)"
+    - "Build production-scale infrastructure (monolith is fine for Phase 2)"
+
+# ============================================================================
+# ASSET UNIVERSE: 12 Assets Across 4 Sectors
+# ============================================================================
+
+asset_universe:
+  total_assets: 12
+  selection_criteria:
+    - "Binance spot listing with >$50M daily volume"
+    - "Historical data available since 2020+ (5 years for regime training)"
+    - "Diverse correlation to BTC (0.5 to 0.9 range)"
+    - "Sector representation for cross-sectional regime detection"
+  
+  sectors:
+    core_l1:
+      description: "Store of value + smart contract platforms (low-med vol, high BTC correlation)"
+      assets:
+        - symbol: "BTC"
+          role: "Anchor, baseline for all strategies"
+          vol_profile: "Low-Medium"
+          btc_correlation: 1.0
+          allocation_range: "20-60%"
+        
+        - symbol: "ETH"
+          role: "Smart contract leader, DeFi enabler"
+          vol_profile: "Medium"
+          btc_correlation: 0.85
+          allocation_range: "10-30%"
+        
+        - symbol: "BNB"
+          role: "Exchange token, decorrelates during regulatory news"
+          vol_profile: "Medium"
+          btc_correlation: 0.75
+          allocation_range: "0-15%"
+    
+    alt_l1:
+      description: "High-beta L1s and scaling solutions (medium-high vol, trend-following)"
+      assets:
+        - symbol: "SOL"
+          role: "High-beta L1, Phase 1 asset (keep for continuity)"
+          vol_profile: "High"
+          btc_correlation: 0.80
+          allocation_range: "0-20%"
+        
+        - symbol: "AVAX"
+          role: "Alternative L1, medium-beta"
+          vol_profile: "Medium-High"
+          btc_correlation: 0.75
+          allocation_range: "0-15%"
+        
+        - symbol: "MATIC"
+          role: "Ethereum scaling, different narrative timing"
+          vol_profile: "Medium"
+          btc_correlation: 0.70
+          allocation_range: "0-15%"
+    
+    defi:
+      description: "DeFi protocols (sector rotation, idiosyncratic moves)"
+      assets:
+        - symbol: "UNI"
+          role: "DEX leader, DeFi bellwether"
+          vol_profile: "Medium-High"
+          btc_correlation: 0.65
+          allocation_range: "0-15%"
+        
+        - symbol: "AAVE"
+          role: "Lending protocol"
+          vol_profile: "Medium-High"
+          btc_correlation: 0.60
+          allocation_range: "0-15%"
+        
+        - symbol: "LDO"
+          role: "Liquid staking narrative"
+          vol_profile: "High"
+          btc_correlation: 0.70
+          allocation_range: "0-10%"
+    
+    high_vol_speculative:
+      description: "Memecoins + new assets (volatility spike detectors)"
+      assets:
+        - symbol: "DOGE"
+          role: "Memecoin proxy, vol spike detector, Phase 1 asset"
+          vol_profile: "Very High"
+          btc_correlation: 0.50
+          allocation_range: "0-10%"
+        
+        - symbol: "SHIB"
+          role: "Second memecoin, community dynamics"
+          vol_profile: "Very High"
+          btc_correlation: 0.55
+          allocation_range: "0-10%"
+        
+        - symbol: "ARB"
+          role: "L2, new asset behavior, speculation"
+          vol_profile: "Very High"
+          btc_correlation: 0.65
+          allocation_range: "0-10%"
+
+# ============================================================================
+# PHASE STRUCTURE: 4 Phases Over 9 Weeks
+# ============================================================================
+
+phases:
+  
+  # --------------------------------------------------------------------------
+  phase_2a_infrastructure_and_regime_models:
+    name: "Infrastructure + Regime Model Development"
+    duration: "Week 1-3"
+    goal: "Build data pipeline and train three regime detection models"
+    
+    week_1_data_infrastructure:
+      deliverables:
+        - "Binance WebSocket connection for live 1m/5m/1h/1d OHLCV streaming"
+        - "Parquet storage with date partitioning for all 12 assets"
+        - "Historical data validation (2020-2024, check for gaps/outliers)"
+        - "SQL database setup (PostgreSQL) with schema for trades/logs/regimes"
+        - "Data quality monitoring dashboard (missing bars, latency)"
+      
+      tech_stack:
+        data_streaming: "ccxt (Binance), websocket-client"
+        storage: "Parquet (pyarrow), PostgreSQL (psycopg2)"
+        validation: "pandas, numpy"
+      
+      success_criteria:
+        - "Can stream live BTC price without drops for 24 hours"
+        - "Historical data complete for all 12 assets (2020-2024)"
+        - "SQL schema created and tested with dummy trades"
+    
+    week_2_regime_model_1_volatility:
+      model_name: "Volatility Regime Detector (LSTM)"
+      
+      architecture:
+        type: "LSTM with Attention"
+        input_shape: "[batch, 30 days, 5 features]"
+        features:
+          - "realized_vol (20d rolling std of log returns)"
+          - "ATR (14-period average true range)"
+          - "parkinson_vol (high-low estimator)"
+          - "volume_volatility (rolling std of volume)"
+          - "returns_squared (for GARCH-like behavior)"
+        
+        layers:
+          - "LSTM(64 units, return_sequences=True)"
+          - "Attention layer (shows which of 30 days mattered most)"
+          - "LSTM(32 units)"
+          - "Dense(16, relu)"
+          - "Dropout(0.3)"
+          - "Dense(4, softmax)  # 4 states"
+        
+        output: "[P(low_vol), P(med_vol), P(high_vol), P(spike)]"
+      
+      training:
+        loss: "categorical_crossentropy"
+        optimizer: "Adam(lr=0.001)"
+        
+        label_generation:
+          method: "Historical realized vol percentiles"
+          thresholds:
+            - "low_vol: <30% annualized"
+            - "med_vol: 30-60%"
+            - "high_vol: 60-100%"
+            - "spike: >100%"
+          smoothing: "3-day rolling mode to avoid label noise"
+        
+        data_split:
+          train: "2020-2022"
+          validation: "2023"
+          test: "2024"
+        
+        retraining: "Weekly (after Sunday close, rolling 3-year window)"
+      
+      deliverables:
+        - "Trained vol regime LSTM model (saved as .pt file)"
+        - "Validation accuracy >70% on 2023 data"
+        - "Attention visualization showing which days matter"
+        - "Regime transition probability matrix"
+    
+    week_3_regime_model_2_and_3:
+      regime_model_2_directional:
+        model_name: "Directional Regime Detector (LSTM + Attention)"
+        
+        architecture:
+          type: "LSTM with Multi-Head Attention"
+          input_shape: "[batch, 60 days, 4 features]"
+          features:
+            - "close_price_normalized (z-score over 200d window)"
+            - "volume_normalized (relative to 30d avg)"
+            - "momentum_20d (20-day rate of change)"
+            - "momentum_50d (50-day rate of change)"
+          
+          layers:
+            - "LSTM(128 units, return_sequences=True)"
+            - "Multi-head attention (4 heads, shows temporal focus)"
+            - "LSTM(64 units)"
+            - "Dense(32, relu)"
+            - "Dropout(0.3)"
+            - "Dense(5, softmax)  # 5 trend states"
+          
+          output: "[P(strong_bull), P(weak_bull), P(sideways), P(weak_bear), P(strong_bear)]"
+        
+        training:
+          loss: "categorical_crossentropy"
+          optimizer: "Adam(lr=0.0005)"
+          
+          label_generation:
+            method: "Forward 30-day returns"
+            thresholds:
+              - "strong_bull: >15% forward return"
+              - "weak_bull: 5-15%"
+              - "sideways: -5% to +5%"
+              - "weak_bear: -15% to -5%"
+              - "strong_bear: <-15%"
+            smoothing: "Use 7-day forward MA to reduce noise"
+          
+          data_split:
+            train: "2020-2022"
+            validation: "2023"
+            test: "2024"
+          
+          retraining: "Weekly"
+        
+        deliverables:
+          - "Trained trend regime LSTM model"
+          - "Validation accuracy >65% on 2023 data"
+          - "Attention heatmap showing key historical days"
+      
+      regime_model_3_cross_sectional:
+        model_name: "Cross-Sectional Regime Detector (GNN)"
+        
+        architecture:
+          type: "Graph Neural Network (GraphSAGE)"
+          
+          graph_construction:
+            nodes: "12 assets"
+            edges: "Weighted by 30-day rolling correlation"
+            edge_threshold: "Only include edges where |corr| > 0.3"
+            node_features: "[returns_30d, vol_30d, volume_30d]"
+          
+          layers:
+            - "GraphConv(32 units, aggregation='mean')"
+            - "ReLU + Dropout(0.2)"
+            - "GraphConv(16 units)"
+            - "Global mean pooling (aggregate all node embeddings)"
+            - "Dense(32, relu)"
+            - "Dense(3, softmax)  # 3 states"
+          
+          output: "[P(convergent), P(neutral), P(divergent)]"
+        
+        training:
+          loss: "categorical_crossentropy"
+          optimizer: "Adam(lr=0.001)"
+          
+          label_generation:
+            method: "Average pairwise correlation"
+            thresholds:
+              - "convergent: avg_corr > 0.75 (tight graph)"
+              - "neutral: 0.5 < avg_corr < 0.75"
+              - "divergent: avg_corr < 0.5 (loose graph)"
+            validation: "Use PCA explained variance as confirmation (PC1 >70% = convergent)"
+          
+          data_split:
+            train: "2020-2022"
+            validation: "2023"
+            test: "2024"
+          
+          retraining: "Daily (GNN trains fast on small graphs)"
+        
+        deliverables:
+          - "Trained GNN model"
+          - "Validation accuracy >70% on 2023 data"
+          - "Graph visualization showing node clusters in different regimes"
+          - "Regime-specific correlation heatmaps"
+      
+      tech_stack:
+        ml_framework: "PyTorch 2.0+"
+        gnn_library: "PyTorch Geometric"
+        visualization: "matplotlib, seaborn, networkx (for GNN graphs)"
+  
+  # --------------------------------------------------------------------------
+  phase_2b_meta_model_and_risk:
+    name: "PPO Meta-Model + Risk Framework"
+    duration: "Week 4"
+    goal: "Build RL agent that learns to allocate capital based on regime signals"
+    
+    ppo_meta_model:
+      description: "Reinforcement learning agent that outputs capital allocation and asset weights"
+      
+      architecture:
+        agent_type: "PPO (Proximal Policy Optimization)"
+        library: "stable-baselines3"
+        
+        state_space:
+          regime_probs: "12 values (4 vol + 5 trend + 3 cross-sectional)"
+          market_features: "5 values"
+            - "BTC_dominance (BTC mcap / total crypto mcap)"
+            - "total_market_cap_change_7d (%)"
+            - "funding_rate_btc (perpetual futures funding)"
+            - "fear_greed_index (if available, else 0)"
+            - "days_since_last_regime_change"
+          
+          portfolio_state: "3 values"
+            - "current_cash_pct (0-1)"
+            - "current_drawdown_from_peak (%)"
+            - "days_in_current_positions"
+          
+          total_state_dim: "20 values"
+        
+        action_space:
+          type: "Continuous (Box)"
+          dimensions: "13 values"
+            - "capital_allocation (0-0.9, how much of capital to deploy)"
+            - "asset_weights[12] (12 asset weights, normalized to sum=1)"
+          
+          action_processing:
+            - "Softmax asset weights to ensure sum=1"
+            - "Clip capital_allocation to [0, 0.9] (always keep 10% cash)"
+            - "Apply sector constraints (optional): max 60% in core_l1, max 30% in high_vol"
+        
+        policy_network:
+          architecture:
+            - "Input(20) → Dense(128, tanh)"
+            - "Dense(128, tanh)"
+            - "Dense(64, tanh)"
+            - "Two heads:"
+            - "  Actor head: Dense(13) for actions"
+            - "  Critic head: Dense(1) for value estimate"
+        
+        reward_function:
+          primary_metric: "Sortino Ratio"
+          formula: |
+            reward_t = (R_t - R_f) / downside_deviation_t
+            where:
+              R_t = portfolio return this week
+              R_f = risk-free rate (0 for crypto)
+              downside_deviation = std(negative returns only)
+          
+          secondary_metric: "Sharpe Ratio (tracked, not optimized)"
+          formula: |
+            Sharpe_t = (R_t - R_f) / total_volatility_t
+          
+          penalty_terms:
+            - "turnover_penalty = -0.001 * sum(|new_weights - old_weights|)"
+            - "drawdown_penalty = -0.5 if drawdown > 15%"
+            - "rule_violation_penalty = -1.0 if risk rules broken"
+          
+          final_reward: "reward = sortino_t + turnover_penalty + drawdown_penalty + rule_violation"
+      
+      training:
+        environment: "Custom Gym environment (backtest on 2020-2024 data)"
+        
+        training_episodes: "10,000 episodes (each episode = 1 year of weekly trading)"
+        
+        hyperparameters:
+          learning_rate: 0.0003
+          n_steps: 2048
+          batch_size: 64
+          n_epochs: 10
+          gamma: 0.99
+          clip_range: 0.2
+        
+        validation:
+          method: "Out-of-sample on 2024 data (never seen during training)"
+          success_gate: "Sortino > 0.3 on 2024 test period"
+      
+      deliverables:
+        - "Trained PPO agent (saved model)"
+        - "Backtest results on 2020-2024 showing Sortino/Sharpe evolution"
+        - "Action distribution analysis (which regimes trigger which allocations)"
+        - "Comparison vs baseline (equal-weight, BTC-only)"
+    
+    risk_management_framework:
+      position_sizing:
+        method: "Kelly Criterion (fractional)"
+        formula: |
+          kelly_fraction = (p * b - q) / b
+          where:
+            p = win probability (from historical regime performance)
+            q = 1 - p
+            b = avg_win / avg_loss
+          
+          position_size = kelly_fraction * 0.25  # Use quarter-Kelly for safety
+        
+        constraints:
+          - "Max 30% per asset (hard limit)"
+          - "Max 90% total exposure (always keep 10% cash)"
+          - "Min $1 USD per position (Binance minimum)"
+      
+      stop_losses:
+        per_position: "15% from entry (trailing stop after +10% profit)"
+        daily_portfolio: "5% of starting capital"
+        weekly_portfolio: "10% of starting capital"
+        
+        enforcement:
+          - "Automated check before market close"
+          - "Alert via Telegram if 80% of limit hit"
+          - "Force liquidation if limit breached"
+      
+      drawdown_protocol:
+        level_1_15pct:
+          action: "Reduce position sizes by 50%"
+          reflection: "Review regime models for misclassification"
+        
+        level_2_25pct:
+          action: "Exit all positions, move to cash"
+          reflection: "Full system audit - regime models broken or rare event?"
+        
+        level_3_30pct:
+          action: "Phase 2 paused, capital preserved"
+          reflection: "Post-mortem required before resuming"
+      
+      correlation_hedging:
+        method: "Monitor portfolio correlation to BTC"
+        target: "Portfolio beta to BTC should be 0.6-0.8 in neutral regimes"
+        
+        action: |
+          If beta > 0.9 (too correlated):
+            - Increase allocation to low-correlation assets (DOGE, BNB)
+          If beta < 0.5 (too uncorrelated):
+            - Increase BTC allocation
+      
+      var_tracking:
+        method: "Historical VaR (95% confidence, 1-day horizon)"
+        calculation: "5th percentile of historical daily returns (rolling 60-day window)"
+        monitoring: "If VaR > 8%, consider reducing exposure"
+
+  # --------------------------------------------------------------------------
+  phase_2c_llm_integration:
+    name: "LangChain News Sentiment Pipeline"
+    duration: "Week 5"
+    goal: "Build LLM-powered regime commentary from news/social media"
+    
+    llm_architecture:
+      purpose: "Generate regime context from macro news and crypto narratives"
+      
+      pipeline:
+        step_1_data_sources:
+          - "CryptoPanic API (crypto-specific news aggregator)"
+          - "Twitter/X API (via RapidAPI if direct access unavailable)"
+          - "CoinGecko trending coins (proxy for narrative shifts)"
+          - "Fed meeting minutes (via FRED API for macro context)"
+        
+        step_2_preprocessing:
+          - "Fetch last 24 hours of news/tweets"
+          - "Filter for BTC/ETH/macro keywords"
+          - "Deduplicate similar headlines"
+        
+        step_3_sentiment_classification:
+          model: "OpenAI GPT-4-turbo (via API) or Claude-3.5-Sonnet"
+          prompt_template: |
+            You are a crypto market analyst. Given this news headline:
+            "{headline}"
+            
+            Classify the sentiment and regime implications:
+            1. Sentiment: [bullish / neutral / bearish]
+            2. Regime impact:
+               - Volatility: [likely increase / no change / likely decrease]
+               - Direction: [risk-on / neutral / risk-off]
+               - Cross-sectional: [convergent / neutral / divergent]
+            3. Confidence: [high / medium / low]
+            
+            Output JSON only.
+          
+          output_example: |
+            {
+              "sentiment": "bearish",
+              "vol_impact": "likely_increase",
+              "trend_impact": "risk_off",
+              "cross_impact": "convergent",
+              "confidence": "high"
+            }
+        
+        step_4_aggregation:
+          method: "Weighted average across last 24h news"
+          weights: "Recent news weighted higher (exponential decay)"
+          
+          output: |
+            sentiment_score: -0.6 (range: -1 to +1)
+            vol_signal: +0.4 (positive = increase expected)
+            trend_signal: -0.5 (negative = risk-off)
+            cross_signal: +0.3 (positive = convergent)
+        
+        step_5_integration:
+          - "Add 4 sentiment features to meta-model state space"
+          - "PPO agent learns how to use sentiment alongside regime probs"
+      
+      langchain_implementation:
+        tools:
+          - "LangChain for prompt chaining"
+          - "FAISS vector store for news deduplication"
+          - "OpenAI embeddings for semantic similarity"
+        
+        caching:
+          - "Cache news for 24h to avoid repeated API calls"
+          - "Store sentiment scores in SQL for historical analysis"
+      
+      deliverables:
+        - "LangChain pipeline that runs daily at 00:00 UTC"
+        - "Sentiment dashboard showing 7-day sentiment history"
+        - "Backtest showing if sentiment adds predictive value (A/B test with/without)"
+    
+    trade_explainability:
+      purpose: "Generate human-readable reports after each rebalance"
+      
+      template:
+        trigger: "After PPO agent rebalances portfolio"
+        
+        llm_prompt: |
+          You are explaining a crypto trading decision to a human.
+          
+          Context:
+          - Vol regime: {vol_regime} (probabilities: {vol_probs})
+          - Trend regime: {trend_regime} (probabilities: {trend_probs})
+          - Cross-sectional: {cross_regime} (probabilities: {cross_probs})
+          - Sentiment: {sentiment_score}
+          
+          Action taken:
+          - Old allocation: {old_weights}
+          - New allocation: {new_weights}
+          - Assets increased: {increased_assets}
+          - Assets decreased: {decreased_assets}
+          
+          Generate a 2-3 sentence explanation of WHY this action was taken,
+          referencing regime states and historical patterns.
+        
+        output_example: |
+          "We reduced SOL from 18% to 10% because the volatility regime
+          shifted to HIGH (85% probability) while cross-sectional analysis
+          shows CONVERGENT behavior (78% probability). Historically, this
+          combination leads to BTC concentration, so we increased BTC to 45%."
+      
+      storage:
+        - "Save reports to SQL (trades table, explanation column)"
+        - "Weekly summary email with all explanations"
+
+  # --------------------------------------------------------------------------
+  phase_2d_paper_trading:
+    name: "Live Paper Trading"
+    duration: "Week 6"
+    goal: "Test system with real-time data and simulated execution"
+    
+    paper_trading_setup:
+      data_source: "Binance WebSocket (live prices, not historical replay)"
+      
+      execution_simulation:
+        order_types: ["market"]  # Start simple, add limit orders in Phase 3
+        
+        slippage_model:
+          assumption: "0.05% slippage on market orders (realistic for liquid pairs)"
+          implementation: "Execution price = mid_price * (1 + 0.0005 * side)"
+        
+        transaction_costs:
+          taker_fee: "0.1% (Binance default)"
+          total_cost: "slippage + taker_fee = 0.15% per trade"
+      
+      rebalancing_schedule:
+        frequency: "Weekly (Sunday 00:00 UTC)"
+        
+        workflow:
+          - "Regime models update (vol/trend/cross-sectional)"
+          - "LLM sentiment pipeline runs"
+          - "PPO agent outputs new allocation"
+          - "Risk checks (position limits, VaR, correlation)"
+          - "Execute rebalance (paper)"
+          - "Log trade + LLM explanation"
+          - "Update portfolio state"
+      
+      monitoring:
+        metrics_tracked:
+          - "Portfolio value (mark-to-market daily)"
+          - "Sortino ratio (rolling 30-day)"
+          - "Sharpe ratio (rolling 30-day)"
+          - "Max drawdown"
+          - "Turnover (weekly)"
+          - "Regime classification accuracy (compare predictions vs. realized)"
+        
+        alerts:
+          - "If drawdown > 10%: Telegram alert"
+          - "If regime model confidence < 50%: Manual review"
+          - "If Sortino < 0 for 2 consecutive weeks: Pause and audit"
+      
+      success_gate:
+        criteria_to_proceed_to_live:
+          - "4 weeks of paper trading completed"
+          - "Sortino > 0.3 over 4-week period"
+          - "No risk rule violations"
+          - "Regime models show stable predictions (no wild flipping)"
+          - "Psychological readiness (can you accept 10% drawdown?)"
+
+  # --------------------------------------------------------------------------
+  phase_2e_live_trading:
+    name: "Live Trading with Real Capital"
+    duration: "Week 7-9 (and ongoing)"
+    goal: "Deploy ₹15,000 capital and manage live positions"
+    
+    pre_live_checklist:
+      required_before_first_trade:
+        - "✓ Paper trading success gate passed"
+        - "✓ Binance API keys created (read + trade permissions, NO withdrawals)"
+        - "✓ Risk limits configured in code (hard-coded, not changeable without redeployment)"
+        - "✓ Telegram bot connected for alerts"
+        - "✓ SQL database backed up"
+        - "✓ Emergency stop script tested (liquidate all positions with one command)"
+        - "✓ Written plan: 'What will I do when down 15%?' (no trading from emotion)"
+    
+    starting_capital:
+      amount: "₹15,000 (~$180 USD)"
+      exchange: "Binance"
+      
+      week_7_conservative_start:
+        allocation: "Start with 50% capital deployed (₹7,500)"
+        assets: "BTC + ETH only (2 assets, not full 12)"
+        rationale: "Build confidence with simple positions first"
+      
+      week_8_expansion:
+        condition: "If Week 7 went well (no panic, rules followed)"
+        allocation: "Increase to 70% capital (₹10,500)"
+        assets: "Add SOL, AVAX (4 assets total)"
+      
+      week_9_full_deployment:
+        condition: "If Week 8 stable and PPO agent performing"
+        allocation: "Full 90% capital (₹13,500)"
+        assets: "All 12 assets available to PPO agent"
+    
+    execution_cadence:
+      rebalancing: "Weekly (Sunday 00:00 UTC)"
+      
+      daily_checks:
+        - "Portfolio mark-to-market"
+        - "Check if stop-losses hit"
+        - "Review regime model outputs (any surprises?)"
+        - "Check news sentiment (major events?)"
+      
+      weekly_review:
+        - "Calculate Sortino/Sharpe for the week"
+        - "Analyze regime model accuracy (were predictions correct?)"
+        - "Review PPO agent actions (any head-scratchers?)"
+        - "Update trade journal (emotional state, lessons learned)"
+    
+    risk_enforcement:
+      automated_stops:
+        - "15% per-position stop-loss (auto-execute)"
+        - "5% daily portfolio loss limit (halt trading for 24h)"
+        - "10% weekly loss limit (halt trading for 7 days)"
+      
+      manual_interventions:
+        allowed:
+          - "Emergency stop (liquidate all if black swan)"
+          - "Pause trading if you're emotionally compromised"
+        
+        forbidden:
+          - "Overriding PPO agent allocation (no 'I know better' syndrome)"
+          - "Revenge trading after losses"
+          - "Increasing position sizes after wins (wait for weekly review)"
+    
+    psychological_framework:
+      pre_trade_ritual:
+        - "Check regime model outputs"
+        - "Read LLM explanation of proposed action"
+        - "Ask: 'Does this make sense given market conditions?'"
+        - "If yes → execute. If no → log concern and execute anyway (trust the system)"
+      
+      post_loss_protocol:
+        - "If down 10%: Close laptop, go for walk"
+        - "No trading decisions while angry/scared"
+        - "Review drawdown protocol (is system broken or normal variance?)"
+      
+      weekly_reflection:
+        questions:
+          - "Did I follow the plan 100%?"
+          - "What surprised me this week?"
+          - "Is the system working as expected?"
+          - "Do I need to adjust risk limits (not strategy, just limits)?"
+
+# ============================================================================
+# DALAL STREET VALIDATION TRACK (10% Time)
+# ============================================================================
+
+dalal_street_validation:
+  goal: "Test if crypto regime logic transfers to Indian indices"
+  
+  scope:
+    time_allocation: "10% (1 day per week)"
+    assets: ["Nifty 50", "Bank Nifty", "Nifty Next 50"]
+    data_source: "yfinance (daily EOD)"
+    capital: "Paper trading only (no real INR deployed in Phase 2)"
+  
+  implementation:
+    week_3:
+      task: "Apply crypto regime models to Nifty 50 historical data (2020-2024)"
+      
+      hypothesis_test:
+        - "Do vol/trend/cross-sectional regimes exist in Indian indices?"
+        - "Do they correlate with crypto regimes (global risk-on/risk-off)?"
+        - "Are transitions smoother (less volatile) than crypto?"
+      
+      success_metric: "Regime models achieve >60% accuracy on Nifty (lower bar than crypto)"
+    
+    week_4_6:
+      task: "Run paper trading on Nifty 50 using same PPO agent (transfer learning)"
+      
+      approach:
+        - "Retrain PPO agent on Nifty data (2020-2023 train, 2024 test)"
+        - "Compare Sortino ratio: Crypto vs Nifty"
+        - "Analyze failure modes (where does logic break?)"
+      
+      observations_to_track:
+        - "Nifty reacts slower to regime changes (T+1 settlement, market hours)"
+        - "Lower volatility → smaller position size adjustments"
+        - "FII flows matter more than crypto sentiment"
+    
+    week_7_9:
+      task: "Weekly comparison: Crypto live vs Nifty paper"
+      
+      dashboard_metrics:
+        - "Regime correlation (do crypto + Nifty agree on risk-on/off?)"
+        - "Performance gap (is one system working better?)"
+        - "Drawdown timing (do they drawdown together or separately?)"
+  
+  pivot_protocol:
+    decision_point: "End of Week 6"
+    
+    scenario_a_regimes_transfer:
+      condition: "Nifty regime models achieve >60% accuracy AND paper Sortino >0.2"
+      action: "Continue Dalal Street track in Phase 3 (consider real INR deployment)"
+      next_steps:
+        - "Open Zerodha account (already have Kite API access)"
+        - "Deploy ₹10k-20k INR in Week 10+"
+        - "Run dual-market strategy (crypto 70%, Dalal Street 30%)"
+    
+    scenario_b_weak_transfer:
+      condition: "Nifty regime models <50% accuracy OR paper Sortino <0"
+      action: "Investigate why logic fails"
+      
+      failure_analysis:
+        - "Are Nifty regimes fundamentally different? (e.g., mean-reverting vs trend-following)"
+        - "Is PPO agent overfitting to crypto volatility?"
+        - "Do we need India-specific features (FII data, RBI policy, sector rotation)?"
+      
+      decision:
+        - "If fixable with more data/features → extend validation by 2 weeks"
+        - "If fundamentally incompatible → drop Dalal Street quant, focus on fundamental RAG portfolio"
+    
+    scenario_c_no_edge_at_all:
+      condition: "Nifty regime models work BUT Sortino < BNifty buy-and-hold"
+      action: "Accept that Dalal Street quant is not viable in Phase 2"
+      
+      next_steps:
+        - "Redirect 10% time to crypto improvements (more assets, better features)"
+        - "Use Dalal Street only for fundamental long-term portfolio (via RAG)"
+        - "Revisit in Phase 3 if crypto system proves robust"
+
+# ============================================================================
+# FEATURE ENGINEERING: 80% Quant / 20% TA Split
+# ============================================================================
+
+feature_engineering:
+  philosophy: "Phase 1 was volatility-focused. Phase 2 adds regime-specific features."
+  
+  quant_features_80pct:
+    volatility_surface:
+      description: "Multi-timeframe vol features (not just 20d realized vol)"
+      features:
+        - "realized_vol_5d, _10d, _20d, _60d (short to long horizons)"
+        - "implied_vol_from_options (if available via Deribit API for BTC/ETH)"
+        - "vol_of_vol (rolling std of realized vol → detects regime changes)"
+        - "parkinson_vol, garman_klass_vol (range-based estimators)"
+        - "overnight_gap_vol (close[t-1] to open[t])"
+    
+    statistical_moments:
+      description: "Beyond mean/vol, capture skew and kurtosis"
+      features:
+        - "returns_skewness_30d (asymmetry, tail risk)"
+        - "returns_kurtosis_30d (fat tails, extreme moves)"
+        - "drawdown_duration (days in drawdown, sticky regime indicator)"
+        - "recovery_time (days to recover from drawdown)"
+    
+    microstructure:
+      description: "Order book and volume microstructure"
+      features:
+        - "bid_ask_spread (if available via Binance depth API)"
+        - "volume_imbalance (buy_volume - sell_volume)"
+        - "trade_intensity (number of trades per hour)"
+        - "large_trade_frequency (trades >$100k, whale activity)"
+    
+    cross_asset:
+      description: "Correlation and beta dynamics"
+      features:
+        - "rolling_correlation_to_btc_30d (for each asset)"
+        - "rolling_beta_to_btc_60d (systematic risk exposure)"
+        - "correlation_change (delta in correlation, regime shift signal)"
+        - "pca_explained_variance (PC1 weight, convergence measure)"
+    
+    regime_features:
+      description: "Features derived from regime model outputs"
+      features:
+        - "vol_regime_entropy (uncertainty in vol predictions)"
+        - "trend_regime_persistence (how long in current trend state)"
+        - "cross_regime_transition_prob (likelihood of regime flip)"
+        - "regime_alignment (do all 3 regime models agree?)"
+    
+    sentiment_features:
+      description: "LLM-derived + on-chain proxies"
+      features:
+        - "news_sentiment_score (from LangChain pipeline)"
+        - "funding_rate (perpetual futures, fear/greed proxy)"
+        - "open_interest_change (derivatives positioning)"
+        - "liquidations_24h (cascading risk measure)"
+  
+  technical_analysis_20pct:
+    description: "Only statistically sound TA, not magic lines"
+    
+    mathematically_justified:
+      - "ADX (Average Directional Index): Measures trend strength, not direction"
+      - "Bollinger Band width: Vol proxy (standardized price channel)"
+      - "ATR (Average True Range): Vol measure, used in stop-loss calculations"
+    
+    momentum_indicators:
+      - "Rate of change (ROC): Simple delta, no smoothing tricks"
+      - "Linear regression slope: Measures trend objectively"
+    
+    forbidden_indicators:
+      never_use:
+        - "RSI (arbitrary overbought/oversold levels)"
+        - "MACD (lagging, redundant with price itself)"
+        - "Fibonacci retracements (no statistical basis)"
+        - "Elliott waves (pattern fitting)"
+        - "Ichimoku cloud (overcomplicated moving averages)"
+      
+      rationale: "If it has 'support/resistance' or 'overbought/oversold', it's chartism, not quant"
+
+# ============================================================================
+# TECHNOLOGY STACK
+# ============================================================================
+
+tech_stack:
+  languages:
+    - "Python 3.10+"
+  
+  ml_frameworks:
+    - "PyTorch 2.0+ (all neural models)"
+    - "PyTorch Geometric (GNN for cross-sectional regime)"
+    - "stable-baselines3 (PPO agent)"
+    - "scikit-learn (preprocessing, PCA, correlation)"
+  
+  data:
+    - "ccxt (Binance API)"
+    - "websocket-client (real-time streaming)"
+    - "pandas, numpy, polars (data manipulation)"
+    - "pyarrow (Parquet storage)"
+  
+  llm:
+    - "LangChain (prompt orchestration)"
+    - "OpenAI API or Anthropic API (Claude)"
+    - "FAISS (vector store for news deduplication)"
+  
+  storage:
+    - "PostgreSQL (trades, logs, regime states)"
+    - "Parquet files (OHLCV historical data)"
+  
+  monitoring:
+    - "matplotlib, seaborn (visualization)"
+    - "plotly (interactive dashboards)"
+    - "Telegram bot (alerts)"
+  
+  deployment:
+    - "Monolith (single Python app, Weeks 1-6)"
+    - "Optional: FastAPI microservices (Weeks 7+, if needed for scaling)"
+    - "Docker (optional, for deployment)"
+
+# ============================================================================
+# SQL DATABASE SCHEMA
+# ============================================================================
+
+database_schema:
+  tables:
+    
+    trades:
+      description: "Every executed trade (paper or live)"
+      columns:
+        - "id SERIAL PRIMARY KEY"
+        - "timestamp TIMESTAMPTZ NOT NULL"
+        - "asset VARCHAR(10) NOT NULL"
+        - "side VARCHAR(4) NOT NULL  -- 'buy' or 'sell'"
+        - "quantity DECIMAL(18,8) NOT NULL"
+        - "price DECIMAL(18,8) NOT NULL"
+        - "trade_value_usd DECIMAL(18,2)"
+        - "transaction_cost DECIMAL(18,8)"
+        - "is_paper BOOLEAN NOT NULL"
+        - "explanation TEXT  -- LLM-generated reasoning"
+      
+      indexes:
+        - "CREATE INDEX idx_trades_timestamp ON trades(timestamp)"
+        - "CREATE INDEX idx_trades_asset ON trades(asset)"
+    
+    portfolio_snapshots:
+      description: "Daily portfolio state (positions + cash)"
+      columns:
+        - "id SERIAL PRIMARY KEY"
+        - "date DATE NOT NULL UNIQUE"
+        - "total_value_usd DECIMAL(18,2)"
+        - "cash_usd DECIMAL(18,2)"
+        - "positions JSONB  -- {asset: quantity} map"
+        - "weights JSONB  -- {asset: weight} map"
+        - "daily_return DECIMAL(10,6)"
+        - "cumulative_return DECIMAL(10,6)"
+        - "drawdown_pct DECIMAL(10,4)"
+        - "is_paper BOOLEAN NOT NULL"
+    
+    regime_states:
+      description: "Regime model predictions"
+      columns:
+        - "id SERIAL PRIMARY KEY"
+        - "timestamp TIMESTAMPTZ NOT NULL"
+        - "vol_regime VARCHAR(20)  -- low/med/high/spike"
+        - "vol_probs JSONB  -- {low: 0.1, med: 0.6, high: 0.25, spike: 0.05}"
+        - "trend_regime VARCHAR(20)  -- strong_bull/weak_bull/sideways/weak_bear/strong_bear"
+        - "trend_probs JSONB"
+        - "cross_regime VARCHAR(20)  -- convergent/neutral/divergent"
+        - "cross_probs JSONB"
+        - "sentiment_score DECIMAL(5,3)  -- -1 to +1"
+      
+      indexes:
+        - "CREATE INDEX idx_regime_timestamp ON regime_states(timestamp)"
+    
+    performance_metrics:
+      description: "Rolling metrics (Sortino, Sharpe, etc.)"
+      columns:
+        - "id SERIAL PRIMARY KEY"
+        - "date DATE NOT NULL"
+        - "window VARCHAR(10)  -- '7d', '30d', 'all_time'"
+        - "sortino_ratio DECIMAL(10,4)"
+        - "sharpe_ratio DECIMAL(10,4)"
+        - "max_drawdown DECIMAL(10,4)"
+        - "win_rate DECIMAL(5,2)"
+        - "avg_win DECIMAL(10,4)"
+        - "avg_loss DECIMAL(10,4)"
+        - "total_trades INTEGER"
+        - "turnover DECIMAL(10,4)"
+        - "is_paper BOOLEAN NOT NULL"
+    
+    news_sentiment:
+      description: "LLM-processed news sentiment"
+      columns:
+        - "id SERIAL PRIMARY KEY"
+        - "timestamp TIMESTAMPTZ NOT NULL"
+        - "headline TEXT NOT NULL"
+        - "source VARCHAR(100)"
+        - "sentiment VARCHAR(10)  -- bullish/neutral/bearish"
+        - "vol_impact VARCHAR(20)"
+        - "trend_impact VARCHAR(20)"
+        - "cross_impact VARCHAR(20)"
+        - "confidence VARCHAR(10)  -- high/med/low"
+      
+      indexes:
+        - "CREATE INDEX idx_news_timestamp ON news_sentiment(timestamp)"
+
+# ============================================================================
+# EVALUATION & SUCCESS METRICS
+# ============================================================================
+
+evaluation:
+  
+  regime_model_success:
+    vol_regime_lstm:
+      - "Validation accuracy (2023): >70%"
+      - "Test accuracy (2024): >65%"
+      - "Regime persistence: avg regime duration >3 days (not too noisy)"
+      - "Attention interpretability: Can identify which days triggered regime shift"
+    
+    trend_regime_lstm:
+      - "Validation accuracy (2023): >65%"
+      - "Test accuracy (2024): >60%"
+      - "Precision on extreme states (strong_bull, strong_bear): >70%"
+      - "False positive rate on 'sideways': <20% (don't mistake bull for sideways)"
+    
+    cross_sectional_gnn:
+      - "Validation accuracy (2023): >70%"
+      - "Test accuracy (2024): >65%"
+      - "Correlation with PCA PC1: >0.8 (GNN should agree with PCA)"
+      - "Identifies divergence periods: DeFi summer 2021, meme mania"
+  
+  ppo_agent_success:
+    backtest_2020_2024:
+      - "Sortino ratio: >0.5"
+      - "Sharpe ratio: >0.4"
+      - "Max drawdown: <30%"
+      - "Beats BTC buy-and-hold in risk-adjusted terms (Sortino > BTC Sortino)"
+    
+    paper_trading_week_6:
+      - "Sortino >0.3 over 4-week period"
+      - "Max drawdown: <15%"
+      - "No catastrophic regime misreads (e.g., going all-in before crash)"
+    
+    live_trading_weeks_7_9:
+      - "Follow risk rules 100% (no overrides)"
+      - "Positive Sortino (any positive value counts as success in first 3 weeks)"
+      - "Survive first major drawdown without panic"
+  
+  llm_integration_success:
+    sentiment_pipeline:
+      - "Sentiment score correlates with next-day returns (Spearman >0.2)"
+      - "Identifies major events 24h before price impact (Fed announcements, exchange hacks)"
+      - "False positive rate <30% (don't cry wolf on every bearish headline)"
+    
+    explainability:
+      - "Trade explanations are coherent and reference correct regime states"
+      - "Human can understand reasoning without looking at code"
+
+# ============================================================================
+# RISK MANAGEMENT (EXPANDED)
+# ============================================================================
+
+risk_management:
+  
+  capital_preservation_rules:
+    never_risk_more_than:
+      - "5% of capital on any single trade"
+      - "15% of capital in any single asset"
+      - "30% of capital in high-vol sector (DOGE, SHIB, ARB)"
+      - "90% of total capital deployed (always 10% cash minimum)"
+    
+    circuit_breakers:
+      - "If 3 stop-losses hit in same day → pause trading for 24h"
+      - "If weekly loss >10% → reduce position sizes by 50% for next week"
+      - "If monthly loss >20% → move to cash, full system audit"
+  
+  position_sizing_kelly:
+    formula: |
+      kelly_fraction = (win_prob * avg_win - loss_prob * avg_loss) / avg_win
+      
+      position_size = capital * kelly_fraction * 0.25  # Quarter-Kelly
+    
+    inputs_from_historical_data:
+      - "win_prob: % of profitable trades in this regime (from backtest)"
+      - "avg_win: average % gain on winning trades"
+      - "avg_loss: average % loss on losing trades"
+    
+    constraints:
+      - "If kelly_fraction > 0.5 → cap at 0.5 (Kelly can be aggressive)"
+      - "If kelly_fraction < 0.05 → don't trade (edge too small)"
+  
+  correlation_hedging:
+    monitoring:
+      - "Calculate portfolio beta to BTC daily"
+      - "Target beta: 0.6-0.8 in neutral regimes"
+    
+    adjustment_logic:
+      - "If beta >0.9 and vol regime = HIGH → reduce correlated assets"
+      - "If beta <0.5 → question if you're even trading crypto (too defensive?)"
+  
+  var_and_cvar:
+    value_at_risk:
+      calculation: "Historical VaR (95% confidence, 1-day horizon)"
+      formula: "VaR_95 = 5th percentile of past 60 daily returns"
+      
+      action: "If VaR > 8% → reduce exposure by 20%"
+    
+    conditional_var:
+      calculation: "CVaR = average of returns below VaR threshold"
+      use: "Estimates expected loss in worst 5% of days"
+      
+      action: "If CVaR > 12% → consider stopping trading (tail risk too high)"
+
+# ============================================================================
+# LEARNING & DOCUMENTATION PROTOCOL
+# ============================================================================
+
+documentation:
+  
+  daily_log:
+    fields:
+      - "Date"
+      - "Portfolio value (start/end of day)"
+      - "Regime states (vol/trend/cross)"
+      - "Sentiment score"
+      - "Any trades executed? (yes/no + explanation)"
+      - "Emotional state (calm/anxious/excited/fearful)"
+      - "Surprises or unexpected behavior"
+    
+    storage: "Google Sheets (shareable with mentors/advisors)"
+  
+  weekly_review:
+    sections:
+      - "Performance: Sortino, Sharpe, drawdown, turnover"
+      - "Regime model accuracy: Did predictions match reality?"
+      - "PPO agent decisions: Any questionable allocations?"
+      - "Risk rule adherence: Any violations?"
+      - "Lessons learned: What would I do differently?"
+      - "Next week adjustments: Any parameter changes needed?"
+    
+    format: "Markdown doc, saved to `docs/weekly_reviews/week_N.md`"
+  
+  monthly_deep_dive:
+    questions:
+      - "Which regime combinations made money? Which lost?"
+      - "Did LLM sentiment add value, or is it noise?"
+      - "Is GNN actually better than simple correlation, or overkill?"
+      - "Should I add/remove assets from universe?"
+      - "Is PPO agent converging to stable policy, or still exploring?"
+    
+    output: "Blog post (for YC application, public portfolio)"
+
+# ============================================================================
+# PHASE 2 EXIT CRITERIA
+# ============================================================================
+
+exit_criteria:
+  
+  graduate_to_phase_3:
+    conditions:
+      - "9 weeks completed (or earlier if crushing it)"
+      - "Live trading Sortino >0.3 over 3+ weeks"
+      - "All three regime models stable (accuracy >65%)"
+      - "PPO agent shows consistent behavior (not erratic)"
+      - "Survived at least one 10%+ drawdown with discipline"
+      - "System documented and explainable to external reviewer"
+    
+    phase_3_goals:
+      - "Scale capital (₹50k-1L if performance warrants)"
+      - "Add complexity: limit orders, derivatives (futures), leverage (cautiously)"
+      - "Explore on-chain features (whale wallets, exchange flows)"
+      - "Consider Dalal Street live deployment if validation succeeded"
+      - "Refactor to microservices if scaling beyond laptop"
+  
+  pause_and_refactor:
+    conditions:
+      - "Live trading Sortino <0 for 3 consecutive weeks"
+      - "Regime models diverging (predictions don't match reality)"
+      - "PPO agent making inexplicable decisions (going all-in before crashes)"
+      - "Hit 25% drawdown"
+    
+    action:
+      - "Move to cash immediately"
+      - "Full post-mortem: Which component failed?"
+      - "A/B test: Disable one component at a time, rerun backtest"
+      - "Fix root cause before resuming"
+  
+  pivot_to_different_approach:
+    conditions:
+      - "After 9 weeks, system still not profitable"
+      - "Regime models can't beat simple rules (e.g., 'if BTC >200d MA, go long')"
+      - "PPO agent can't beat equal-weight baseline"
+      - "Psychological toll too high (can't sleep, constant anxiety)"
+    
+    options:
+      - "Simplify to BTC-only + vol targeting (Phase 1 approach, refined)"
+      - "Switch to fundamental Dalal Street portfolio (use RAG, drop quant)"
+      - "Treat Phase 2 as learning experience, apply to job search (Jane Street, etc.)"
+
+# ============================================================================
+# NOTES & PHILOSOPHY
+# ============================================================================
+
+notes:
+  - "Phase 2 is about DEPLOYING what Phase 1 researched"
+  - "Regime detection is the KEY insight from Phase 1 failures"
+  - "ML/RL is not magic — it's a tool. If simple rules work better, use them."
+  - "80/20 quant/TA: Statistical rigor > chart patterns"
+  - "YC appeal: GNN + PPO + LLM is cool, but only if it WORKS"
+  - "Capital is real now. Respect the market. Respect your limits."
+  - "Document everything — this is your interview portfolio"
+
+philosophy:
+  - "Earning > Learning (but learning never stops)"
+  - "Discipline > Discretion (trust the system, not your gut)"
+  - "Explainability > Black-box performance (know WHY you're winning/losing)"
+  - "Iterate fast, but don't overtrade (weekly rebalancing, not daily gambling)"
+
+# ============================================================================
+# END OF SPEC
+# ============================================================================

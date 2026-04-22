@@ -1,0 +1,88 @@
+[2026-03-11 18:55:34,381] INFO: ================================================================================
+[2026-03-11 18:55:34,381] INFO: TREND REGIME LSTM TRAINING
+[2026-03-11 18:55:34,381] INFO: ================================================================================
+[2026-03-11 18:55:34,381] INFO: Device: cpu
+[2026-03-11 18:55:34,382] INFO: Loaded selected trend features: ['rate_of_change', 'close_normalized', 'return_skewness_30d', 'momentum_50d']
+[2026-03-11 18:55:34,418] INFO: Loaded train_features_2020_2022.parquet: 10700 rows x 57 columns
+[2026-03-11 18:55:34,429] INFO: Loaded val_features_2023.parquet: 4631 rows x 57 columns
+[2026-03-11 18:55:34,441] INFO: Loaded test_features_2024.parquet: 4758 rows x 57 columns
+[2026-03-11 18:55:34,456] INFO: Loaded holdout_features_2025.parquet: 4720 rows x 57 columns
+[2026-03-11 18:55:34,567] INFO: train sequences: 7300 samples, seq_len=60, input_dim=4
+[2026-03-11 18:55:34,599] INFO: val sequences: 3305 samples, seq_len=60, input_dim=4
+[2026-03-11 18:55:34,632] INFO: test sequences: 3601 samples, seq_len=60, input_dim=4
+[2026-03-11 18:55:34,665] INFO: holdout sequences: 3563 samples, seq_len=60, input_dim=4
+[2026-03-11 18:55:34,666] INFO: Class weights: {'strong_bear': 1.0887, 'weak_bear': 0.5928, 'sideways': 0.7468, 'weak_bull': 1.2436, 'strong_bull': 3.9782}
+[2026-03-11 18:55:46,216] INFO: Epoch 001 | train_loss=1.4951 train_acc=0.2812 | val_loss=1.5458 val_acc=0.2221
+[2026-03-11 18:55:46,219] INFO: Saved improved checkpoint to /tmp/trend_regime_lstm_smoke.pt
+[2026-03-11 18:55:57,453] INFO: Epoch 002 | train_loss=1.3749 train_acc=0.3422 | val_loss=1.6880 val_acc=0.1241
+[2026-03-11 18:56:03,674] INFO: Saved /tmp/trend_regime_lstm_smoke_metadata.json
+[2026-03-11 18:56:03,701] INFO: Saved /tmp/trend_regime_lstm_smoke_report.md
+[2026-03-11 18:56:03,702] INFO: Best validation accuracy: 0.2221 at epoch 1
+[2026-03-11 18:56:03,702] INFO: Test accuracy: 0.2247
+[2026-03-11 18:56:03,702] INFO: Holdout accuracy: 0.2060
+[2026-03-11 18:56:03,702] INFO: ================================================================================
+[2026-03-11 18:56:03,702] INFO: TREND REGIME TRAINING COMPLETE
+[2026-03-11 18:56:03,702] INFO: ================================================================================
+[2026-03-11 18:56:15,817] INFO: ================================================================================
+[2026-03-11 18:56:15,817] INFO: TREND REGIME LSTM TRAINING
+[2026-03-11 18:56:15,817] INFO: ================================================================================
+[2026-03-11 18:56:15,817] INFO: Device: cpu
+[2026-03-11 18:56:15,818] INFO: Loaded selected trend features: ['rate_of_change', 'close_normalized', 'return_skewness_30d', 'momentum_50d']
+[2026-03-11 18:56:15,855] INFO: Loaded train_features_2020_2022.parquet: 10700 rows x 57 columns
+[2026-03-11 18:56:15,867] INFO: Loaded val_features_2023.parquet: 4631 rows x 57 columns
+[2026-03-11 18:56:15,878] INFO: Loaded test_features_2024.parquet: 4758 rows x 57 columns
+[2026-03-11 18:56:15,892] INFO: Loaded holdout_features_2025.parquet: 4720 rows x 57 columns
+[2026-03-11 18:56:15,972] INFO: train sequences: 7300 samples, seq_len=60, input_dim=4
+[2026-03-11 18:56:16,003] INFO: val sequences: 3305 samples, seq_len=60, input_dim=4
+[2026-03-11 18:56:16,038] INFO: test sequences: 3601 samples, seq_len=60, input_dim=4
+[2026-03-11 18:56:16,078] INFO: holdout sequences: 3563 samples, seq_len=60, input_dim=4
+[2026-03-11 18:56:16,079] INFO: Class weights: {'strong_bear': 1.0887, 'weak_bear': 0.5928, 'sideways': 0.7468, 'weak_bull': 1.2436, 'strong_bull': 3.9782}
+[2026-03-11 18:56:27,592] INFO: Epoch 001 | train_loss=1.4951 train_acc=0.2812 | val_loss=1.5458 val_acc=0.2221
+[2026-03-11 18:56:27,595] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/trend_regime_lstm.pt
+[2026-03-11 18:56:37,994] INFO: Epoch 002 | train_loss=1.3749 train_acc=0.3422 | val_loss=1.6880 val_acc=0.1241
+[2026-03-11 18:56:48,173] INFO: Epoch 003 | train_loss=1.2831 train_acc=0.3523 | val_loss=1.6660 val_acc=0.2188
+[2026-03-11 18:56:58,817] INFO: Epoch 004 | train_loss=1.2259 train_acc=0.3797 | val_loss=1.7604 val_acc=0.1519
+[2026-03-11 18:57:09,259] INFO: Epoch 005 | train_loss=1.1399 train_acc=0.4075 | val_loss=1.8055 val_acc=0.1743
+[2026-03-11 18:57:19,352] INFO: Epoch 006 | train_loss=1.0700 train_acc=0.4448 | val_loss=1.7945 val_acc=0.2499
+[2026-03-11 18:57:19,355] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/trend_regime_lstm.pt
+[2026-03-11 18:57:30,103] INFO: Epoch 007 | train_loss=1.0061 train_acc=0.4736 | val_loss=2.0133 val_acc=0.1952
+[2026-03-11 18:57:40,731] INFO: Epoch 008 | train_loss=0.9508 train_acc=0.4940 | val_loss=1.9763 val_acc=0.2769
+[2026-03-11 18:57:40,734] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/trend_regime_lstm.pt
+[2026-03-11 18:57:51,046] INFO: Epoch 009 | train_loss=0.9179 train_acc=0.5085 | val_loss=2.1116 val_acc=0.2048
+[2026-03-11 18:58:02,061] INFO: Epoch 010 | train_loss=0.8712 train_acc=0.5412 | val_loss=2.1562 val_acc=0.2136
+[2026-03-11 18:58:12,423] INFO: Epoch 011 | train_loss=0.8513 train_acc=0.5519 | val_loss=2.0191 val_acc=0.2478
+[2026-03-11 18:58:24,773] INFO: Epoch 012 | train_loss=0.8072 train_acc=0.5725 | val_loss=2.1528 val_acc=0.2560
+[2026-03-11 18:58:34,896] INFO: Epoch 013 | train_loss=0.7420 train_acc=0.6021 | val_loss=2.2959 val_acc=0.2666
+[2026-03-11 18:58:44,806] INFO: Epoch 014 | train_loss=0.7017 train_acc=0.6273 | val_loss=2.5520 val_acc=0.2545
+[2026-03-11 18:58:54,362] INFO: Epoch 015 | train_loss=0.6676 train_acc=0.6536 | val_loss=2.5493 val_acc=0.2747
+[2026-03-11 18:59:05,296] INFO: Epoch 016 | train_loss=0.6377 train_acc=0.6721 | val_loss=2.6860 val_acc=0.3014
+[2026-03-11 18:59:05,298] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/trend_regime_lstm.pt
+[2026-03-11 18:59:15,196] INFO: Epoch 017 | train_loss=0.6049 train_acc=0.6785 | val_loss=2.7009 val_acc=0.2660
+[2026-03-11 18:59:25,158] INFO: Epoch 018 | train_loss=0.5916 train_acc=0.6960 | val_loss=3.0583 val_acc=0.2366
+[2026-03-11 18:59:34,852] INFO: Epoch 019 | train_loss=0.5753 train_acc=0.7058 | val_loss=2.7334 val_acc=0.2829
+[2026-03-11 18:59:44,668] INFO: Epoch 020 | train_loss=0.5538 train_acc=0.7210 | val_loss=2.9552 val_acc=0.2908
+[2026-03-11 18:59:54,966] INFO: Epoch 021 | train_loss=0.5202 train_acc=0.7455 | val_loss=3.2403 val_acc=0.2714
+[2026-03-11 19:00:04,701] INFO: Epoch 022 | train_loss=0.5004 train_acc=0.7590 | val_loss=3.0755 val_acc=0.3123
+[2026-03-11 19:00:04,705] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/trend_regime_lstm.pt
+[2026-03-11 19:00:15,039] INFO: Epoch 023 | train_loss=0.4810 train_acc=0.7723 | val_loss=3.2509 val_acc=0.2926
+[2026-03-11 19:00:24,032] INFO: Epoch 024 | train_loss=0.4527 train_acc=0.7796 | val_loss=3.2444 val_acc=0.3328
+[2026-03-11 19:00:24,035] INFO: Saved improved checkpoint to /home/rushi/crypto/phase_2/models/trend_regime_lstm.pt
+[2026-03-11 19:00:34,610] INFO: Epoch 025 | train_loss=0.4612 train_acc=0.7742 | val_loss=3.5431 val_acc=0.2817
+[2026-03-11 19:00:45,491] INFO: Epoch 026 | train_loss=0.4379 train_acc=0.7885 | val_loss=3.7785 val_acc=0.2917
+[2026-03-11 19:00:56,968] INFO: Epoch 027 | train_loss=0.4324 train_acc=0.7974 | val_loss=3.8883 val_acc=0.3207
+[2026-03-11 19:01:07,466] INFO: Epoch 028 | train_loss=0.4130 train_acc=0.8107 | val_loss=3.8718 val_acc=0.2908
+[2026-03-11 19:01:18,389] INFO: Epoch 029 | train_loss=0.4264 train_acc=0.8085 | val_loss=3.8905 val_acc=0.2989
+[2026-03-11 19:01:28,681] INFO: Epoch 030 | train_loss=0.3937 train_acc=0.8159 | val_loss=3.7326 val_acc=0.3204
+[2026-03-11 19:01:38,711] INFO: Epoch 031 | train_loss=0.3988 train_acc=0.8163 | val_loss=3.8589 val_acc=0.2762
+[2026-03-11 19:01:48,355] INFO: Epoch 032 | train_loss=0.3855 train_acc=0.8216 | val_loss=3.9857 val_acc=0.3192
+[2026-03-11 19:01:58,483] INFO: Epoch 033 | train_loss=0.3664 train_acc=0.8274 | val_loss=4.0829 val_acc=0.3101
+[2026-03-11 19:02:09,036] INFO: Epoch 034 | train_loss=0.3676 train_acc=0.8344 | val_loss=4.3962 val_acc=0.3204
+[2026-03-11 19:02:09,036] INFO: Early stopping triggered at epoch 34
+[2026-03-11 19:02:15,221] INFO: Saved /home/rushi/crypto/phase_2/models/trend_regime_lstm_metadata.json
+[2026-03-11 19:02:15,247] INFO: Saved /home/rushi/crypto/phase_2/reports/trend_regime_accuracy.md
+[2026-03-11 19:02:15,247] INFO: Best validation accuracy: 0.3328 at epoch 24
+[2026-03-11 19:02:15,247] INFO: Test accuracy: 0.2460
+[2026-03-11 19:02:15,247] INFO: Holdout accuracy: 0.2939
+[2026-03-11 19:02:15,247] INFO: ================================================================================
+[2026-03-11 19:02:15,247] INFO: TREND REGIME TRAINING COMPLETE
+[2026-03-11 19:02:15,247] INFO: ================================================================================

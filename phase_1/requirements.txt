@@ -1,0 +1,8 @@
+arch
+ccxt
+lightgbm
+matplotlib
+numpy
+pandas
+pyarrow
+scikit-learn

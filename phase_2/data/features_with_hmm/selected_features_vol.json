@@ -1,0 +1,18 @@
+{
+  "features": [
+    "realized_vol_20d",
+    "parkinson_vol",
+    "realized_vol_20d_lag5",
+    "realized_vol_10d",
+    "volume_volatility_60"
+  ],
+  "selection_method": "mutual_information + correlation_threshold_0.9",
+  "num_candidates": 21,
+  "mi_scores": {
+    "realized_vol_20d": 1.0050332032042817,
+    "parkinson_vol": 0.7558625589887222,
+    "realized_vol_20d_lag5": 0.608179722357914,
+    "realized_vol_10d": 0.5033063990361271,
+    "volume_volatility_60": 0.3960288996175547
+  }
+}

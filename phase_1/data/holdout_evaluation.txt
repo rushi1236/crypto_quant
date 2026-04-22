@@ -1,0 +1,128 @@
+================================================================================
+HOLDOUT EVALUATION - 2025 CRYPTO MARKETS (TRUE OUT-OF-SAMPLE)
+================================================================================
+
+⚠  CRITICAL WARNING ⚠
+This is a ONE-TIME evaluation. Do not iterate on strategy after seeing results.
+Treat 2025 as if it were real money you deployed in January 2025.
+
+Loading trained model...
+✓ Model loaded
+
+Loading 2025 holdout data...
+✓ Loaded 819 price rows (273 days)
+✓ Loaded features
+✓ Calculated returns
+
+================================================================================
+MARKET CONTEXT: 2025 ENVIRONMENT (Jan 1 - Sep 30)
+================================================================================
+
+Asset Performance (Buy & Hold):
+  BTC:  +20.96% (max drawdown: -27.67%)
+  ETH:  +25.21% (max drawdown: -59.78%)
+  SOL:  +10.21% (max drawdown: -61.38%)
+
+Market Regime Classification: BULL MARKET
+Average asset return: +18.79%
+
+================================================================================
+RUNNING 2025 HOLDOUT BACKTESTS (Monthly Rebalancing)
+================================================================================
+
+  Running Inverse-Vol...
+
+  Running Momentum+IV...
+
+  Running Equal-Weight...
+
+  Running BTC-Only...
+
+================================================================================
+2025 HOLDOUT RESULTS
+================================================================================
+
+Inverse-Vol:
+  Final Value:       $12,483.04
+  Total Return:      +24.83%
+  Annualized:        +34.66%
+  Sharpe Ratio:      0.81
+  Max Drawdown:      -45.30%
+  Win Rate:          51.8%
+  Total Trades:      27
+  Transaction Costs: $36.45
+
+Momentum+IV:
+  Final Value:       $9,248.44
+  Total Return:      -7.52%
+  Annualized:        -9.95%
+  Sharpe Ratio:      -0.07
+  Max Drawdown:      -27.70%
+  Win Rate:          36.8%
+  Total Trades:      18
+  Transaction Costs: $49.30
+
+Equal-Weight:
+  Final Value:       $12,335.37
+  Total Return:      +23.35%
+  Annualized:        +32.53%
+  Sharpe Ratio:      0.76
+  Max Drawdown:      -49.99%
+  Win Rate:          51.1%
+  Total Trades:      27
+  Transaction Costs: $16.49
+
+BTC-Only:
+  Final Value:       $12,083.94
+  Total Return:      +20.84%
+  Annualized:        +28.92%
+  Sharpe Ratio:      0.82
+  Max Drawdown:      -27.67%
+  Win Rate:          52.9%
+  Total Trades:      1
+  Transaction Costs: $10.00
+
+================================================================================
+COMPARISON: 2024 TEST vs 2025 HOLDOUT
+================================================================================
+
+Strategy        | 2024 (Bull)  | 2025 (Hold)  | Change      
+-----------------------------------------------------------------
+Inverse-Vol     |     +84.51% |     +24.83% |     -59.68%
+Momentum+IV     |      -0.66% |      -7.52% |      -6.86%
+Equal-Weight    |     +83.47% |     +23.35% |     -60.12%
+BTC-Only        |    +118.02% |     +20.84% |     -97.18%
+
+================================================================================
+KEY OBSERVATIONS
+================================================================================
+
+1. Best Strategy in 2025:
+   Inverse-Vol with +24.83% return
+
+2. Did Momentum+IV Work Better in 2025?
+   2024: -0.66% | 2025: -7.52% | Change: -6.86%
+   ✗ No improvement - strategy still struggled
+
+3. Inverse-Vol Defensive Value:
+   Inverse-Vol vs Equal-Weight: +1.48%
+   ~ Slight benefit
+
+4. BTC Dominance:
+   BTC-only: +20.84%
+   ✗ Active strategy finally beat BTC-only!
+
+================================================================================
+PHASE 1 COMPLETE ✓
+================================================================================
+
+You've successfully completed:
+  1. ✓ Train/val/test/hold splits (2017-2025)
+  2. ✓ 28 features engineered
+  3. ✓ 3 models trained (GARCH, HAR-V, LightGBM)
+  4. ✓ Backtested on 2024 (bull market)
+  5. ✓ Validated on 2025 holdout (true out-of-sample)
+
+Ready for Phase 2: Walk-forward analysis, regime detection, ensembles.
+
+(myenv311) rushi@kali-machine:~/Documents/ML/crypto/scripts$ 

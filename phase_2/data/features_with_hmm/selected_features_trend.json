@@ -1,0 +1,16 @@
+{
+  "features": [
+    "rate_of_change",
+    "close_normalized",
+    "return_skewness_30d",
+    "momentum_50d"
+  ],
+  "selection_method": "mutual_information + correlation_threshold_0.9",
+  "num_candidates": 9,
+  "mi_scores": {
+    "rate_of_change": 0.2589868691592043,
+    "close_normalized": 0.07670804858596147,
+    "return_skewness_30d": 0.06398409617012701,
+    "momentum_50d": 0.051428802318827405
+  }
+}

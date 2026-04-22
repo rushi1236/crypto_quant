@@ -1,0 +1,2094 @@
+# ============================================================================
+# CRYPTO PHASE 1 - COMPLETE SYSTEM SPECIFICATION
+# ============================================================================
+# Project: Quantitative Trading System for Cryptocurrency Markets
+# Phase: End-to-End Volatility Forecasting & Portfolio Management
+# Version: 1.0 (Production Ready)
+# Purpose: YC-backed Quant Startup Interview Technical Specification
+# ============================================================================
+
+metadata:
+  project_name: "Crypto Phase 1"
+  project_type: "Quantitative Trading System - Cryptocurrency Markets"
+  version: "1.0"
+  status: "Production Ready"
+  
+  tech_stack:
+    data_engineering:
+      - "Python 3.10+"
+      - "ccxt (Binance API, exchange abstraction)"
+      - "pandas (data manipulation)"
+      - "parquet (columnar storage, atomic writes)"
+    
+    ml_modeling:
+      - "arch (GARCH econometric models)"
+      - "sklearn (linear models, HAR-V)"
+      - "LightGBM (gradient boosting)"
+      - "NumPy (vectorized computation)"
+    
+    backtesting:
+      - "pandas (time-series operations)"
+      - "NumPy (portfolio calculations)"
+  
+  pipeline_architecture:
+    phase_1: "Data Ingestion (1-minute OHLCV from Binance)"
+    phase_2: "Aggregation & Splitting (daily, train/val/test/hold)"
+    phase_3: "Feature Engineering (28 features, cross-asset)"
+    phase_4: "Model Training (GARCH, HAR-V, LightGBM)"
+    phase_5: "Backtesting (4 strategies, honest evaluation)"
+  
+  data_coverage:
+    universe: "3 assets (BTC, ETH, SOL)"
+    timespan: "8 years (2017-2025)"
+    granularity: "1-minute OHLCV (11.1M rows)"
+    modeling: "Daily aggregated (7,723 rows)"
+    splits:
+      train: "2017-2022 (4,709 rows)"
+      validation: "2023 (1,095 rows)"
+      test: "2024 (1,098 rows)"
+      holdout: "2025 (819 rows)"
+  
+  key_achievements:
+    data_engineering:
+      - "Production-grade Binance ingestion (1-minute OHLCV, 11.1M rows)"
+      - "Per-day parquet files (atomic writes, resumable, crash-safe)"
+      - "Retry logic with exponential backoff (5 attempts, 2^n seconds)"
+      - "Validation before storage (1440 rows/day, no duplicates, minute-aligned)"
+    
+    feature_engineering:
+      - "28 features across 6 categories (price, vol, volume, calendar, lags, cross-asset)"
+      - "Cross-asset features (ETH/BTC ratio, correlation with BTC - crypto-specific)"
+      - "HAR-V components (academic standard, Corsi 2009)"
+      - "Temporal safety verified (features at t, target at t+1)"
+    
+    model_training:
+      - "3 model comparison (GARCH, HAR-V, LightGBM)"
+      - "LightGBM winner (holdout RMSE: 0.027338)"
+      - "Cross-asset features in top 10 (sol_btc_ratio #5, corr_with_btc #7)"
+      - "Calendar importance (day_of_week #3 in LightGBM, 24/7 patterns exist)"
+    
+    backtesting:
+      - "4 strategies tested (equal-weight, inverse-vol, momentum+IV, BTC-only)"
+      - "2-year evaluation (2024 bull + 2025 consolidation)"
+      - "BTC-only dominated 2024 (+118% vs +90% best active)"
+      - "Active won 2025 consolidation (+24.83% vs +20.84% BTC)"
+      - "Honest verdict: NOT production-ready (simple strategies win)"
+  
+  project_statistics:
+    total_loc: "~900 lines (ingestion, aggregation, features, training, backtesting)"
+    assets: "3 (BTC, ETH, SOL)"
+    minute_data: "11.1M rows (BTC/ETH 4.2M each, SOL 2.7M)"
+    daily_data: "7,723 rows (after aggregation)"
+    features: "28 engineered features"
+    models: "3 (GARCH, HAR-V, LightGBM)"
+    strategies: "4 (equal-weight, inverse-vol, momentum+IV, BTC-only)"
+
+# ============================================================================
+# PART I: SYSTEM OVERVIEW & ARCHITECTURE
+# ============================================================================
+
+system_overview:
+  description: |
+    Crypto Phase 1 is a complete quantitative trading pipeline for cryptocurrency
+    markets, demonstrating end-to-end mastery from high-frequency data acquisition
+    to strategy evaluation. The project follows rigorous quant research methodology
+    adapted for 24/7 crypto markets.
+    
+    CRITICAL INNOVATIONS:
+    1. Per-day parquet storage (scalable, resumable, atomic writes)
+    2. Cross-asset features (BTC as reference, not composite index)
+    3. 24/7 market handling (no weekend gaps but patterns exist)
+    4. Honest failure documentation (BTC-only won, showing integrity)
+    
+    KEY INSIGHT:
+    Crypto market structure (BTC dominance, 3x equity volatility, 24/7 trading)
+    requires different approach than equities. BTC is reference asset (like USD
+    in forex), not composite index (like Nifty for stocks).
+
+  architectural_diagram: |
+    ┌─────────────────────────────────────────────────────────────┐
+    │              DATA INGESTION LAYER (1-MINUTE)                │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Binance API (ccxt library)                          │  │
+    │  │  ├─ Pagination (1000 candles/request)                │  │
+    │  │  ├─ Retry logic (5 attempts, exp backoff)            │  │
+    │  │  ├─ Per-day downloads (BTC/ETH/SOL)                  │  │
+    │  │  └─ Launch date handling (SOL from Aug 2020)         │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │                          ↓                                  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Atomic Parquet Write                                │  │
+    │  │  ├─ Temp file creation (mkstemp)                     │  │
+    │  │  ├─ Write to temp (crash-safe)                       │  │
+    │  │  ├─ Validate (1440 rows, no dups, minute-aligned)    │  │
+    │  │  └─ Rename to final (atomic operation)               │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │                          ↓                                  │
+    │  data/ohlcv/BTC-USDT/YYYY-MM-DD.parquet (per-day files)    │
+    │  Total: 11.1M rows (BTC 4.2M, ETH 4.2M, SOL 2.7M)          │
+    └─────────────────────────────────────────────────────────────┘
+                              ↓
+    ┌─────────────────────────────────────────────────────────────┐
+    │            AGGREGATION & SPLITTING LAYER                    │
+    │  train_val_test_split.py                                    │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  1-MINUTE → DAILY AGGREGATION                        │  │
+    │  │  ├─ Open: first(open) - first minute of day          │  │
+    │  │  ├─ High: max(high) - highest across all minutes     │  │
+    │  │  ├─ Low: min(low) - lowest across all minutes        │  │
+    │  │  ├─ Close: last(close) - last minute of day          │  │
+    │  │  └─ Volume: sum(volume) - total daily volume         │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │                          ↓                                  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  CHRONOLOGICAL SPLIT (24/7 markets, no gaps)         │  │
+    │  │  ├─ Train: 2017-2022 (4,709 days)                    │  │
+    │  │  ├─ Val: 2023 (1,095 days)                           │  │
+    │  │  ├─ Test: 2024 (1,098 days)                          │  │
+    │  │  └─ Holdout: 2025 (819 days, ONE-TIME)               │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    └─────────────────────────────────────────────────────────────┘
+                              ↓
+    ┌─────────────────────────────────────────────────────────────┐
+    │            FEATURE ENGINEERING LAYER                        │
+    │  feature_engineering.py                                     │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  PER-TICKER FEATURES (BTC, ETH, SOL separately)      │  │
+    │  │  ├─ 6 price-based (log_return, squared_return, etc.) │  │
+    │  │  ├─ 8 volatility (HAR-V, Parkinson, EWM, lags)       │  │
+    │  │  ├─ 2 volume (volume_change, relative_volume)        │  │
+    │  │  ├─ 3 calendar (day_of_week, month, is_weekend)      │  │
+    │  │  └─ 5 lags (vol_lag1/5/22, squared_return_lag1/5)    │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  CROSS-ASSET FEATURES (CRYPTO-SPECIFIC)              │  │
+    │  │  ├─ eth_btc_ratio: ETH_close / BTC_close             │  │
+    │  │  ├─ sol_btc_ratio: SOL_close / BTC_close             │  │
+    │  │  ├─ corr_with_btc: rolling_corr(returns, 30)         │  │
+    │  │  └─ btc_btc_ratio: 1.0 (BTC reference)               │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  Target: target_vol = abs(log_return).shift(-1)            │
+    │  28 Features Total                                          │
+    └─────────────────────────────────────────────────────────────┘
+                              ↓
+    ┌─────────────────────────────────────────────────────────────┐
+    │                MODEL TRAINING LAYER                         │
+    │  model_training.py                                          │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Model 1: GARCH(1,1)                                 │  │
+    │  │  ├─ Per-ticker econometric (BTC, ETH, SOL separate)  │  │
+    │  │  ├─ Captures volatility clustering                   │  │
+    │  │  └─ Holdout RMSE: 0.028797 (most robust)             │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Model 2: HAR-V                                      │  │
+    │  │  ├─ Heterogeneous Autoregressive (Corsi 2009)        │  │
+    │  │  ├─ Daily/weekly/monthly components                  │  │
+    │  │  └─ Holdout RMSE: 0.027486                           │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Model 3: LightGBM ★ WINNER                          │  │
+    │  │  ├─ Gradient boosting (500 trees, depth 5)           │  │
+    │  │  ├─ All 28 features (incl. cross-asset)              │  │
+    │  │  ├─ Top features: volume.1 #1, rv_weekly #2,         │  │
+    │  │  │   day_of_week #3, sol_btc_ratio #5, corr #7      │  │
+    │  │  └─ Holdout RMSE: 0.027338 ★ BEST                    │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    └─────────────────────────────────────────────────────────────┘
+                              ↓
+    ┌─────────────────────────────────────────────────────────────┐
+    │          BACKTESTING & STRATEGY LAYER                       │
+    │  backtesting.py                                             │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Strategy 1: Equal-Weight (Baseline)                 │  │
+    │  │  ├─ 33.3% each (BTC, ETH, SOL)                       │  │
+    │  │  ├─ 2024: +83.47%, Sharpe: 1.38                      │  │
+    │  │  └─ 2025: +23.35%, Sharpe: 0.76                      │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Strategy 2: Inverse-Vol (Risk Parity)               │  │
+    │  │  ├─ Weight: w_i = (1/σ_i) / Σ(1/σ_j)                 │  │
+    │  │  ├─ 2024: +84.51%, Sharpe: 1.43                      │  │
+    │  │  └─ 2025: +24.83%, Sharpe: 0.81 ★ BEAT BTC          │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Strategy 3: Momentum+IV (Sharpe-filtered)           │  │
+    │  │  ├─ Filter: 30-day Sharpe > 0.3, then inverse-vol    │  │
+    │  │  ├─ 2024: -0.66% (NEGATIVE)                          │  │
+    │  │  └─ 2025: -7.52% (NEGATIVE) ✗ FAILED                 │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  ┌──────────────────────────────────────────────────────┐  │
+    │  │  Strategy 4: BTC-Only (Buy & Hold)                   │  │
+    │  │  ├─ 100% BTC allocation                              │  │
+    │  │  ├─ 2024: +118.02%, Sharpe: 1.84 ★ DOMINATED         │  │
+    │  │  └─ 2025: +20.84%, Sharpe: 0.82                      │  │
+    │  └──────────────────────────────────────────────────────┘  │
+    │  Verdict: BTC-only dominated 2024 bull market            │  │
+    │           Active strategies won 2025 consolidation       │  │
+    │           NOT production-ready (simple strategies win)   │  │
+    └─────────────────────────────────────────────────────────────┘
+
+  data_flow:
+    ingestion_to_storage:
+      binance_api: "ccxt.fetch_ohlcv(symbol, '1m', since, limit=1000)"
+      pagination: "Fetch until end of day (cur += 60*1000, repeat)"
+      retry: "5 attempts with 2^n second backoff"
+      
+      atomic_write:
+        - "Create temp file (mkstemp)"
+        - "Write parquet to temp"
+        - "Validate (1440 rows, no dups, minute-aligned)"
+        - "Rename temp → final (atomic, crash-safe)"
+      
+      output: "data/ohlcv/BTC-USDT/2025-01-15.parquet (1440 rows)"
+      manifest: "data/manifest/manifest.csv (tracks status)"
+    
+    storage_to_aggregation:
+      input: "Per-day parquet files (1440 rows/day)"
+      
+      aggregation:
+        - "Load all days for symbol"
+        - "Group by date.date()"
+        - "first(open), max(high), min(low), last(close), sum(volume)"
+      
+      output: "Daily OHLCV (1 row/day)"
+      
+      splitting:
+        train: "data/processed/train.csv (2017-2022, 4,709 rows)"
+        val: "data/processed/val.csv (2023, 1,095 rows)"
+        test: "data/processed/test.csv (2024, 1,098 rows)"
+        hold: "data/processed/hold.csv (2025, 819 rows)"
+    
+    aggregation_to_features:
+      input: "Daily OHLCV CSV files (train/val/test/hold)"
+      
+      per_ticker_processing:
+        - "For each ticker (BTC, ETH, SOL) separately"
+        - "Calculate price features (log_return, squared_return, etc.)"
+        - "Calculate volatility features (HAR-V, Parkinson, EWM)"
+        - "Calculate volume features (volume_change, relative_volume)"
+        - "Calculate calendar features (day_of_week, month, is_weekend)"
+        - "Calculate lags (vol_lag1/5/22, squared_return_lag1/5)"
+      
+      cross_asset_features:
+        - "Pivot data (wide format with BTC/ETH/SOL columns)"
+        - "Calculate ETH_close / BTC_close → eth_btc_ratio"
+        - "Calculate SOL_close / BTC_close → sol_btc_ratio"
+        - "Calculate rolling_corr(ticker_return, BTC_return, 30)"
+        - "BTC gets btc_btc_ratio = 1.0, corr_with_btc = 1.0"
+      
+      target: "target_vol = abs(log_return).shift(-1)"
+      
+      output:
+        - "data/features/train_features.csv (4,706 rows × 37 cols)"
+        - "data/features/val_features.csv (1,092 × 37)"
+        - "data/features/test_features.csv (1,095 × 37)"
+        - "data/features/hold_features.csv (816 × 37)"
+    
+    features_to_models:
+      input: "Feature CSV files with 28 features + target"
+      
+      model_1_garch:
+        - "Per-ticker GARCH(1,1) (BTC, ETH, SOL separate)"
+        - "Input: log_return series only"
+        - "Output: Conditional volatility predictions"
+        - "Holdout RMSE: 0.028797"
+      
+      model_2_harv:
+        - "Linear regression (rv_daily, rv_weekly, rv_monthly)"
+        - "Coefficients: daily 0.338, weekly 1.005, monthly 1.608"
+        - "Holdout RMSE: 0.027486"
+      
+      model_3_lightgbm:
+        - "Gradient boosting (all 28 features)"
+        - "Top features: volume.1, rv_weekly, day_of_week, sol_btc_ratio, corr"
+        - "Holdout RMSE: 0.027338 ★ WINNER"
+    
+    models_to_backtesting:
+      input: "LightGBM predictions on test/holdout"
+      
+      strategy_execution:
+        - "Predict volatility for BTC, ETH, SOL each day"
+        - "Calculate weights (equal-weight, inverse-vol, momentum+IV)"
+        - "Rebalance monthly (first trading day)"
+        - "Track daily portfolio value (24/7 markets)"
+        - "Calculate metrics (Sharpe, drawdown, win rate, costs)"
+      
+      transaction_costs: "0.1% per trade (crypto exchanges)"
+      
+      output:
+        - "2024 test results (bull market, BTC dominated)"
+        - "2025 holdout results (consolidation, active won)"
+        - "Honest verdict: NOT production-ready"
+
+  critical_design_decisions:
+    per_day_parquet_storage:
+      problem: "11.1M rows of 1-minute data too large for single file"
+      naive: "Single CSV per symbol (4.2M rows × 7 cols = ~500MB)"
+      
+      solution: "Per-day parquet files (1440 rows each)"
+      structure: "data/ohlcv/BTC-USDT/2025-01-15.parquet"
+      
+      benefits:
+        - "Parallelizable (download multiple days concurrently)"
+        - "Resumable (skip existing files, restart after crash)"
+        - "Scalable (add more assets without conflicts)"
+        - "Storage efficient (50KB/day vs MB/day for CSV)"
+      
+      atomic_writes:
+        - "Write to temp file first (crash-safe)"
+        - "Validate before rename (quality check)"
+        - "Rename is atomic operation (no partial writes)"
+    
+    cross_asset_features:
+      crypto_specificity: |
+        Crypto market structure differs from equities:
+        - Equities: Nifty 50 is composite index (weighted average of 50 stocks)
+        - Crypto: BTC is dominant asset (40-60% market cap, leader not composite)
+      
+      implementation:
+        - "ETH/BTC ratio is actively traded pair (not derived from index)"
+        - "Correlation with BTC measures altcoin coupling"
+        - "BTC gets ratio=1.0, correlation=1.0 (reference asset)"
+      
+      feature_importance:
+        - "sol_btc_ratio ranked #5 in LightGBM"
+        - "corr_with_btc ranked #7 in LightGBM"
+        - "Shows cross-asset relationships matter in crypto"
+      
+      comparison_to_equities:
+        equities: "nifty_return, nifty_vol (market-wide index features)"
+        crypto: "eth_btc_ratio, corr_with_btc (direct pair relationships)"
+    
+    24_7_market_handling:
+      difference_from_equities:
+        equities: "Mon-Fri only, weekends/holidays are gaps"
+        crypto: "24/7 trading, no missing dates"
+      
+      implications:
+        - "No weekend filtering needed (every date has data)"
+        - "Simpler date handling (no gap logic)"
+        - "Weekend patterns still exist (lower volume, higher volatility)"
+      
+      calendar_features:
+        - "day_of_week ranked #3 in LightGBM (importance: 70.0)"
+        - "is_weekend feature (patterns despite 24/7 trading)"
+        - "Weekends: institutions closed, retail-dominated"
+    
+    honest_failure_documentation:
+      2024_bull_market:
+        - "BTC-only dominated (+118.02% vs +84.51% best active)"
+        - "Diversification hurt (BTC led strongly)"
+        - "Momentum filter failed (-0.66% negative)"
+      
+      2025_consolidation:
+        - "Active strategies won (+24.83% vs +20.84% BTC)"
+        - "Diversification helped (choppy market)"
+        - "Momentum filter still failed (-7.52% negative)"
+      
+      scientific_integrity:
+        - "Did NOT cherry-pick winning strategies"
+        - "Showed BTC-only dominated in bull market"
+        - "Documented momentum filter consistent failure"
+        - "Treated 2025 as ONE-TIME holdout (no iteration)"
+      
+      lesson: "Prediction accuracy ≠ trading profitability in crypto"
+
+# ============================================================================
+# PART II: DATA INGESTION & AGGREGATION
+# ============================================================================
+
+data_ingestion:
+  overview:
+    file: "data_ingestion.py"
+    loc: 280
+    purpose: "Production-grade 1-minute OHLCV ingestion from Binance"
+    
+    design_philosophy:
+      granularity: "1-minute (highest public API resolution)"
+      storage: "Per-day parquet (scalable, resumable)"
+      safety: "Atomic writes (crash-safe, no partial files)"
+      quality: "Validation before storage (1440 rows, no dups)"
+  
+  data_sources:
+    provider: "Binance"
+    api: "ccxt library (CryptoCurrency eXchange Trading)"
+    
+    asset_universe:
+      btc: "BTC/USDT (Bitcoin, 8 years lookback)"
+      eth: "ETH/USDT (Ethereum, 8 years lookback)"
+      sol: "SOL/USDT (Solana, 5 years lookback, launched Aug 2020)"
+    
+    lookback_strategy:
+      approach: "Per-symbol years (respects launch dates)"
+      
+      configuration: |
+        LOOKBACK_YEARS = {
+            "BTC/USDT": 8,
+            "ETH/USDT": 8,
+            "SOL/USDT": 5,  # Launched later
+        }
+        
+        LAUNCH_OVERRIDES = {
+            "SOL/USDT": datetime(2020, 8, 11, 0, 0, 0)  # Binance listing
+        }
+      
+      rationale: "Prevents empty queries for SOL before Aug 2020"
+    
+    ohlcv_format:
+      timeframe: "1m (1-minute candles)"
+      
+      columns:
+        - "ts: Unix timestamp (milliseconds)"
+        - "open: float (opening price)"
+        - "high: float (highest price)"
+        - "low: float (lowest price)"
+        - "close: float (closing price)"
+        - "volume: float (base asset volume)"
+        - "ts_utc: datetime (human-readable UTC)"
+  
+  pagination_strategy:
+    binance_limit: "1000 candles per request"
+    daily_candles: "1440 (24 hours × 60 minutes)"
+    
+    algorithm: |
+      cur = day_start_ms  # 00:00:00 UTC
+      all_rows = []
+      
+      while cur < day_end_ms:  # 23:59:59 UTC
+          batch = exchange.fetch_ohlcv(symbol, '1m', since=cur, limit=1000)
+          if not batch:
+              break
+          
+          all_rows.extend(batch)
+          cur = batch[-1][0] + 60 * 1000  # advance 1 minute
+      
+      # Most days need 2 requests (1440 > 1000)
+    
+    benefit: "Handles variable candle counts gracefully"
+  
+  retry_logic:
+    max_attempts: 5
+    backoff: "Exponential (2^attempt seconds: 2s, 4s, 8s, 16s, 32s)"
+    
+    implementation: |
+      attempt = 0
+      got = False
+      
+      while attempt < MAX_RETRIES and not got:
+          try:
+              batch = exchange.fetch_ohlcv(symbol, since=cur, limit=1000)
+              got = True
+          except Exception as e:
+              attempt += 1
+              if attempt < MAX_RETRIES:
+                  backoff = 2 ** attempt
+                  logger.warning(f"Retry {attempt} after {backoff}s")
+                  time.sleep(backoff)
+              else:
+                  logger.error(f"All retries exhausted: {e}")
+                  return None
+    
+    handles:
+      - "Network errors (timeout, connection reset)"
+      - "Rate limits (429 Too Many Requests)"
+      - "Transient server errors (500, 502, 503)"
+  
+  atomic_writes:
+    problem: "Crash during file write → corrupt partial file"
+    naive: "df.to_parquet(path) directly → risk of partial write"
+    
+    solution: "Write to temp, validate, then atomic rename"
+    
+    implementation: |
+      import tempfile
+      from pathlib import Path
+      
+      def write_parquet_atomic(df, out_path):
+          # Create temp file
+          tmp_fd, tmp_path = tempfile.mkstemp(suffix=".parquet", dir=out_path.parent)
+          os.close(tmp_fd)
+          
+          try:
+              # Write to temp
+              df.to_parquet(tmp_path, index=False)
+              
+              # Validate
+              validate_parquet(tmp_path)  # raises if invalid
+              
+              # Atomic rename (crash-safe)
+              Path(tmp_path).rename(out_path)
+          finally:
+              # Cleanup temp if rename failed
+              Path(tmp_path).unlink(missing_ok=True)
+    
+    benefit: "Never have corrupt files (either complete or doesn't exist)"
+  
+  validation_logic:
+    check_1_row_count:
+      test: "len(df) <= 1440 (24h × 60min)"
+      action: "Warn if >1440, mark invalid"
+      reason: "Duplicate timestamps indicate data quality issue"
+      
+    check_2_duplicates:
+      test: "df['ts'].duplicated().any() == False"
+      action: "Mark invalid if duplicates found"
+      reason: "Each minute should appear exactly once"
+      
+    check_3_minute_aligned:
+      test: "(df['ts'] % 60000) == 0"
+      action: "Mark invalid if not aligned"
+      reason: "Binance returns minute boundaries (00:00, 00:01, etc.)"
+      
+    check_4_ohlc_consistency:
+      test: "high >= open, high >= close, low <= open, low <= close"
+      action: "Mark invalid if violated"
+      reason: "Basic price sanity check"
+  
+  manifest_tracking:
+    file: "data/manifest/manifest.csv"
+    purpose: "Audit trail for all downloads"
+    
+    columns:
+      - "symbol: BTC/USDT, ETH/USDT, SOL/USDT"
+      - "date: YYYY-MM-DD"
+      - "path: relative path to parquet file"
+      - "rows: row count (should be ~1440)"
+      - "min_ts_utc: first timestamp"
+      - "max_ts_utc: last timestamp"
+      - "size_bytes: file size"
+      - "status: ok/empty/invalid/fetch_error/write_error"
+      - "notes: validation failure details"
+    
+    usage:
+      - "Track download progress (which dates succeeded/failed)"
+      - "Identify problematic dates for redownload"
+      - "Audit data quality (row counts, size consistency)"
+  
+  storage_efficiency:
+    per_day_size: "~50KB per day (1440 rows, parquet compressed)"
+    annual_size: "~18MB per asset per year (365 days × 50KB)"
+    total_8_years: "~144MB per asset (BTC, ETH)"
+    all_assets: "~432MB total (BTC + ETH + SOL)"
+    
+    comparison_to_csv:
+      parquet: "50KB/day"
+      csv: "~300KB/day (6x larger)"
+      benefit: "83% storage reduction + faster reads (columnar)"
+
+aggregation_to_daily:
+  overview:
+    file: "train_val_test_split.py"
+    function: "aggregate_to_daily()"
+    purpose: "Convert 1-minute OHLCV to daily for modeling"
+  
+  aggregation_rules:
+    open: "first(open) - opening price of first minute (00:00)"
+    high: "max(high) - highest high across all 1440 minutes"
+    low: "min(low) - lowest low across all 1440 minutes"
+    close: "last(close) - closing price of last minute (23:59)"
+    volume: "sum(volume) - total volume across all 1440 minutes"
+    
+  implementation: |
+    # Convert timestamp to date
+    df['date'] = df['timestamp'].dt.date
+    
+    # Aggregate
+    daily = df.groupby(['symbol', 'date']).agg({
+        'open': 'first',
+        'high': 'max',
+        'low': 'min',
+        'close': 'last',
+        'volume': 'sum'
+    }).reset_index()
+  
+  why_daily:
+    reason: "Volatility prediction horizon is daily (not intraday)"
+    benefit: "Reduces noise, matches trading timeframe"
+    future: "1-minute data preserved for high-frequency features (Phase 2)"
+  
+  output:
+    btc: "2,923 daily candles (8 years)"
+    eth: "2,923 daily candles"
+    sol: "1,877 daily candles (5 years)"
+    total: "7,723 daily rows"
+
+chronological_splitting:
+  overview:
+    file: "train_val_test_split.py"
+    philosophy: "Chronological split (NO random shuffle - preserves temporal structure)"
+  
+  split_dates:
+    train:
+      start: "2017-10-01"
+      end: "2022-12-31"
+      trading_days: "1,918 (BTC/ETH), 873 (SOL)"
+      rows: "4,709 (1,918×2 + 873×1)"
+      purpose: "Model training (5+ years data)"
+      
+    validation:
+      start: "2023-01-01"
+      end: "2023-12-31"
+      trading_days: "365 (full year)"
+      rows: "1,095 (365×3)"
+      purpose: "Model selection, early stopping"
+      
+    test:
+      start: "2024-01-01"
+      end: "2024-12-31"
+      trading_days: "366 (leap year)"
+      rows: "1,098 (366×3)"
+      purpose: "Strategy evaluation (out-of-sample)"
+      
+    holdout:
+      start: "2025-01-01"
+      end: "2025-09-30"
+      trading_days: "273 (Jan-Sep)"
+      rows: "819 (273×3)"
+      purpose: "Final blind test (ONE-TIME, treat as real money)"
+  
+  24_7_market_characteristics:
+    difference_from_equities: "No weekends/holidays (crypto trades 24/7)"
+    benefit: "Every date from start to end has data (no gaps)"
+    simplification: "No weekend filtering logic needed"
+    
+    weekend_patterns_still_exist:
+      - "Lower volume (institutions closed)"
+      - "Higher volatility (retail-dominated)"
+      - "day_of_week feature captures this (ranked #3 in LightGBM)"
+  
+  data_quality_validation:
+    completeness:
+      check: "No missing dates for each asset"
+      method: "pd.date_range() comparison"
+      result: "✓ BTC/ETH/SOL: All dates present"
+      
+    temporal_order:
+      check: "No overlapping splits"
+      verification: |
+        Train ends: 2022-12-31
+        Val starts: 2023-01-01 (no gap, 24/7 markets)
+        Val ends: 2023-12-31
+        Test starts: 2024-01-01
+        Test ends: 2024-12-31
+        Hold starts: 2025-01-01
+      result: "✓ No overlap, clean boundaries"
+      
+    sol_handling:
+      launched: "August 11, 2020 (Binance listing)"
+      train_impact: "SOL only in last 2.4 years of 5.2-year train"
+      cross_asset_missing: "59-82% missing (ETH/BTC have SOL ratios as NaN)"
+      model_handling: "LightGBM handles missing natively, GARCH/HAR-V drop rows"
+  
+  output_files:
+    train: "data/processed/train.csv (4,709 rows)"
+    val: "data/processed/val.csv (1,095 rows)"
+    test: "data/processed/test.csv (1,098 rows)"
+    hold: "data/processed/hold.csv (819 rows)"
+
+# ============================================================================
+# PART III: FEATURE ENGINEERING
+# ============================================================================
+
+feature_engineering:
+  overview:
+    file: "feature_engineering.py"
+    loc: 320
+    total_features: 28
+    target: "next_day_realized_volatility"
+    
+    critical_innovation: "Cross-asset features (BTC as reference asset)"
+  
+  target_variable:
+    name: "target_vol"
+    definition: "Next-day realized volatility (absolute log return)"
+    
+    formula: "target_vol[t] = |log_return[t+1]| = |log(close[t+1] / close[t])|"
+    
+    implementation: |
+      df['log_return'] = df.groupby('ticker')['close'].transform(
+          lambda x: np.log(x / x.shift(1))
+      )
+      df['target_vol'] = df.groupby('ticker')['log_return'].shift(-1).abs()
+    
+    properties:
+      always_positive: true
+      units: "dimensionless (log return scale)"
+      horizon: "1 trading day ahead"
+    
+    distribution:
+      train:
+        mean: 0.035959
+        median: 0.023410
+        std: 0.040361
+        crypto_volatility: "3.6% mean daily absolute return"
+        
+      val:
+        mean: 0.022845
+        regime_shift: "36.5% lower than train (2023 bear recovery)"
+        
+      test:
+        mean: 0.025737
+        regime_shift: "28.4% lower than train (2024 bull restart)"
+      
+      comparison_to_equities:
+        crypto: "3.6% mean daily absolute return"
+        equities: "1.2% mean daily absolute return"
+        ratio: "3x more volatile"
+  
+  feature_categories:
+    price_based:
+      count: 6
+      features:
+        log_return:
+          formula: "log(close[t] / close[t-1])"
+          usage: "Daily returns"
+          crypto_stat: "mean=0.0008, std=0.054 (5.4% daily vol)"
+          
+        squared_return:
+          formula: "log_return²"
+          usage: "Realized variance (GARCH input, HAR-V daily)"
+          
+        abs_return:
+          formula: "|log_return|"
+          usage: "Volatility proxy (simpler than squared)"
+          
+        high_low_range:
+          formula: "(high - low) / close"
+          usage: "Intraday volatility measure"
+          crypto_stat: "mean=0.076 (7.6% intraday range vs 2.3% equities)"
+          
+        close_range:
+          formula: "pct_change(close)"
+          usage: "Alternative return measure"
+          
+        overnight_gap:
+          formula: "(open[t] - close[t-1]) / close[t-1]"
+          usage: "24/7 gap (different from equity overnight gap)"
+    
+    volatility:
+      count: 8
+      features:
+        realized_vol_5d:
+          formula: "rolling_std(log_return, 5)"
+          horizon: "1 week"
+          
+        realized_vol_22d:
+          formula: "rolling_std(log_return, 22)"
+          horizon: "1 month"
+          
+        realized_vol_60d:
+          formula: "rolling_std(log_return, 60)"
+          horizon: "3 months"
+          
+        parkinson_vol:
+          formula: "sqrt((1/(4*ln(2))) * (ln(high/low))²)"
+          reference: "Parkinson (1980)"
+          usage: "High-low volatility estimator (more efficient)"
+          
+        ewm_vol:
+          formula: "ewm_std(log_return, span=22)"
+          usage: "Exponentially weighted (recent data weighted higher)"
+          
+        rv_daily:
+          formula: "squared_return"
+          usage: "HAR-V daily component"
+          
+        rv_weekly:
+          formula: "rolling_mean(squared_return, 5)"
+          usage: "HAR-V weekly component"
+          
+        rv_monthly:
+          formula: "rolling_mean(squared_return, 22)"
+          usage: "HAR-V monthly component (Corsi 2009)"
+    
+    volume:
+      count: 2
+      features:
+        volume_change:
+          formula: "volume / volume[t-1] - 1"
+          usage: "Volume shock detector"
+          note: "Crypto volume noisy (wash trading), relative measures better"
+          
+        relative_volume:
+          formula: "volume / rolling_mean(volume, 20)"
+          interpretation: ">1 = high volume, <1 = low volume"
+    
+    calendar:
+      count: 3
+      features:
+        day_of_week:
+          values: "0-6 (Mon-Sun)"
+          usage: "Weekday patterns (despite 24/7 trading)"
+          importance: "#3 in LightGBM (70.0)"
+          patterns:
+            - "Weekends: lower volume (institutions closed)"
+            - "Mondays: Asia market open effects"
+            - "Fridays: US market close effects"
+          
+        month:
+          values: "1-12"
+          usage: "Seasonal patterns (tax calendar, year-end)"
+          
+        is_weekend:
+          values: "0/1 (Sat/Sun = 1)"
+          usage: "Weekend pattern indicator"
+    
+    lags:
+      count: 5
+      features:
+        vol_lag1:
+          formula: "realized_vol_5d.shift(1)"
+          usage: "Yesterday's volatility (autoregression)"
+          
+        vol_lag5:
+          formula: "realized_vol_5d.shift(5)"
+          usage: "Last week's volatility"
+          
+        vol_lag22:
+          formula: "realized_vol_5d.shift(22)"
+          usage: "Last month's volatility"
+          importance: "#4 in LightGBM (62.0)"
+          
+        squared_return_lag1:
+          formula: "squared_return.shift(1)"
+          usage: "GARCH-style immediate impact"
+          
+        squared_return_lag5:
+          formula: "squared_return.shift(5)"
+          usage: "Weekly variance impact"
+          importance: "#8 in LightGBM (49.0)"
+    
+    cross_asset:
+      count: 4
+      crypto_specific_innovation: true
+      
+      features:
+        eth_btc_ratio:
+          formula: "ETH_close / BTC_close"
+          range: "0.016 to 0.113 (ETH is 1.6% to 11.3% of BTC price)"
+          usage: "ETH relative strength vs BTC"
+          actively_traded: "ETH/BTC is actual trading pair"
+          
+        sol_btc_ratio:
+          formula: "SOL_close / BTC_close"
+          mean: "0.00147 (SOL is 0.15% of BTC price)"
+          usage: "SOL relative strength vs BTC"
+          importance: "#5 in LightGBM (57.0)"
+          missing: "81.5% in train (launched Aug 2020)"
+          
+        corr_with_btc:
+          formula: "rolling_corr(ticker_return, BTC_return, 30)"
+          mean: "0.845 (84.5% correlated with BTC)"
+          range: "-0.59 to 1.0 (occasionally decorrelates)"
+          usage: "BTC coupling strength"
+          importance: "#7 in LightGBM (55.0)"
+          
+        btc_btc_ratio:
+          value: "1.0 (constant)"
+          usage: "BTC reference asset (like 1.0 for USD in forex)"
+      
+      crypto_vs_equity_comparison:
+        crypto:
+          reference: "BTC as dominant asset (40-60% market cap)"
+          features: "ETH/BTC ratio, correlation with BTC"
+          traded: "ETH/BTC is actual pair (not derived)"
+          
+        equities:
+          reference: "Nifty 50 as composite index (weighted average)"
+          features: "nifty_return, nifty_vol"
+          derived: "Index is calculated, not traded directly"
+  
+  temporal_safety:
+    critical_rule: "Features at time t, target at time t+1"
+    
+    per_ticker_processing: |
+      for ticker in ['BTC', 'ETH', 'SOL']:
+          ticker_df = df[df['ticker'] == ticker].sort_values('date')
+          
+          # Features use past only (.shift(1), .rolling())
+          features['vol_lag1'] = realized_vol_5d.shift(1)
+          features['log_return'] = log(close / close.shift(1))
+          
+          # Target uses future (.shift(-1))
+          target = abs(log_return).shift(-1)
+    
+    verification:
+      sample_row: 2353
+      feature_date: "2018-12-11"
+      target_date: "2018-12-12 (from shift(-1))"
+      result: "✓ Feature date < Target date (no look-ahead)"
+  
+  missing_data_patterns:
+    rolling_windows: "~1-4% missing (initial rows of each ticker)"
+    cross_asset_sol: "59-82% missing (SOL launched Aug 2020)"
+    handling:
+      lightgbm: "Handles missing natively (no imputation needed)"
+      harv: "Drops rows with missing (uses complete cases)"
+      garch: "Per-ticker models (no cross-asset features)"
+  
+  output_files:
+    train: "data/features/train_features.csv (4,706 rows × 37 cols)"
+    val: "data/features/val_features.csv (1,092 × 37)"
+    test: "data/features/test_features.csv (1,095 × 37)"
+    hold: "data/features/hold_features.csv (816 × 37)"
+    
+    columns:
+      metadata: "date, ticker (2)"
+      ohlcv: "open, high, low, close, volume (5)"
+      features: "28 engineered features"
+      target: "target_vol (1)"
+      total: "37 columns"
+
+# ============================================================================
+# PART IV: MODEL TRAINING & EVALUATION
+# ============================================================================
+
+model_training:
+  overview:
+    file: "model_training.py"
+    loc: 280
+    models_trained: 3
+    best_model: "LightGBM (holdout RMSE: 0.027338)"
+    
+    evaluation_philosophy:
+      train: "2017-2022 (4,706 rows) - model fitting"
+      validation: "2023 (1,092 rows) - model selection"
+      test: "2024 (1,095 rows) - final performance"
+      holdout: "2025 (816 rows) - true out-of-sample"
+  
+  evaluation_metrics:
+    rmse:
+      formula: "sqrt(mean((y_true - y_pred)²))"
+      interpretation: "Lower is better, same units as target"
+      usage: "Primary metric for model selection"
+      
+    mae:
+      formula: "mean(|y_true - y_pred|)"
+      interpretation: "Average absolute error, robust to outliers"
+      usage: "Secondary metric"
+      
+    qlike:
+      formula: "(y_true/y_pred) - log(y_true/y_pred) - 1"
+      interpretation: "Asymmetric loss (penalizes underestimation more)"
+      usage: "Standard in volatility forecasting literature"
+  
+  model_1_garch:
+    name: "GARCH(1,1)"
+    type: "Econometric baseline"
+    library: "arch (Python)"
+    
+    specification:
+      full_name: "Generalized Autoregressive Conditional Heteroskedasticity"
+      order: "(p=1, q=1)"
+      equation: "σ²[t] = ω + α·ε²[t-1] + β·σ²[t-1]"
+    
+    training_strategy:
+      approach: "Per-ticker models (BTC, ETH, SOL separately)"
+      reason: "Each asset has different volatility dynamics"
+      input: "log_return series only (no external features)"
+      
+      implementation: |
+        from arch import arch_model
+        
+        for ticker in ['BTC', 'ETH', 'SOL']:
+            returns = train[train['ticker']==ticker]['log_return'] * 100
+            model = arch_model(returns, vol='Garch', p=1, q=1)
+            res = model.fit(disp='off')
+            
+            # Forecast
+            train_vol = res.conditional_volatility / 100
+    
+    performance:
+      train:
+        rmse: 0.040994
+        mae: 0.031475
+        qlike: -2.977066
+      
+      validation:
+        rmse: 0.032804
+        mae: 0.027697
+        change: "-20.0% vs train"
+      
+      test:
+        rmse: 0.029482
+        mae: 0.024129
+        change: "-28.1% vs train"
+      
+      holdout:
+        rmse: 0.028797
+        mae: 0.022923
+        change: "-2.3% vs test (most robust to regime shift)"
+      
+      training_time: "1.7 seconds (3 models)"
+    
+    strengths:
+      - "Theoretically grounded (econometric foundation)"
+      - "Captures volatility clustering (GARCH effect)"
+      - "Most robust to regime shift (-2.3% test→hold)"
+    
+    weaknesses:
+      - "Parametric assumptions (normal log-returns)"
+      - "No cross-asset learning (per-ticker only)"
+      - "Slower inference (iterative optimization)"
+  
+  model_2_harv:
+    name: "HAR-V"
+    type: "Heterogeneous Autoregressive Volatility"
+    library: "sklearn.linear_model.LinearRegression"
+    
+    academic_reference:
+      authors: "Corsi (2009)"
+      paper: "A Simple Approximate Long-Memory Model of Realized Volatility"
+      journal: "Journal of Financial Econometrics"
+    
+    specification:
+      equation: "RV[t+1] = β₀ + β₁·RV_daily + β₂·RV_weekly + β₃·RV_monthly"
+      
+      features:
+        rv_daily: "squared_return[t] (immediate variance)"
+        rv_weekly: "mean(squared_return[t-4:t]) (5-day average)"
+        rv_monthly: "mean(squared_return[t-21:t]) (22-day average)"
+    
+    trained_coefficients:
+      intercept: 0.027
+      rv_daily: 0.338
+      rv_weekly: 1.005
+      rv_monthly: 1.608
+      
+      interpretation:
+        daily: "0.338 - Immediate persistence"
+        weekly: "1.005 - Medium-term mean reversion"
+        monthly: "1.608 - Long-term regime (dominates)"
+        all_positive: "Confirms volatility clustering across all horizons"
+    
+    performance:
+      train:
+        rmse: 0.038397
+        mae: 0.025899
+        qlike: -3.286077
+      
+      validation:
+        rmse: 0.024626
+        mae: 0.019933
+        change: "-35.9% vs train (best val)"
+      
+      test:
+        rmse: 0.024053
+        mae: 0.019389
+        change: "-37.4% vs train"
+      
+      holdout:
+        rmse: 0.027486
+        mae: 0.020978
+        change: "+14.3% vs test (regime sensitive)"
+      
+      training_time: "0.0 seconds (instant linear regression)"
+    
+    strengths:
+      - "Simple, interpretable linear model"
+      - "Best validation RMSE (0.024626)"
+      - "Fast training + inference (<0.1ms)"
+      - "Multi-scale volatility dynamics"
+    
+    weaknesses:
+      - "Linear only (misses non-linear interactions)"
+      - "14.3% degradation test→hold (regime sensitive)"
+  
+  model_3_lightgbm:
+    name: "LightGBM"
+    type: "Gradient Boosting Decision Trees"
+    library: "lightgbm.LGBMRegressor"
+    
+    hyperparameters:
+      n_estimators: 500
+      max_depth: 5
+      learning_rate: 0.05
+      num_leaves: 31
+      min_child_samples: 20
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+    
+    features_used:
+      count: 28
+      categories:
+        - "6 price-based (log_return, squared_return, abs_return, high_low_range, close_range, overnight_gap)"
+        - "8 volatility (realized_vol_5d/22d/60d, parkinson_vol, ewm_vol, rv_daily/weekly/monthly)"
+        - "2 volume (volume_change, relative_volume)"
+        - "3 calendar (day_of_week, month, is_weekend)"
+        - "5 lags (vol_lag1/5/22, squared_return_lag1/5)"
+        - "4 cross-asset (eth_btc_ratio, sol_btc_ratio, corr_with_btc, btc_btc_ratio)"
+    
+    feature_importance_top10:
+      1: "volume.1: 73.0"
+      2: "rv_weekly: 70.0 (HAR-V weekly component)"
+      3: "day_of_week: 70.0 (24/7 patterns)"
+      4: "vol_lag22: 62.0 (monthly persistence)"
+      5: "sol_btc_ratio: 57.0 (cross-asset, crypto-specific)"
+      6: "log_return: 56.0"
+      7: "corr_with_btc: 55.0 (cross-asset, crypto-specific)"
+      8: "squared_return_lag5: 49.0"
+      9: "high_low_range: 45.0"
+      10: "volume_change: 36.0"
+      
+      insights:
+        cross_asset: "sol_btc_ratio #5, corr_with_btc #7 (crypto-specific)"
+        calendar: "day_of_week #3 (24/7 but patterns exist)"
+        harv_component: "rv_weekly #2 (academic feature validated)"
+        autoregression: "vol_lag22 #4 (monthly persistence)"
+    
+    performance:
+      train:
+        rmse: 0.033716
+        mae: 0.023071
+        qlike: -3.330931
+      
+      validation:
+        rmse: 0.025804
+        mae: 0.019628
+        change: "-23.5% vs train"
+      
+      test:
+        rmse: 0.023743
+        mae: 0.018912
+        change: "-29.6% vs train (best test)"
+      
+      holdout:
+        rmse: 0.027338  # ★ BEST
+        mae: 0.020494
+        change: "+15.1% vs test (regime sensitive)"
+      
+      training_time: "0.1 seconds"
+    
+    strengths:
+      - "Best holdout RMSE (0.027338)"
+      - "Captures non-linear interactions"
+      - "Handles missing data (SOL cross-asset features)"
+      - "Fast training + inference (~10ms)"
+    
+    weaknesses:
+      - "Black box (less interpretable than GARCH/HAR-V)"
+      - "15.1% degradation test→hold (regime sensitive)"
+      - "Potential overfitting (23.5% train/val gap)"
+  
+  model_comparison:
+    ranking_by_holdout_rmse:
+      1st: "LightGBM (0.027338) ★ WINNER"
+      2nd: "HAR-V (0.027486) - Close second"
+      3rd: "GARCH (0.028797) - Baseline"
+    
+    ranking_by_validation_rmse:
+      1st: "HAR-V (0.024626) ★ BEST VAL"
+      2nd: "LightGBM (0.025804)"
+      3rd: "GARCH (0.032804)"
+    
+    overfitting_analysis:
+      metric: "Val RMSE / Train RMSE (closer to 1.0 = less overfitting)"
+      
+      garch: "0.032804 / 0.040994 = 0.80 (good generalization)"
+      harv: "0.024626 / 0.038397 = 0.64 (good generalization)"
+      lgbm: "0.025804 / 0.033716 = 0.77 (good generalization)"
+      
+      conclusion: "All models generalize well (ratio < 1.0)"
+    
+    regime_consistency:
+      metric: "|Hold RMSE - Test RMSE| / Test RMSE"
+      
+      garch: "-2.3% (most robust to regime shift)"
+      harv: "+14.3% (moderate degradation)"
+      lgbm: "+15.1% (moderate degradation)"
+      
+      observation: "2025 holdout shows regime shift (consolidation phase)"
+    
+    final_verdict:
+      winner: "LightGBM"
+      reasons:
+        - "Best holdout RMSE (0.027338 vs 0.027486 HAR-V)"
+        - "Cross-asset features in top 10 (crypto-specific insight)"
+        - "Good generalization (val/train ratio = 0.77)"
+        - "Fast inference (~10ms, real-time capable)"
+
+# ============================================================================
+# PART V: BACKTESTING & STRATEGY EVALUATION
+# ============================================================================
+
+backtesting:
+  overview:
+    file: "backtesting.py"
+    loc: 350
+    test_period: "2024 (bull market, 366 days)"
+    holdout_period: "2025 Jan-Sep (consolidation, 273 days)"
+    
+    strategies_tested:
+      - "Equal-Weight (baseline, 33.3% each)"
+      - "Inverse-Vol (risk parity, LightGBM predictions)"
+      - "Momentum+IV (Sharpe-filtered, then inverse-vol)"
+      - "BTC-Only (buy & hold benchmark)"
+  
+  strategy_implementations:
+    equal_weight:
+      name: "Equal-Weight"
+      approach: "Naive diversification (1/N allocation)"
+      formula: "w_BTC = w_ETH = w_SOL = 1/3"
+      purpose: "Baseline for active strategies"
+      
+    inverse_vol:
+      name: "Inverse-Vol"
+      approach: "Risk parity (allocate more to low-vol assets)"
+      formula: "w_i = (1/σ_i) / Σ(1/σ_j)"
+      
+      implementation: |
+        vol_predictions = lightgbm_model.predict(features)
+        inverse_vols = {ticker: 1.0 / vol for ticker, vol in vol_predictions.items()}
+        total_inv_vol = sum(inverse_vols.values())
+        weights = {ticker: iv / total_inv_vol for ticker, iv in inverse_vols.items()}
+      
+      rationale: "Low-vol assets get higher weights (defensive)"
+      
+    momentum_inverse_vol:
+      name: "Momentum+IV"
+      approach: "Filter by 30-day Sharpe >0.3, then inverse-vol weight"
+      
+      steps:
+        1_calculate_sharpe: "30-day rolling Sharpe ratio for each asset"
+        2_filter: "Keep assets with return >0 AND Sharpe >0.3"
+        3_weight: "Inverse-vol weight among survivors"
+        4_cash: "Go to cash (0% allocation) if no survivors"
+      
+      implementation: |
+        momentum = calculate_sharpe_momentum(returns, date, lookback=30)
+        survivors = [t for t in ['BTC','ETH','SOL'] 
+                     if momentum[t]['return'] > 0 and momentum[t]['sharpe'] > 0.3]
+        
+        if not survivors:
+            return {t: 0.0 for t in ['BTC','ETH','SOL']}  # Cash
+        
+        # Inverse-vol among survivors
+        weights = inverse_vol_weights_for(survivors)
+      
+      rationale: "Only hold assets with positive momentum, avoid falling knives"
+      
+    btc_only:
+      name: "BTC-Only"
+      approach: "100% BTC buy & hold (single-asset benchmark)"
+      purpose: "Test if diversification helps (BTC dominates crypto)"
+  
+  backtesting_engine:
+    initial_capital: "$10,000"
+    transaction_cost: "0.1% per trade (crypto exchanges)"
+    rebalancing_frequency: "Monthly (first trading day of month)"
+    
+    simulation_logic:
+      1_predict_volatility: "Use LightGBM on current day features"
+      2_calculate_momentum: "30-day Sharpe for each asset (momentum+IV only)"
+      3_determine_weights: "Apply strategy function (equal/inverse-vol/momentum/BTC)"
+      4_rebalance: "Sell all holdings, buy new positions (pay 0.1% cost)"
+      5_track_daily: "Calculate portfolio value every day (24/7 markets)"
+      6_calculate_metrics: "Sharpe, drawdown, win rate, costs"
+  
+  test_results_2024:
+    market_context:
+      regime: "BULL MARKET (crypto revival, ETF approval)"
+      btc_return: "+118.02%"
+      eth_return: "~+90%"
+      sol_return: "~+40%"
+      note: "BTC led strongly (altcoins lagged)"
+    
+    monthly_rebalancing:
+      equal_weight:
+        total_return: "+83.47%"
+        sharpe_ratio: 1.38
+        max_drawdown: "-32.11%"
+        trades: 36
+        costs: "$18.59 (0.19%)"
+        
+      inverse_vol:
+        total_return: "+84.51%"
+        sharpe_ratio: 1.43
+        max_drawdown: "-31.44%"
+        trades: 36
+        costs: "$57.89 (0.58%)"
+        
+      momentum_iv:
+        total_return: "-0.66%"  # NEGATIVE
+        sharpe_ratio: 0.20
+        max_drawdown: "-44.57%"
+        trades: 23
+        costs: "$73.50 (0.74%)"
+        failure: "Sharpe filter too conservative, reduced exposure to bull"
+        
+      btc_only:
+        total_return: "+118.02%"  # ★ WINNER
+        sharpe_ratio: 1.84  # ★ BEST SHARPE
+        max_drawdown: "-26.30%"
+        trades: 1
+        costs: "$10.00 (0.1%)"
+    
+    observations:
+      btc_dominance: "BTC-only beat all active strategies (+118% vs +85% best)"
+      momentum_failure: "Filtering didn't help in strong bull (all assets good)"
+      cost_impact: "Momentum+IV costs (0.74%) eroded returns"
+      lesson: "Diversification hurts when BTC leads strongly"
+  
+  holdout_results_2025:
+    critical_warning: |
+      ONE-TIME evaluation. Do NOT iterate after seeing results.
+      Treat 2025 as if it were real money deployed in January.
+      Peeking = overfitting, invalidates entire research.
+    
+    market_context:
+      regime: "CONSOLIDATION PHASE (post-bull, choppy)"
+      btc_return: "+20.84%"
+      eth_return: "+25.21%"
+      sol_return: "+10.21%"
+      avg_return: "+18.79%"
+      note: "ETH led, BTC lagged (altcoin recovery)"
+    
+    monthly_rebalancing:
+      inverse_vol:
+        total_return: "+24.83%"  # ★ BEAT BTC
+        annualized: "+34.66%"
+        sharpe_ratio: 0.81
+        max_drawdown: "-45.30%"
+        trades: 27
+        costs: "$36.45"
+        
+      momentum_iv:
+        total_return: "-7.52%"  # STILL NEGATIVE
+        annualized: "-9.95%"
+        sharpe_ratio: -0.07
+        max_drawdown: "-27.70%"
+        trades: 18
+        costs: "$49.30"
+        
+      equal_weight:
+        total_return: "+23.35%"
+        annualized: "+32.53%"
+        sharpe_ratio: 0.76
+        max_drawdown: "-49.99%"
+        trades: 27
+        costs: "$16.49"
+        
+      btc_only:
+        total_return: "+20.84%"
+        annualized: "+28.92%"
+        sharpe_ratio: 0.82
+        max_drawdown: "-27.67%"
+        trades: 1
+        costs: "$10.00"
+    
+    key_finding: "Active strategies FINALLY beat BTC-only (+24.83% vs +20.84%)"
+  
+  year_over_year_comparison:
+    performance_degradation:
+      inverse_vol: "84.51% (2024) → 24.83% (2025) = -59.68%"
+      momentum_iv: "-0.66% (2024) → -7.52% (2025) = -6.86%"
+      equal_weight: "83.47% (2024) → 23.35% (2025) = -60.12%"
+      btc_only: "118.02% (2024) → 20.84% (2025) = -97.18%"
+    
+    observations:
+      regime_shift: "Bull 2024 → Consolidation 2025 (dramatic drop)"
+      momentum_consistency: "Momentum+IV failed both years (-0.66%, -7.52%)"
+      btc_relative: "Active strategies closed gap vs BTC in 2025"
+      diversification: "Helped in choppy market (2025), hurt in bull (2024)"
+  
+  crypto_specific_insights:
+    btc_dominance:
+      structure: "BTC ~40-60% market cap (dominant asset, not composite)"
+      
+      2024_bull:
+        finding: "BTC +118% vs best active +85% (outperformed by +33%)"
+        explanation: "BTC leads in strong bull markets"
+        implication: "Diversification hurts when BTC dominates"
+        
+      2025_consolidation:
+        finding: "BTC +20.84% vs best active +24.83% (active won)"
+        explanation: "Diversification helps in choppy markets"
+        implication: "ETH/SOL recovery when BTC consolidates"
+    
+    24_7_markets:
+      rebalancing: "Monthly feasible (no weekend gaps)"
+      transaction_costs: "0.1% per trade (lower than equities)"
+      weekly_tested: "2.86% annual costs (too high, not recommended)"
+    
+    volatility_levels:
+      crypto: "3.6% mean daily absolute return"
+      equities: "1.2% mean daily absolute return"
+      ratio: "3x more volatile"
+      implication: "Higher returns but also higher drawdowns (-45% max)"
+    
+    momentum_filtering:
+      threshold: "Sharpe > 0.3 (too conservative for crypto)"
+      2024: "Failed (all assets strong, filtering reduced exposure)"
+      2025: "Failed (momentum+IV returned -7.52%)"
+      conclusion: "Need lower threshold (0.1) or different filter"
+  
+  transaction_costs_analysis:
+    weekly_rebalancing:
+      momentum_iv: "2.86% of capital (too high)"
+      inverse_vol: "1.53% of capital"
+      equal_weight: "0.38% of capital"
+      
+    monthly_rebalancing:
+      momentum_iv: "0.74% of capital"
+      inverse_vol: "0.58% of capital"
+      equal_weight: "0.19% of capital"
+      
+    recommendation: "Monthly only (weekly too costly even for crypto)"
+    
+    cost_vs_benefit:
+      equal_weight: "Low cost (0.19%), good returns (+83.47%)"
+      inverse_vol: "Medium cost (0.58%), similar returns (+84.51%)"
+      momentum_iv: "High cost (0.74%), NEGATIVE returns (-0.66%)"
+      conclusion: "Costs killed momentum+IV strategy"
+  
+  final_verdict:
+    question: "Can volatility predictions beat simple benchmarks in crypto?"
+    
+    answer: "NO (but close in consolidation phase)"
+    
+    detailed_assessment:
+      2024_bull_market:
+        finding: "BTC-only dominated (+118% vs +85% best active)"
+        implication: "Volatility timing doesn't help in strong trends"
+        lesson: "When BTC leads, just hold BTC"
+        
+      2025_consolidation:
+        finding: "Inverse-vol beat BTC (+24.83% vs +20.84%)"
+        implication: "Diversification helps in choppy markets"
+        lesson: "Volatility timing has slight edge in consolidation"
+        
+      momentum_filtering:
+        finding: "Consistently underperformed (-0.66%, -7.52%)"
+        reason: "Sharpe threshold (0.3) too conservative for crypto"
+        lesson: "Crypto volatility makes traditional filters fail"
+        
+      transaction_costs:
+        finding: "Monthly costs 0.19-0.74% of capital"
+        recommendation: "Monthly rebalancing only (weekly too expensive)"
+    
+    recommendation: "Use simple equal-weight or BTC-only (volatility timing not worth complexity)"
+    
+    honest_assessment: |
+      LightGBM volatility predictions are accurate (holdout RMSE: 0.027338),
+      but prediction accuracy ≠ trading profitability.
+      
+      In crypto:
+      - Bull markets: BTC dominates (diversification hurts, just hold BTC)
+      - Consolidation: Diversification helps slightly (inverse-vol +4% vs BTC)
+      - Momentum filters: Fail consistently (Sharpe 0.3 too conservative)
+      - Costs matter: Monthly only (weekly erodes 2.86% annually)
+      
+      Verdict: NOT production-ready without major improvements.
+      Simple strategies (BTC-only, equal-weight) beat complex vol-timing.
+
+# ============================================================================
+# PART VI: PRODUCTION READINESS
+# ============================================================================
+
+production_readiness:
+  honest_assessment: |
+    This project demonstrates rigorous crypto quant research, NOT a winning
+    strategy. Showing honest failure is MORE valuable than cherry-picked wins
+    because it proves:
+    1. Scientific integrity (didn't hide BTC-only dominance in 2024)
+    2. Understanding crypto market structure (BTC dominance, regime shifts)
+    3. Proper evaluation (one-time holdout, transaction costs modeled)
+    4. Learning from failure (momentum filter failed, documented why)
+    
+    In crypto, BTC dominance makes timing strategies difficult. Showing you
+    understand this through rigorous testing is more impressive than showing
+    one overfit backtest.
+  
+  what_was_learned:
+    technical: "Prediction accuracy ≠ trading profitability (RMSE 0.027 but -0.66% return)"
+    market_structure: "BTC dominance kills diversification in bull markets"
+    regime_dependence: "Bull vs consolidation flips strategy rankings"
+    transaction_costs: "0.1% per trade × monthly rebalancing = 0.58% annual drag"
+    crypto_specificity: "Sharpe 0.3 threshold too conservative (crypto 3x more volatile)"
+  
+  deployment_considerations:
+    if_deployed_hypothetically:
+      model_serving:
+        - "LightGBM model saved as .pkl or .txt"
+        - "Inference: ~10ms per prediction (3 assets)"
+        - "Daily batch prediction at market close (no close in 24/7, use UTC midnight)"
+      
+      rebalancing_automation:
+        - "Cron job on first day of month"
+        - "Generate target weights from LightGBM predictions"
+        - "Execute trades via Binance API (ccxt)"
+      
+      monitoring:
+        - "Track daily returns vs benchmarks (BTC-only, equal-weight)"
+        - "Alert if drawdown exceeds -30% (crypto-appropriate threshold)"
+        - "Monthly performance reports (Sharpe, win rate, costs)"
+      
+      risk_management:
+        - "Max 50% BTC allocation floor (BTC dominance)"
+        - "Max 10% SOL allocation (newer, higher risk)"
+        - "Stop-loss if drawdown > -50% (crypto volatility)"
+    
+    why_not_deployed:
+      - "BTC-only beat active in 2024 (+118% vs +85%)"
+      - "Barely beat BTC in 2025 (+24.83% vs +20.84%)"
+      - "Not worth complexity vs simple BTC buy-and-hold"
+      - "Transaction costs (0.58% annually) eat into marginal alpha"
+  
+  phase_2_ideas_if_continuing:
+    regime_detection:
+      idea: "Build classifier to detect bull vs consolidation regime"
+      strategy: "BTC-only in bull, diversified in consolidation"
+      features: "BTC dominance ratio, market breadth, volatility regime"
+      expected_benefit: "Capture BTC gains in bull, diversification in chop"
+      
+    dynamic_sharpe_threshold:
+      idea: "Lower threshold for crypto (0.1 vs 0.3)"
+      rationale: "Crypto 3x more volatile, Sharpe 0.3 filters too aggressively"
+      expected_benefit: "Momentum+IV might work with lower threshold"
+      
+    btc_allocation_floor:
+      idea: "Minimum 50% BTC allocation always"
+      rationale: "BTC dominance means never go <50%"
+      benefit: "Capture BTC gains while allowing altcoin diversification"
+      
+    adaptive_rebalancing:
+      idea: "Rebalance only when predictions change >X%"
+      threshold: "Only trade if |new_weight - old_weight| > 10%"
+      expected_benefit: "Reduce costs from 0.58% to ~0.3% annually"
+      
+    cross_exchange_arbitrage:
+      idea: "Use 1-minute data for price discrepancies across exchanges"
+      benefit: "Exploit inefficiencies (different from volatility prediction)"
+      challenge: "Requires real-time execution, API limits, withdrawal fees"
+
+# ============================================================================
+# PART VII: INTERVIEW TALKING POINTS
+# ============================================================================
+
+interview_highlights:
+  technical_depth:
+    data_engineering:
+      production_patterns:
+        - "Per-day parquet files (atomic writes, resumable, crash-safe)"
+        - "Retry logic with exponential backoff (5 attempts, 2^n seconds)"
+        - "Pagination strategy (1000 candles/request, advance by 1 minute)"
+        - "Validation before storage (1440 rows, no dups, minute-aligned)"
+        - "Manifest tracking (audit trail for 11.1M rows)"
+      
+      crypto_specificity:
+        - "24/7 markets (no weekend gaps, but patterns exist)"
+        - "Token launch dates (SOL from Aug 2020)"
+        - "ccxt library (exchange abstraction, 100+ exchanges)"
+    
+    feature_engineering:
+      cross_asset_innovation:
+        - "BTC as reference asset (not composite index like Nifty)"
+        - "ETH/BTC ratio (actively traded pair, not derived)"
+        - "30-day rolling correlation with BTC"
+        - "sol_btc_ratio ranked #5, corr_with_btc #7 in LightGBM"
+      
+      domain_knowledge:
+        - "Parkinson volatility (high-low estimator, efficient)"
+        - "HAR-V components (Corsi 2009, academic standard)"
+        - "24/7 calendar patterns (day_of_week #3 despite no weekends)"
+    
+    model_training:
+      crypto_insights:
+        - "LightGBM winner (holdout RMSE: 0.027338)"
+        - "Cross-asset features in top 10 (crypto market structure)"
+        - "Calendar importance (day_of_week #3, 24/7 patterns)"
+        - "GARCH most robust to regime shift (-2.3% test→hold)"
+    
+    backtesting:
+      honest_evaluation:
+        - "BTC-only dominated 2024 (+118% vs +85% best active)"
+        - "Active won 2025 consolidation (+24.83% vs +20.84% BTC)"
+        - "Momentum filter consistently failed (-0.66%, -7.52%)"
+        - "Transaction costs modeled (0.1% per trade, monthly rebalancing)"
+  
+  what_makes_this_impressive:
+    honest_documentation: |
+      Did NOT cherry-pick winning strategies. Documented:
+      - BTC-only dominated in bull market (2024)
+      - Active strategies barely won in consolidation (2025)
+      - Momentum filtering failed both years
+      - Sharpe threshold too conservative for crypto
+      
+      Shows scientific integrity and understanding that most crypto strategies
+      fail against simple BTC buy-and-hold. This is MORE impressive than showing
+      one overfit backtest.
+    
+    crypto_domain_knowledge: |
+      - BTC dominance in bull markets (40-60% market cap)
+      - Consolidation phase favors diversification (altcoin recovery)
+      - 24/7 markets but weekend patterns (institutions closed)
+      - 3x equity volatility (45% max drawdown vs 15% typical)
+      - Cross-asset features (ETH/BTC ratio, correlation)
+      
+      Shows understanding of crypto market structure, not just applying equity
+      strategies to crypto.
+    
+    production_mindset: |
+      - Per-day parquet storage (scalable, resumable, crash-safe)
+      - Atomic writes (no partial files)
+      - Retry logic (network resilience)
+      - Validation before storage (data quality)
+      - Manifest tracking (audit trail)
+      - Transaction costs modeled (0.1% per trade)
+      - One-time holdout (treated as real money)
+    
+    end_to_end_pipeline: |
+      Complete workflow from high-frequency data to strategy evaluation:
+      1. Production-grade ingestion (1-minute OHLCV, 11.1M rows)
+      2. Per-day parquet storage (atomic writes, resumable)
+      3. Daily aggregation (first/max/min/last/sum)
+      4. Cross-asset feature engineering (BTC as reference)
+      5. 3 model comparison (GARCH, HAR-V, LightGBM)
+      6. 4 strategies backtested (honest failure documentation)
+      
+      Shows ability to execute full crypto quant research project.
+  
+  key_achievements_summary:
+    data_engineering:
+      - "Production Binance ingestion (1-minute OHLCV, 11.1M rows)"
+      - "Per-day parquet files (atomic writes, resumable, crash-safe)"
+      - "Retry logic (5 attempts, exponential backoff)"
+      - "Validation (1440 rows/day, no dups, minute-aligned)"
+    
+    feature_engineering:
+      - "28 features across 6 categories (incl. cross-asset)"
+      - "Cross-asset features (BTC reference, crypto-specific)"
+      - "HAR-V components (academic standard)"
+      - "Temporal safety (features at t, target at t+1)"
+    
+    model_training:
+      - "3 model comparison (GARCH, HAR-V, LightGBM)"
+      - "LightGBM winner (holdout RMSE: 0.027338)"
+      - "Cross-asset in top 10 (sol_btc_ratio #5, corr #7)"
+      - "Calendar importance (day_of_week #3, 24/7 patterns)"
+    
+    backtesting:
+      - "4 strategies (equal-weight, inverse-vol, momentum+IV, BTC-only)"
+      - "BTC-only dominated 2024 (+118% vs +85%)"
+      - "Active won 2025 consolidation (+24.83% vs +20.84%)"
+      - "Honest verdict: NOT production-ready (simple wins)"
+  
+  discussion_topics:
+    when_asked_about_challenges:
+      - "Per-day parquet storage (atomic writes, resumability)"
+      - "Cross-asset features (BTC as reference, not composite)"
+      - "24/7 calendar patterns (day_of_week matters despite no weekends)"
+      - "BTC dominance in bull markets (kills diversification)"
+    
+    when_asked_about_design_decisions:
+      - "Why per-day parquet (not single file) → scalability, resumability"
+      - "Why cross-asset features → BTC dominance in crypto"
+      - "Why 3 models → baseline (GARCH), academic (HAR-V), ML (LightGBM)"
+      - "Why monthly rebalancing → weekly too costly (2.86% annually)"
+    
+    when_asked_about_results:
+      - "BTC-only dominated 2024 → strong trends favor simplicity"
+      - "Active won 2025 → diversification helps in consolidation"
+      - "Momentum filter failed → Sharpe 0.3 too conservative for crypto"
+      - "Transaction costs matter → monthly only (weekly erodes 2.86%)"
+    
+    when_asked_about_next_steps:
+      - "Regime detection (bull vs consolidation classifier)"
+      - "Dynamic thresholds (lower Sharpe for crypto)"
+      - "BTC allocation floor (minimum 50% always)"
+      - "Adaptive rebalancing (only trade when predictions change >10%)"
+  
+  storytelling_framework:
+    problem: |
+      "I wanted to build a quantitative trading system for crypto markets that
+      could predict volatility and use it for portfolio optimization. The
+      challenge was handling 24/7 markets, BTC dominance, and extreme volatility
+      (3x equities)."
+    
+    approach: |
+      "I built an end-to-end pipeline: production-grade Binance ingestion (11.1M
+      rows, 1-minute OHLCV), per-day parquet storage (atomic writes, resumable),
+      daily aggregation, 28 features (including cross-asset with BTC as reference),
+      3 model comparison (GARCH, HAR-V, LightGBM), and 4 strategies backtested
+      over 2024-2025.
+      
+      Key innovation: cross-asset features (ETH/BTC ratio, correlation with BTC)
+      ranked in top 10 for LightGBM, showing crypto market structure matters."
+    
+    result: |
+      "LightGBM won model selection (holdout RMSE: 0.027338, cross-asset features
+      in top 10). Backtested 4 strategies over 2024-2025 with 0.1% transaction costs.
+      Treated 2025 as blind test (ONE-TIME evaluation, never iterated).
+      
+      Finding: BTC-only dominated 2024 bull market (+118% vs +85% best active).
+      Active strategies won 2025 consolidation (+24.83% vs +20.84% BTC).
+      Momentum filter consistently failed (-0.66%, -7.52%)."
+    
+    learning: |
+      "Key lesson: crypto market structure (BTC dominance, 3x volatility) makes
+      timing strategies difficult. In strong bull markets, just hold BTC. In
+      consolidation, diversification helps slightly but barely.
+      
+      Verdict: NOT production-ready. Simple strategies (BTC-only, equal-weight)
+      beat complex volatility-timing. Showing honest failure demonstrates
+      scientific integrity and understanding of crypto market structure."
+
+# ============================================================================
+# PART VIII: FUTURE WORK
+# ============================================================================
+
+future_enhancements:
+  immediate_improvements:
+    regime_detection:
+      approach: "Build classifier to detect bull vs consolidation"
+      features:
+        - "BTC dominance ratio (BTC market cap / total crypto market cap)"
+        - "Market breadth (% of top 100 coins above 200-day MA)"
+        - "Volatility regime (VIX equivalent for crypto)"
+        - "Volume trends (declining in consolidation)"
+      
+      strategy: "BTC-only in bull, diversified (inverse-vol) in consolidation"
+      expected_benefit: "Capture BTC gains in bull (+118%), diversification in chop (+25%)"
+      
+    dynamic_sharpe_threshold:
+      current: "Sharpe > 0.3 (too conservative for crypto)"
+      improvement: "Lower threshold to 0.1 or 0.15"
+      rationale: "Crypto 3x more volatile than equities, Sharpe naturally lower"
+      expected_benefit: "Momentum+IV might work (currently -0.66%, -7.52%)"
+      
+    btc_allocation_floor:
+      idea: "Minimum 50% BTC allocation always"
+      rationale: "BTC dominance (40-60% market cap) means never go <50%"
+      implementation: "Constrained optimization with BTC ≥ 50% constraint"
+      expected_benefit: "Capture BTC gains while allowing altcoin diversification"
+  
+  advanced_research:
+    cross_exchange_arbitrage:
+      idea: "Use 1-minute data for price discrepancies across exchanges"
+      opportunity: "Binance vs Coinbase vs Kraken price differences"
+      benefit: "Exploit inefficiencies (different from volatility prediction)"
+      challenge: "Real-time execution, API limits, withdrawal fees (0.5-2%)"
+      
+    on_chain_features:
+      idea: "Add blockchain metrics (active addresses, transaction volume)"
+      sources: "Glassnode, CryptoQuant APIs"
+      features:
+        - "Active addresses (network activity)"
+        - "Exchange flows (accumulation vs distribution)"
+        - "MVRV ratio (market value / realized value)"
+      expected_benefit: "Capture fundamental shifts in crypto adoption"
+      
+    sentiment_analysis:
+      idea: "Twitter/Reddit sentiment for crypto"
+      approach: "BERT embeddings on crypto subreddits, CT (Crypto Twitter)"
+      features:
+        - "Sentiment score (-1 to +1)"
+        - "Volume of mentions (hype indicator)"
+        - "Fear & Greed Index (crypto-specific)"
+      challenge: "Noisy, bot-driven, pump-and-dump manipulation"
+      
+    high_frequency_features:
+      idea: "Use 1-minute data for intraday volatility measures"
+      features:
+        - "Intraday range (max - min)"
+        - "Number of 1% moves in a day"
+        - "Time-of-day effects (Asia vs US market hours)"
+      benefit: "More granular volatility estimation"
+      
+    alternative_targets:
+      directional_returns:
+        target: "Predict next-day return (not volatility)"
+        challenge: "Returns much harder to predict than volatility"
+        approach: "Classification (up/down/flat) instead of regression"
+      
+      multi_period_volatility:
+        target: "Predict 7-day, 30-day volatility (not just 1-day)"
+        benefit: "Different strategies for different horizons"
+        approach: "Multi-output regression (LightGBM supports)"
+
+# ============================================================================
+# PART IX: TECHNICAL SPECIFICATIONS
+# ============================================================================
+
+technical_specifications:
+  system_requirements:
+    development:
+      python: "3.10+"
+      ram: "8GB minimum, 16GB recommended (11.1M rows)"
+      disk: "2GB (1-minute data + models)"
+      internet: "Required for Binance API"
+    
+    production_hypothetical:
+      cpu: "2+ cores"
+      ram: "4GB (model loading)"
+      inference: "~10ms per prediction (LightGBM, 3 assets)"
+      daily_batch: "<30 seconds (3 assets × predictions)"
+  
+  dependencies:
+    data_engineering:
+      ccxt: "4.0.0 (exchange abstraction, 100+ exchanges)"
+      pandas: "2.0.3 (data manipulation)"
+      numpy: "1.24.3 (vectorized computation)"
+      pyarrow: "12.0.1 (parquet support)"
+      
+    modeling:
+      arch: "6.2.0 (GARCH models)"
+      scikit_learn: "1.3.0 (HAR-V, preprocessing)"
+      lightgbm: "4.0.0 (gradient boosting)"
+      
+    visualization:
+      matplotlib: "3.7.2"
+      seaborn: "0.12.2"
+  
+  file_organization:
+    project_structure: |
+      crypto_phase1/
+      ├── src/
+      │   ├── data_ingestion.py (1-min OHLCV, 280 LOC)
+      │   ├── train_val_test_split.py (aggregation + splitting, 220 LOC)
+      │   ├── feature_engineering.py (28 features, 320 LOC)
+      │   ├── model_training.py (GARCH/HAR-V/LightGBM, 280 LOC)
+      │   └── backtesting.py (4 strategies, 350 LOC)
+      ├── data/
+      │   ├── ohlcv/
+      │   │   ├── BTC-USDT/ (2923 × YYYY-MM-DD.parquet)
+      │   │   ├── ETH-USDT/ (2923 × YYYY-MM-DD.parquet)
+      │   │   └── SOL-USDT/ (1877 × YYYY-MM-DD.parquet)
+      │   ├── manifest/
+      │   │   └── manifest.csv (audit trail)
+      │   ├── processed/
+      │   │   ├── train.csv (4,709 rows)
+      │   │   ├── val.csv (1,095 rows)
+      │   │   ├── test.csv (1,098 rows)
+      │   │   └── hold.csv (819 rows)
+      │   └── features/
+      │       ├── train_features.csv (4,706 × 37 cols)
+      │       ├── val_features.csv (1,092 × 37)
+      │       ├── test_features.csv (1,095 × 37)
+      │       └── hold_features.csv (816 × 37)
+      ├── models/
+      │   ├── garch_btc.pkl
+      │   ├── garch_eth.pkl
+      │   ├── garch_sol.pkl
+      │   ├── harv_model.pkl
+      │   └── lightgbm_model.pkl
+      ├── results/
+      │   ├── model_comparison.csv
+      │   ├── backtest_2024.csv
+      │   └── backtest_2025.csv
+      └── README.md
+  
+  data_schemas:
+    minute_ohlcv:
+      columns:
+        - "ts: int64 (Unix timestamp milliseconds)"
+        - "open: float64"
+        - "high: float64"
+        - "low: float64"
+        - "close: float64"
+        - "volume: float64"
+        - "ts_utc: datetime64[ns]"
+      
+      example_row:
+        ts: 1704067200000
+        open: 42135.50
+        high: 42189.00
+        low: 42098.20
+        close: 42156.80
+        volume: 127.5432
+        ts_utc: "2024-01-01 00:00:00"
+    
+    daily_ohlcv:
+      columns:
+        - "date: datetime64[ns]"
+        - "symbol: str (BTC/USDT, ETH/USDT, SOL/USDT)"
+        - "open: float64 (first minute)"
+        - "high: float64 (max across day)"
+        - "low: float64 (min across day)"
+        - "close: float64 (last minute)"
+        - "volume: float64 (sum across day)"
+      
+      example_row:
+        date: "2024-01-01"
+        symbol: "BTC/USDT"
+        open: 42135.50
+        high: 43520.00
+        low: 41890.30
+        close: 43215.60
+        volume: 182754.32
+    
+    features:
+      columns:
+        - "date, ticker (identifiers)"
+        - "open, high, low, close, volume (raw OHLCV)"
+        - "28 engineered features"
+        - "target_vol (target variable)"
+      
+      total: "37 columns"
+
+# ============================================================================
+# CONCLUSION
+# ============================================================================
+
+conclusion:
+  project_summary: |
+    Crypto Phase 1 is a complete quantitative trading pipeline for crypto
+    markets, demonstrating end-to-end mastery from high-frequency data
+    acquisition to strategy evaluation. The project includes:
+    
+    1. PRODUCTION DATA ENGINEERING
+       - 1-minute OHLCV ingestion from Binance (11.1M rows)
+       - Per-day parquet files (atomic writes, resumable, crash-safe)
+       - Retry logic with exponential backoff (5 attempts, 2^n seconds)
+       - Validation before storage (1440 rows/day, no duplicates)
+    
+    2. CRYPTO-SPECIFIC FEATURE ENGINEERING
+       - 28 features across 6 categories (price, vol, volume, calendar, lags, cross-asset)
+       - Cross-asset features (BTC as reference, ETH/BTC ratio, correlation)
+       - HAR-V components (academic standard, Corsi 2009)
+       - Temporal safety verified (features at t, target at t+1)
+    
+    3. COMPREHENSIVE MODEL TRAINING
+       - 3 model comparison (GARCH, HAR-V, LightGBM)
+       - LightGBM winner (holdout RMSE: 0.027338)
+       - Cross-asset features in top 10 (crypto market structure)
+       - Calendar importance (day_of_week #3, 24/7 patterns)
+    
+    4. HONEST BACKTESTING
+       - 4 strategies (equal-weight, inverse-vol, momentum+IV, BTC-only)
+       - 2-year evaluation (2024 bull + 2025 consolidation)
+       - BTC-only dominated 2024 (+118% vs +85% best active)
+       - Active won 2025 (+24.83% vs +20.84% BTC)
+       - Honest verdict: NOT production-ready (simple strategies win)
+    
+    KEY LESSON: Crypto market structure (BTC dominance, 3x volatility) makes
+    timing strategies difficult. In bull markets, just hold BTC. In consolidation,
+    diversification helps slightly. Showing honest failure demonstrates scientific
+    integrity and deep understanding of crypto markets.
+  
+  differentiators:
+    vs_academic_projects: |
+      Most academic projects stop at model training. This includes:
+      - Production data pipeline (atomic writes, retry logic, validation)
+      - Cross-asset features (crypto-specific, BTC as reference)
+      - Transaction costs modeled (0.1% per trade, monthly rebalancing)
+      - Honest failure documentation (BTC-only won, showing integrity)
+    
+    vs_crypto_backtests: |
+      Most crypto backtests ignore BTC dominance and transaction costs.
+      This project:
+      - Compared vs BTC-only benchmark (not just portfolio strategies)
+      - Documented BTC dominance in bull markets
+      - Modeled transaction costs (0.1% per trade)
+      - One-time holdout (treated as real money, no iteration)
+    
+    vs_equity_projects: |
+      This isn't just applying equity strategies to crypto. Original contributions:
+      - Cross-asset features (BTC as reference, not composite index)
+      - 24/7 market handling (no weekend gaps but patterns exist)
+      - Per-day parquet storage (scalable for 11.1M rows)
+      - BTC dominance analysis (structural difference from equities)
+  
+  ready_for:
+    portfolio_presentation:
+      - "Shows full end-to-end crypto quant research"
+      - "Demonstrates production engineering (atomic writes, retry logic)"
+      - "Proves scientific integrity (BTC-only dominated, documented honestly)"
+      - "Documents learning from failure (momentum filter failed)"
+    
+    technical_interviews:
+      - "Can explain every design decision (per-day parquet, cross-asset features)"
+      - "Can discuss crypto market structure (BTC dominance, 24/7 patterns)"
+      - "Can defend model selection (LightGBM vs GARCH/HAR-V)"
+      - "Can propose improvements (regime detection, dynamic thresholds)"
+    
+    crypto_discussions:
+      - "BTC dominance in bull markets (kills diversification)"
+      - "24/7 markets but weekend patterns (day_of_week #3)"
+      - "Cross-asset features (ETH/BTC ratio, correlation)"
+      - "Transaction costs (0.1% per trade, monthly rebalancing)"
+    
+    phase_2_development:
+      - "Documented improvement ideas (regime detection, BTC floor)"
+      - "Modular codebase (add on-chain features, sentiment)"
+      - "Reproducible experiments (manifest tracking, deterministic splits)"
+      - "High-frequency data preserved (1-minute for future features)"
+  
+  final_thoughts: |
+    This project represents 50+ hours of work combining:
+    - Data engineering (production Binance ingestion, 11.1M rows)
+    - Crypto-specific innovation (cross-asset features, BTC reference)
+    - Model training (GARCH, HAR-V, LightGBM comparison)
+    - Honest backtesting (BTC-only won, momentum failed)
+    
+    The key insight: crypto market structure (BTC dominance, 3x volatility)
+    makes timing strategies difficult. Showing you understand this through
+    rigorous testing is more impressive than showing one cherry-picked backtest.
+    
+    In crypto, most strategies fail against simple BTC buy-and-hold. Documenting
+    this honestly demonstrates scientific integrity and deep understanding of
+    crypto markets—perfect for demonstrating quantitative crypto skills in
+    interviews for crypto trading firms, DeFi protocols, or fintech roles.
+
+# ============================================================================
+# VALIDATION EVIDENCE
+# ============================================================================
+
+validation_evidence:
+  data_quality:
+    ingestion:
+      minute_rows: "11.1M rows (BTC 4.2M, ETH 4.2M, SOL 2.7M)"
+      daily_rows: "7,723 rows (after aggregation)"
+      validation_rate: "~99% (manifest.csv tracks failures)"
+      
+    split_completeness:
+      train: "4,709 rows (1,918 days × 2 + 873 × 1)"
+      val: "1,095 rows (365 days × 3)"
+      test: "1,098 rows (366 days × 3)"
+      hold: "819 rows (273 days × 3)"
+      
+    temporal_safety:
+      - "✓ Features at t, target at t+1 (shift(-1) verified)"
+      - "✓ No temporal overlap (train < val < test < hold)"
+      - "✓ No weekends filtered (24/7 markets)"
+      - "✓ Missing data acceptable (7-9%, from rolling windows)"
+  
+  model_performance:
+    holdout_rmse:
+      garch: 0.028797
+      harv: 0.027486
+      lightgbm: 0.027338  # Winner
+      
+    feature_importance:
+      top_3:
+        - "volume.1: 73.0"
+        - "rv_weekly: 70.0 (HAR-V component)"
+        - "day_of_week: 70.0 (24/7 patterns)"
+      
+      cross_asset:
+        - "sol_btc_ratio: 57.0 (#5)"
+        - "corr_with_btc: 55.0 (#7)"
+  
+  backtesting_results:
+    2024_bull_market:
+      btc_only: "+118.02% (dominated)"
+      best_active: "+84.51% (inverse-vol)"
+      gap: "+33.51% (BTC outperformed)"
+      
+    2025_consolidation:
+      best_active: "+24.83% (inverse-vol)"
+      btc_only: "+20.84%"
+      gap: "+3.99% (active won)"
+      
+    verdict: "Simple strategies (BTC-only, equal-weight) beat complex vol-timing"
+    
+    transaction_costs:
+      monthly_costs: "0.19-0.74% of capital (monthly rebalancing)"
+      weekly_costs: "0.38-2.86% of capital (too high)"
+      recommendation: "Monthly only"
+
+# ============================================================================
+# END OF SPECIFICATION
+# ============================================================================

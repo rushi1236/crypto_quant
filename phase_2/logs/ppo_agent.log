@@ -1,0 +1,254 @@
+[2026-03-11 22:11:32,636] INFO: ================================================================================
+[2026-03-11 22:11:32,637] INFO: PPO META-AGENT TRAINING
+[2026-03-11 22:11:32,637] INFO: ================================================================================
+[2026-03-11 22:11:32,637] INFO: Device: cpu
+[2026-03-11 22:11:32,753] INFO: Loaded combined PPO source data: 24809 rows x 57 columns
+[2026-03-11 22:11:49,837] INFO: train PPO weeks: 67
+[2026-03-11 22:11:49,837] INFO: val PPO weeks: 52
+[2026-03-11 22:11:49,838] INFO: test PPO weeks: 53
+[2026-03-11 22:11:49,838] INFO: holdout PPO weeks: 103
+[2026-03-11 22:11:51,496] INFO: Validation improved @ 500 steps | sortino=-2.3082 total_return=-0.3018 max_drawdown=-0.3018
+[2026-03-11 22:11:52,016] INFO: Validation @ 1000 steps | sortino=-2.3422 total_return=-0.3111 max_drawdown=-0.3111
+[2026-03-11 22:11:52,447] INFO: Validation improved @ 1500 steps | sortino=-2.2562 total_return=-0.3061 max_drawdown=-0.3061
+[2026-03-11 22:11:52,956] INFO: Validation @ 2000 steps | sortino=-2.2833 total_return=-0.3142 max_drawdown=-0.3142
+[2026-03-11 22:11:53,295] INFO: Saved final PPO model to /tmp/ppo_agent_smoke.zip
+[2026-03-11 22:11:53,419] INFO: Saved /tmp/ppo_agent_smoke_metadata.json
+[2026-03-11 22:11:53,435] INFO: Saved /tmp/ppo_agent_smoke_report.md
+[2026-03-11 22:11:53,435] INFO: Best validation Sortino: -2.2562
+[2026-03-11 22:11:53,435] INFO: Test Sortino: 2.0559
+[2026-03-11 22:11:53,435] INFO: Holdout Sortino: 0.5235
+[2026-03-11 22:11:53,435] INFO: ================================================================================
+[2026-03-11 22:11:53,435] INFO: PPO META-AGENT TRAINING COMPLETE
+[2026-03-11 22:11:53,435] INFO: ================================================================================
+[2026-03-11 22:12:19,469] INFO: ================================================================================
+[2026-03-11 22:12:19,469] INFO: PPO META-AGENT TRAINING
+[2026-03-11 22:12:19,469] INFO: ================================================================================
+[2026-03-11 22:12:19,469] INFO: Device: cpu
+[2026-03-11 22:12:19,537] INFO: Loaded combined PPO source data: 24809 rows x 57 columns
+[2026-03-11 22:12:34,350] INFO: train PPO weeks: 67
+[2026-03-11 22:12:34,351] INFO: val PPO weeks: 52
+[2026-03-11 22:12:34,351] INFO: test PPO weeks: 53
+[2026-03-11 22:12:34,351] INFO: holdout PPO weeks: 103
+[2026-03-11 22:12:37,690] INFO: Validation improved @ 2500 steps | sortino=-2.3140 total_return=-0.3182 max_drawdown=-0.3182
+[2026-03-11 22:12:39,895] INFO: Validation @ 5000 steps | sortino=-2.3695 total_return=-0.3143 max_drawdown=-0.3143
+[2026-03-11 22:12:42,156] INFO: Validation @ 7500 steps | sortino=-2.5458 total_return=-0.3172 max_drawdown=-0.3172
+[2026-03-11 22:12:45,114] INFO: Validation @ 10000 steps | sortino=-2.6625 total_return=-0.3126 max_drawdown=-0.3126
+[2026-03-11 22:12:47,391] INFO: Validation improved @ 12500 steps | sortino=-0.5121 total_return=-0.1515 max_drawdown=-0.2207
+[2026-03-11 22:12:49,548] INFO: Validation @ 15000 steps | sortino=-0.6369 total_return=-0.1784 max_drawdown=-0.1993
+[2026-03-11 22:12:52,182] INFO: Validation @ 17500 steps | sortino=-0.8662 total_return=-0.2388 max_drawdown=-0.2439
+[2026-03-11 22:12:54,687] INFO: Validation @ 20000 steps | sortino=-0.6605 total_return=-0.1808 max_drawdown=-0.2056
+[2026-03-11 22:12:56,883] INFO: Validation @ 22500 steps | sortino=-0.7098 total_return=-0.1830 max_drawdown=-0.2018
+[2026-03-11 22:12:59,187] INFO: Validation @ 25000 steps | sortino=-0.7939 total_return=-0.1785 max_drawdown=-0.1870
+[2026-03-11 22:12:59,480] INFO: Saved final PPO model to /home/rushi/crypto/phase_2/models/ppo_agent.zip
+[2026-03-11 22:12:59,683] INFO: Saved /home/rushi/crypto/phase_2/models/ppo_agent_metadata.json
+[2026-03-11 22:12:59,698] INFO: Saved /home/rushi/crypto/phase_2/reports/ppo_agent_performance.md
+[2026-03-11 22:12:59,698] INFO: Best validation Sortino: -0.5121
+[2026-03-11 22:12:59,698] INFO: Test Sortino: 1.7906
+[2026-03-11 22:12:59,699] INFO: Holdout Sortino: 0.6216
+[2026-03-11 22:12:59,699] INFO: ================================================================================
+[2026-03-11 22:12:59,699] INFO: PPO META-AGENT TRAINING COMPLETE
+[2026-03-11 22:12:59,699] INFO: ================================================================================
+[2026-03-11 22:53:45,301] INFO: ================================================================================
+[2026-03-11 22:53:45,301] INFO: PPO META-AGENT TRAINING V2
+[2026-03-11 22:53:45,301] INFO: ================================================================================
+[2026-03-11 22:53:45,302] INFO: Device: cpu
+[2026-03-11 22:53:45,302] INFO: Starting PPO training with 4096 timesteps. Large default runs are expected to take substantial CPU time.
+[2026-03-11 22:53:45,399] INFO: Loaded combined PPO source data: 24809 rows x 57 columns
+[2026-03-11 22:54:07,447] INFO: train PPO weeks: 67
+[2026-03-11 22:54:07,447] INFO: val PPO weeks: 52
+[2026-03-11 22:54:07,447] INFO: test PPO weeks: 53
+[2026-03-11 22:54:07,447] INFO: holdout PPO weeks: 103
+[2026-03-11 22:54:09,872] INFO: Validation improved @ 1024 steps | sortino=-0.5819 total_return=-0.3225 max_drawdown=-0.3225
+[2026-03-11 22:54:11,289] INFO: Validation improved @ 2048 steps | sortino=-0.5757 total_return=-0.3154 max_drawdown=-0.3154
+[2026-03-11 22:54:12,773] INFO: Validation @ 3072 steps | sortino=-0.5761 total_return=-0.3158 max_drawdown=-0.3158
+[2026-03-11 22:54:14,267] INFO: Validation @ 4096 steps | sortino=-0.5775 total_return=-0.3175 max_drawdown=-0.3175
+[2026-03-11 22:54:14,267] INFO: Early stopping at step 4096: no validation Sortino improvement for 2 checks
+[2026-03-11 22:54:14,284] INFO: Saved final PPO model to /tmp/ppo_agent_v2_smoke.zip
+[2026-03-11 22:54:14,514] INFO: Saved /tmp/ppo_agent_v2_smoke_metadata.json
+[2026-03-11 22:54:14,534] INFO: Saved /tmp/ppo_agent_v2_smoke_report.md
+[2026-03-11 22:54:14,534] INFO: Best validation Sortino: -0.5757
+[2026-03-11 22:54:14,534] INFO: Train-Val Sortino gap: 1.2840
+[2026-03-11 22:54:14,534] INFO: Test Sortino: 0.4455
+[2026-03-11 22:54:14,534] INFO: Holdout Sortino: 0.1109
+[2026-03-11 22:54:14,534] INFO: ================================================================================
+[2026-03-11 22:54:14,534] INFO: PPO META-AGENT TRAINING COMPLETE
+[2026-03-11 22:54:14,534] INFO: ================================================================================
+[2026-03-11 22:58:24,482] INFO: ================================================================================
+[2026-03-11 22:58:24,482] INFO: PPO META-AGENT TRAINING V2
+[2026-03-11 22:58:24,482] INFO: ================================================================================
+[2026-03-11 22:58:24,482] INFO: Device: cpu
+[2026-03-11 22:58:24,483] INFO: Starting PPO training with 4096 timesteps. Large default runs are expected to take substantial CPU time.
+[2026-03-11 22:58:24,579] INFO: Loaded combined PPO source data: 24809 rows x 58 columns
+[2026-03-11 22:58:45,296] INFO: train PPO weeks: 118
+[2026-03-11 22:58:45,296] INFO: val PPO weeks: 52
+[2026-03-11 22:58:45,297] INFO: test PPO weeks: 51
+[2026-03-11 22:58:45,297] INFO: holdout PPO weeks: 51
+[2026-03-11 22:58:47,609] INFO: Validation improved @ 1024 steps | sortino=0.4739 total_return=0.5647 max_drawdown=-0.1615
+[2026-03-11 22:58:49,066] INFO: Validation improved @ 2048 steps | sortino=0.4754 total_return=0.5642 max_drawdown=-0.1609
+[2026-03-11 22:58:50,345] INFO: Validation @ 3072 steps | sortino=0.4732 total_return=0.5615 max_drawdown=-0.1601
+[2026-03-11 22:58:51,976] INFO: Validation improved @ 4096 steps | sortino=0.4766 total_return=0.5618 max_drawdown=-0.1595
+[2026-03-11 22:58:52,218] INFO: Saved final PPO model to /tmp/ppo_agent_v2_split_smoke.zip
+[2026-03-11 22:58:52,463] INFO: Saved /tmp/ppo_agent_v2_split_smoke_metadata.json
+[2026-03-11 22:58:52,484] INFO: Saved /tmp/ppo_agent_v2_split_smoke_report.md
+[2026-03-11 22:58:52,485] INFO: Best validation Sortino: 0.4766
+[2026-03-11 22:58:52,485] INFO: Train-Val Sortino gap: 0.0296
+[2026-03-11 22:58:52,485] INFO: Test Sortino: 0.3210
+[2026-03-11 22:58:52,485] INFO: Holdout Sortino: -0.1560
+[2026-03-11 22:58:52,485] INFO: ================================================================================
+[2026-03-11 22:58:52,486] INFO: PPO META-AGENT TRAINING COMPLETE
+[2026-03-11 22:58:52,486] INFO: ================================================================================
+[2026-03-11 23:27:14,871] INFO: ================================================================================
+[2026-03-11 23:27:14,871] INFO: PPO META-AGENT TRAINING V2
+[2026-03-11 23:27:14,871] INFO: ================================================================================
+[2026-03-11 23:27:14,871] INFO: Device: cpu
+[2026-03-11 23:27:14,871] INFO: Starting PPO training with 1000000 timesteps. Large default runs are expected to take substantial CPU time.
+[2026-03-11 23:27:14,972] INFO: Loaded combined PPO source data: 24809 rows x 58 columns
+[2026-03-11 23:27:33,619] INFO: train PPO weeks: 118
+[2026-03-11 23:27:33,619] INFO: val PPO weeks: 52
+[2026-03-11 23:27:33,619] INFO: test PPO weeks: 51
+[2026-03-11 23:27:33,619] INFO: holdout PPO weeks: 51
+[2026-03-11 23:27:44,728] INFO: Validation improved @ 10000 steps | sortino=0.4730 total_return=0.5590 max_drawdown=-0.1603
+[2026-03-11 23:27:55,005] INFO: Validation improved @ 20000 steps | sortino=0.4771 total_return=0.5587 max_drawdown=-0.1587
+[2026-03-11 23:28:05,233] INFO: Validation improved @ 30000 steps | sortino=0.4793 total_return=0.5722 max_drawdown=-0.1604
+[2026-03-11 23:28:15,459] INFO: Validation @ 40000 steps | sortino=0.4768 total_return=0.5623 max_drawdown=-0.1578
+[2026-03-11 23:28:27,793] INFO: Validation improved @ 50000 steps | sortino=0.4858 total_return=0.5736 max_drawdown=-0.1571
+[2026-03-11 23:28:38,075] INFO: Validation improved @ 60000 steps | sortino=0.4922 total_return=0.5791 max_drawdown=-0.1562
+[2026-03-11 23:28:48,317] INFO: Validation improved @ 70000 steps | sortino=0.4971 total_return=0.5828 max_drawdown=-0.1550
+[2026-03-11 23:28:58,758] INFO: Validation improved @ 80000 steps | sortino=0.5052 total_return=0.5850 max_drawdown=-0.1533
+[2026-03-11 23:29:09,224] INFO: Validation @ 90000 steps | sortino=0.5029 total_return=0.5785 max_drawdown=-0.1507
+[2026-03-11 23:29:21,745] INFO: Validation @ 100000 steps | sortino=0.5022 total_return=0.5803 max_drawdown=-0.1486
+[2026-03-11 23:29:32,193] INFO: Validation @ 110000 steps | sortino=0.4971 total_return=0.5609 max_drawdown=-0.1454
+[2026-03-11 23:29:42,527] INFO: Validation @ 120000 steps | sortino=0.4978 total_return=0.5483 max_drawdown=-0.1401
+[2026-03-11 23:29:53,012] INFO: Validation @ 130000 steps | sortino=0.4932 total_return=0.5234 max_drawdown=-0.1360
+[2026-03-11 23:29:53,012] INFO: Early stopping at step 130000: no validation Sortino improvement for 5 checks
+[2026-03-11 23:29:53,034] INFO: Saved final PPO model to /home/rushi/crypto/phase_2/models/ppo_agent.zip
+[2026-03-11 23:29:53,246] INFO: Saved /home/rushi/crypto/phase_2/models/ppo_agent_metadata.json
+[2026-03-11 23:29:53,264] INFO: Saved /home/rushi/crypto/phase_2/reports/ppo_agent_performance.md
+[2026-03-11 23:29:53,264] INFO: Best validation Sortino: 0.5052
+[2026-03-11 23:29:53,264] INFO: Train-Val Sortino gap: 0.1014
+[2026-03-11 23:29:53,264] INFO: Test Sortino: 0.3136
+[2026-03-11 23:29:53,264] INFO: Holdout Sortino: -0.1498
+[2026-03-11 23:29:53,264] INFO: ================================================================================
+[2026-03-11 23:29:53,264] INFO: PPO META-AGENT TRAINING COMPLETE
+[2026-03-11 23:29:53,264] INFO: ================================================================================
+[2026-03-11 23:51:46,058] INFO: ================================================================================
+[2026-03-11 23:51:46,058] INFO: PPO META-AGENT TRAINING V2
+[2026-03-11 23:51:46,058] INFO: ================================================================================
+[2026-03-11 23:51:46,059] INFO: Device: cpu
+[2026-03-11 23:51:46,059] INFO: Starting PPO training with 1000000 timesteps. Large default runs are expected to take substantial CPU time.
+[2026-03-11 23:51:46,150] INFO: Loaded combined PPO source data: 24809 rows x 58 columns
+[2026-03-11 23:52:04,172] INFO: train PPO weeks: 118
+[2026-03-11 23:52:04,173] INFO: val PPO weeks: 52
+[2026-03-11 23:52:04,173] INFO: test PPO weeks: 51
+[2026-03-11 23:52:04,173] INFO: holdout PPO weeks: 51
+[2026-03-11 23:52:04,174] INFO: Early stopping disabled; training will run until 1000000 timesteps.
+[2026-03-11 23:52:16,177] INFO: Validation improved @ 10000 steps | sortino=0.4730 total_return=0.5590 max_drawdown=-0.1603
+[2026-03-11 23:52:26,509] INFO: Validation improved @ 20000 steps | sortino=0.4771 total_return=0.5587 max_drawdown=-0.1587
+[2026-03-11 23:52:36,748] INFO: Validation improved @ 30000 steps | sortino=0.4793 total_return=0.5722 max_drawdown=-0.1604
+[2026-03-11 23:52:46,930] INFO: Validation @ 40000 steps | sortino=0.4768 total_return=0.5623 max_drawdown=-0.1578
+[2026-03-11 23:52:59,171] INFO: Validation improved @ 50000 steps | sortino=0.4858 total_return=0.5736 max_drawdown=-0.1571
+[2026-03-11 23:53:09,353] INFO: Validation improved @ 60000 steps | sortino=0.4922 total_return=0.5791 max_drawdown=-0.1562
+[2026-03-11 23:53:19,563] INFO: Validation improved @ 70000 steps | sortino=0.4971 total_return=0.5828 max_drawdown=-0.1550
+[2026-03-11 23:53:29,976] INFO: Validation improved @ 80000 steps | sortino=0.5052 total_return=0.5850 max_drawdown=-0.1533
+[2026-03-11 23:53:40,351] INFO: Validation @ 90000 steps | sortino=0.5029 total_return=0.5785 max_drawdown=-0.1507
+[2026-03-11 23:53:52,935] INFO: Validation @ 100000 steps | sortino=0.5022 total_return=0.5803 max_drawdown=-0.1486
+[2026-03-11 23:54:03,260] INFO: Validation @ 110000 steps | sortino=0.4971 total_return=0.5609 max_drawdown=-0.1454
+[2026-03-11 23:54:13,628] INFO: Validation @ 120000 steps | sortino=0.4978 total_return=0.5483 max_drawdown=-0.1401
+[2026-03-11 23:54:24,034] INFO: Validation @ 130000 steps | sortino=0.4932 total_return=0.5234 max_drawdown=-0.1360
+[2026-03-11 23:54:36,578] INFO: Validation @ 140000 steps | sortino=0.4930 total_return=0.4989 max_drawdown=-0.1296
+[2026-03-11 23:54:47,043] INFO: Validation @ 150000 steps | sortino=0.4954 total_return=0.4854 max_drawdown=-0.1259
+[2026-03-11 23:54:57,458] INFO: Validation @ 160000 steps | sortino=0.5031 total_return=0.4794 max_drawdown=-0.1219
+[2026-03-11 23:55:07,798] INFO: Validation @ 170000 steps | sortino=0.4942 total_return=0.4679 max_drawdown=-0.1205
+[2026-03-11 23:55:18,177] INFO: Validation @ 180000 steps | sortino=0.4924 total_return=0.4529 max_drawdown=-0.1172
+[2026-03-11 23:55:30,628] INFO: Validation @ 190000 steps | sortino=0.4775 total_return=0.4302 max_drawdown=-0.1129
+[2026-03-11 23:55:40,941] INFO: Validation @ 200000 steps | sortino=0.4712 total_return=0.4100 max_drawdown=-0.1075
+[2026-03-11 23:55:51,290] INFO: Validation @ 210000 steps | sortino=0.4648 total_return=0.3931 max_drawdown=-0.1027
+[2026-03-11 23:56:01,636] INFO: Validation @ 220000 steps | sortino=0.4585 total_return=0.3726 max_drawdown=-0.0975
+[2026-03-11 23:56:14,030] INFO: Validation @ 230000 steps | sortino=0.4599 total_return=0.3205 max_drawdown=-0.0855
+[2026-03-11 23:56:24,399] INFO: Validation @ 240000 steps | sortino=0.4465 total_return=0.3028 max_drawdown=-0.0849
+[2026-03-11 23:56:34,839] INFO: Validation @ 250000 steps | sortino=0.4176 total_return=0.2739 max_drawdown=-0.0836
+[2026-03-11 23:56:45,203] INFO: Validation @ 260000 steps | sortino=0.3787 total_return=0.2458 max_drawdown=-0.0836
+[2026-03-11 23:56:55,537] INFO: Validation @ 270000 steps | sortino=0.3800 total_return=0.2350 max_drawdown=-0.0831
+[2026-03-11 23:57:08,079] INFO: Validation @ 280000 steps | sortino=0.3445 total_return=0.1761 max_drawdown=-0.0741
+[2026-03-11 23:57:18,352] INFO: Validation @ 290000 steps | sortino=0.3594 total_return=0.1773 max_drawdown=-0.0726
+[2026-03-11 23:57:28,644] INFO: Validation @ 300000 steps | sortino=0.3353 total_return=0.1632 max_drawdown=-0.0719
+[2026-03-11 23:57:38,953] INFO: Validation @ 310000 steps | sortino=0.3202 total_return=0.1422 max_drawdown=-0.0664
+[2026-03-11 23:57:51,351] INFO: Validation @ 320000 steps | sortino=0.2037 total_return=0.0769 max_drawdown=-0.0542
+[2026-03-11 23:58:01,665] INFO: Validation @ 330000 steps | sortino=0.1479 total_return=0.0554 max_drawdown=-0.0489
+[2026-03-11 23:58:11,972] INFO: Validation @ 340000 steps | sortino=0.0861 total_return=0.0266 max_drawdown=-0.0402
+[2026-03-11 23:58:22,284] INFO: Validation @ 350000 steps | sortino=0.0609 total_return=0.0190 max_drawdown=-0.0391
+[2026-03-11 23:58:32,527] INFO: Validation @ 360000 steps | sortino=0.0250 total_return=0.0053 max_drawdown=-0.0283
+[2026-03-11 23:58:44,950] INFO: Validation @ 370000 steps | sortino=0.0185 total_return=0.0026 max_drawdown=-0.0153
+[2026-03-11 23:58:55,294] INFO: Validation @ 380000 steps | sortino=0.0042 total_return=0.0005 max_drawdown=-0.0175
+[2026-03-11 23:59:05,521] INFO: Validation @ 390000 steps | sortino=-0.0050 total_return=-0.0009 max_drawdown=-0.0144
+[2026-03-11 23:59:15,757] INFO: Validation @ 400000 steps | sortino=-0.0022 total_return=-0.0004 max_drawdown=-0.0096
+[2026-03-11 23:59:28,194] INFO: Validation @ 410000 steps | sortino=-0.0018 total_return=-0.0004 max_drawdown=-0.0091
+[2026-03-11 23:59:38,407] INFO: Validation @ 420000 steps | sortino=-0.0023 total_return=-0.0005 max_drawdown=-0.0092
+[2026-03-11 23:59:48,644] INFO: Validation @ 430000 steps | sortino=-0.0013 total_return=-0.0003 max_drawdown=-0.0080
+[2026-03-11 23:59:58,933] INFO: Validation @ 440000 steps | sortino=-0.0030 total_return=-0.0005 max_drawdown=-0.0075
+[2026-03-12 00:00:09,265] INFO: Validation @ 450000 steps | sortino=-0.0033 total_return=-0.0007 max_drawdown=-0.0093
+[2026-03-12 00:00:21,672] INFO: Validation @ 460000 steps | sortino=-0.0038 total_return=-0.0007 max_drawdown=-0.0085
+[2026-03-12 00:00:31,943] INFO: Validation @ 470000 steps | sortino=-0.0070 total_return=-0.0013 max_drawdown=-0.0086
+[2026-03-12 00:00:42,175] INFO: Validation @ 480000 steps | sortino=-0.0073 total_return=-0.0014 max_drawdown=-0.0092
+[2026-03-12 00:00:52,438] INFO: Validation @ 490000 steps | sortino=-0.0053 total_return=-0.0009 max_drawdown=-0.0081
+[2026-03-12 00:01:04,868] INFO: Validation @ 500000 steps | sortino=-0.0015 total_return=-0.0003 max_drawdown=-0.0077
+[2026-03-12 00:01:15,179] INFO: Validation @ 510000 steps | sortino=-0.0021 total_return=-0.0004 max_drawdown=-0.0073
+[2026-03-12 00:01:25,475] INFO: Validation @ 520000 steps | sortino=0.0010 total_return=0.0001 max_drawdown=-0.0067
+[2026-03-12 00:01:35,797] INFO: Validation @ 530000 steps | sortino=0.0067 total_return=0.0010 max_drawdown=-0.0081
+[2026-03-12 00:01:46,039] INFO: Validation @ 540000 steps | sortino=0.0007 total_return=0.0001 max_drawdown=-0.0077
+[2026-03-12 00:01:58,346] INFO: Validation @ 550000 steps | sortino=-0.0083 total_return=-0.0015 max_drawdown=-0.0084
+[2026-03-12 00:02:08,563] INFO: Validation @ 560000 steps | sortino=-0.0109 total_return=-0.0019 max_drawdown=-0.0080
+[2026-03-12 00:02:18,703] INFO: Validation @ 570000 steps | sortino=-0.0158 total_return=-0.0029 max_drawdown=-0.0080
+[2026-03-12 00:02:28,886] INFO: Validation @ 580000 steps | sortino=-0.0132 total_return=-0.0024 max_drawdown=-0.0083
+[2026-03-12 00:02:41,183] INFO: Validation @ 590000 steps | sortino=-0.0116 total_return=-0.0025 max_drawdown=-0.0101
+[2026-03-12 00:02:51,321] INFO: Validation @ 600000 steps | sortino=-0.0128 total_return=-0.0028 max_drawdown=-0.0105
+[2026-03-12 00:03:01,474] INFO: Validation @ 610000 steps | sortino=-0.0160 total_return=-0.0035 max_drawdown=-0.0102
+[2026-03-12 00:03:11,664] INFO: Validation @ 620000 steps | sortino=-0.0189 total_return=-0.0043 max_drawdown=-0.0108
+[2026-03-12 00:03:21,823] INFO: Validation @ 630000 steps | sortino=-0.0179 total_return=-0.0039 max_drawdown=-0.0104
+[2026-03-12 00:03:34,056] INFO: Validation @ 640000 steps | sortino=-0.0129 total_return=-0.0027 max_drawdown=-0.0091
+[2026-03-12 00:03:44,257] INFO: Validation @ 650000 steps | sortino=-0.0034 total_return=-0.0006 max_drawdown=-0.0081
+[2026-03-12 00:03:54,448] INFO: Validation @ 660000 steps | sortino=-0.0032 total_return=-0.0006 max_drawdown=-0.0084
+[2026-03-12 00:04:04,604] INFO: Validation @ 670000 steps | sortino=-0.0013 total_return=-0.0003 max_drawdown=-0.0077
+[2026-03-12 00:04:16,846] INFO: Validation @ 680000 steps | sortino=0.0054 total_return=0.0009 max_drawdown=-0.0083
+[2026-03-12 00:04:26,953] INFO: Validation @ 690000 steps | sortino=0.0054 total_return=0.0009 max_drawdown=-0.0084
+[2026-03-12 00:04:37,097] INFO: Validation @ 700000 steps | sortino=0.0009 total_return=0.0001 max_drawdown=-0.0093
+[2026-03-12 00:04:47,290] INFO: Validation @ 710000 steps | sortino=-0.0014 total_return=-0.0004 max_drawdown=-0.0106
+[2026-03-12 00:04:57,447] INFO: Validation @ 720000 steps | sortino=-0.0026 total_return=-0.0008 max_drawdown=-0.0125
+[2026-03-12 00:05:09,795] INFO: Validation @ 730000 steps | sortino=-0.0024 total_return=-0.0007 max_drawdown=-0.0119
+[2026-03-12 00:05:19,983] INFO: Validation @ 740000 steps | sortino=-0.0044 total_return=-0.0014 max_drawdown=-0.0139
+[2026-03-12 00:05:30,214] INFO: Validation @ 750000 steps | sortino=-0.0030 total_return=-0.0010 max_drawdown=-0.0129
+[2026-03-12 00:05:40,491] INFO: Validation @ 760000 steps | sortino=-0.0020 total_return=-0.0007 max_drawdown=-0.0135
+[2026-03-12 00:05:50,676] INFO: Validation @ 770000 steps | sortino=-0.0006 total_return=-0.0004 max_drawdown=-0.0144
+[2026-03-12 00:06:03,040] INFO: Validation @ 780000 steps | sortino=0.0022 total_return=0.0004 max_drawdown=-0.0145
+[2026-03-12 00:06:13,201] INFO: Validation @ 790000 steps | sortino=0.0040 total_return=0.0009 max_drawdown=-0.0129
+[2026-03-12 00:06:23,392] INFO: Validation @ 800000 steps | sortino=0.0072 total_return=0.0016 max_drawdown=-0.0120
+[2026-03-12 00:06:33,617] INFO: Validation @ 810000 steps | sortino=0.0105 total_return=0.0022 max_drawdown=-0.0108
+[2026-03-12 00:06:45,879] INFO: Validation @ 820000 steps | sortino=0.0100 total_return=0.0025 max_drawdown=-0.0127
+[2026-03-12 00:06:56,054] INFO: Validation @ 830000 steps | sortino=0.0076 total_return=0.0019 max_drawdown=-0.0127
+[2026-03-12 00:07:06,215] INFO: Validation @ 840000 steps | sortino=0.0045 total_return=0.0011 max_drawdown=-0.0145
+[2026-03-12 00:07:16,426] INFO: Validation @ 850000 steps | sortino=0.0078 total_return=0.0020 max_drawdown=-0.0140
+[2026-03-12 00:07:26,588] INFO: Validation @ 860000 steps | sortino=0.0059 total_return=0.0015 max_drawdown=-0.0135
+[2026-03-12 00:07:38,953] INFO: Validation @ 870000 steps | sortino=0.0053 total_return=0.0013 max_drawdown=-0.0150
+[2026-03-12 00:07:49,203] INFO: Validation @ 880000 steps | sortino=0.0026 total_return=0.0005 max_drawdown=-0.0156
+[2026-03-12 00:07:59,446] INFO: Validation @ 890000 steps | sortino=0.0013 total_return=0.0001 max_drawdown=-0.0178
+[2026-03-12 00:08:09,619] INFO: Validation @ 900000 steps | sortino=0.0043 total_return=0.0012 max_drawdown=-0.0182
+[2026-03-12 00:08:21,864] INFO: Validation @ 910000 steps | sortino=0.0059 total_return=0.0016 max_drawdown=-0.0168
+[2026-03-12 00:08:31,991] INFO: Validation @ 920000 steps | sortino=0.0101 total_return=0.0028 max_drawdown=-0.0174
+[2026-03-12 00:08:41,951] INFO: Validation @ 930000 steps | sortino=0.0073 total_return=0.0018 max_drawdown=-0.0180
+[2026-03-12 00:08:50,189] INFO: Validation @ 940000 steps | sortino=0.0154 total_return=0.0038 max_drawdown=-0.0171
+[2026-03-12 00:08:57,269] INFO: Validation @ 950000 steps | sortino=0.0115 total_return=0.0029 max_drawdown=-0.0194
+[2026-03-12 00:09:05,764] INFO: Validation @ 960000 steps | sortino=0.0178 total_return=0.0040 max_drawdown=-0.0198
+[2026-03-12 00:09:12,821] INFO: Validation @ 970000 steps | sortino=0.0048 total_return=0.0008 max_drawdown=-0.0234
+[2026-03-12 00:09:19,913] INFO: Validation @ 980000 steps | sortino=0.0022 total_return=0.0001 max_drawdown=-0.0253
+[2026-03-12 00:09:27,079] INFO: Validation @ 990000 steps | sortino=-0.0005 total_return=-0.0006 max_drawdown=-0.0226
+[2026-03-12 00:09:35,934] INFO: Validation @ 1000000 steps | sortino=-0.0006 total_return=-0.0006 max_drawdown=-0.0241
+[2026-03-12 00:09:41,890] INFO: Saved final PPO model to /home/rushi/crypto/phase_2/models/ppo_agent.zip
+[2026-03-12 00:09:42,046] INFO: Saved /home/rushi/crypto/phase_2/models/ppo_agent_metadata.json
+[2026-03-12 00:09:42,061] INFO: Saved /home/rushi/crypto/phase_2/reports/ppo_agent_performance.md
+[2026-03-12 00:09:42,061] INFO: Best validation Sortino: 0.5052
+[2026-03-12 00:09:42,061] INFO: Train-Val Sortino gap: 0.0953
+[2026-03-12 00:09:42,061] INFO: Test Sortino: 0.3197
+[2026-03-12 00:09:42,061] INFO: Holdout Sortino: -0.1508
+[2026-03-12 00:09:42,061] INFO: ================================================================================
+[2026-03-12 00:09:42,061] INFO: PPO META-AGENT TRAINING COMPLETE
+[2026-03-12 00:09:42,061] INFO: ================================================================================

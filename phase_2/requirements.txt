@@ -1,0 +1,11 @@
+gymnasium
+hmmlearn
+numpy
+pandas
+polars
+PyYAML
+scikit-learn
+scipy
+stable-baselines3
+torch
+torch-geometric

@@ -1,0 +1,162 @@
+{
+  "generated_at": "2026-03-12 00:09:42",
+  "state_dim": 20,
+  "regime_state_dim": 12,
+  "market_feature_names": [
+    "btc_dollar_volume_share",
+    "market_return_7d",
+    "market_volume_change_7d",
+    "market_realized_vol_20d",
+    "days_since_last_regime_change"
+  ],
+  "portfolio_feature_names": [
+    "current_cash_pct",
+    "current_drawdown_from_peak",
+    "days_in_current_positions"
+  ],
+  "ticker_universe": [
+    "AAVE-USDT",
+    "ADA-USDT",
+    "ARB-USDT",
+    "AVAX-USDT",
+    "BNB-USDT",
+    "BTC-USDT",
+    "DOGE-USDT",
+    "ETH-USDT",
+    "LDO-USDT",
+    "LINK-USDT",
+    "SHIB-USDT",
+    "SOL-USDT",
+    "UNI-USDT"
+  ],
+  "split_week_counts": {
+    "train": 118,
+    "val": 52,
+    "test": 51,
+    "holdout": 51
+  },
+  "observation_normalizer": {
+    "normalized_slice": [
+      12,
+      20
+    ],
+    "mean": [
+      0.4407521686736494,
+      0.03909063251795055,
+      0.6579428107331851,
+      1.1748959350183377,
+      6.022115974020568,
+      0.6909527862409662,
+      0.04219927649119544,
+      0.07565017995021801
+    ],
+    "var": [
+      0.02499056594132274,
+      0.02221592227455033,
+      5.795215110625857,
+      0.19893793349051617,
+      59.1299035340724,
+      0.12411017907782475,
+      0.004124368501390787,
+      0.004460728962177825
+    ]
+  },
+  "training_args": {
+    "total_timesteps": 1000000,
+    "eval_freq": 10000,
+    "patience_evals": 0,
+    "early_stopping_enabled": false,
+    "learning_rate": 5e-05,
+    "n_steps": 8192,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.1,
+    "ent_coef": 0.05,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "stats_window_size": 100,
+    "seed": 42,
+    "device": "cpu",
+    "tb_log_name": "ppo_v2_regime_aware"
+  },
+  "feature_extractor": {
+    "class": "RegimeAttentionExtractor",
+    "features_dim": 128,
+    "reliability_prior": [
+      0.98,
+      0.98,
+      0.98,
+      0.98,
+      0.33,
+      0.33,
+      0.33,
+      0.33,
+      0.33,
+      0.85,
+      0.85,
+      0.85
+    ]
+  },
+  "best_validation_sortino": 0.5052242463417171,
+  "best_validation_step": 80000,
+  "train_val_sortino_gap": 0.0952988310068158,
+  "report_metrics": {
+    "train": {
+      "sortino_ratio": 0.6004386163050548,
+      "sharpe_ratio": 0.2994172442990428,
+      "max_drawdown": -0.3175981994430285,
+      "win_rate": 0.5465116279069767,
+      "total_return": 3.4634078490410287,
+      "avg_turnover": 0.03385965283526931,
+      "avg_exposure": 0.42737410616043003,
+      "avg_concentration": 0.09757204683021058,
+      "avg_cash_pct": 0.57262589383957,
+      "final_value": 44634.078490410284
+    },
+    "val": {
+      "sortino_ratio": 0.505139785298239,
+      "sharpe_ratio": 0.25579129363562003,
+      "max_drawdown": -0.150101778283537,
+      "win_rate": 0.5576923076923077,
+      "total_return": 0.5733359309878385,
+      "avg_turnover": 0.029543663554180127,
+      "avg_exposure": 0.444254284294752,
+      "avg_concentration": 0.07895663180030309,
+      "avg_cash_pct": 0.555745715705248,
+      "final_value": 15733.359309878386
+    },
+    "test": {
+      "sortino_ratio": 0.319749551697341,
+      "sharpe_ratio": 0.17887692479336645,
+      "max_drawdown": -0.19379722244799547,
+      "win_rate": 0.5490196078431373,
+      "total_return": 0.44201696430349147,
+      "avg_turnover": 0.027836468910761906,
+      "avg_exposure": 0.41695401364681767,
+      "avg_concentration": 0.07696507345227634,
+      "avg_cash_pct": 0.5830459863531823,
+      "final_value": 14420.169643034915
+    },
+    "holdout": {
+      "sortino_ratio": -0.15082217610024304,
+      "sharpe_ratio": -0.0898056504536851,
+      "max_drawdown": -0.2580218260209717,
+      "win_rate": 0.39215686274509803,
+      "total_return": -0.20222021081053454,
+      "avg_turnover": 0.022372985441310732,
+      "avg_exposure": 0.40853529584174064,
+      "avg_concentration": 0.07697497030683592,
+      "avg_cash_pct": 0.5914647041582594,
+      "final_value": 7977.797891894655
+    }
+  },
+  "implementation_notes": [
+    "Regime probabilities remain in raw probability space for attention weighting.",
+    "Context slice only is normalized with shared running statistics.",
+    "External PPO split files are used directly: train=2020-2022, val=2023, test=2024, holdout=2025.",
+    "Weekly rows are skipped across split boundaries so rewards never cross from one evaluation period into the next.",
+    "Best checkpoint selected by validation Sortino ratio."
+  ]
+}

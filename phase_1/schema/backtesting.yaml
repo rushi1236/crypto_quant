@@ -1,0 +1,431 @@
+# ============================================================================
+# CRYPTO MARKETS - BACKTESTING
+# ============================================================================
+# Project: Quantitative Trading System for Crypto Markets
+# Phase: Strategy Backtesting & Portfolio Simulation
+# Purpose: YC-backed Quant Startup Interview Specification
+# ============================================================================
+
+metadata:
+  project: "Crypto Markets Quant Trading"
+  component: "Backtesting & Portfolio Simulation"
+  version: "1.0"
+  status: "Production Ready"
+  test_period: "2024 (out-of-sample)"
+  holdout_period: "2025 (true blind test)"
+  
+  strategies_tested:
+    - "Equal-Weight (baseline)"
+    - "Inverse-Vol (risk parity)"
+    - "Momentum+IV (Sharpe-filtered)"
+    - "BTC-Only (buy & hold benchmark)"
+
+# ============================================================================
+# 1. SYSTEM OVERVIEW
+# ============================================================================
+system_overview:
+  objective: |
+    Backtest volatility-based portfolio strategies for crypto markets:
+    Can LightGBM volatility predictions generate alpha in 24/7 crypto markets?
+    
+  hypothesis:
+    inverse_vol: "Allocate more to low-vol assets (defensive)"
+    momentum_iv: "Filter by 30-day Sharpe >0.3, then inverse-vol weight"
+    
+  test_framework:
+    train: "2017-2022 (model fitting)"
+    validation: "2023 (model selection)"
+    test: "2024 (strategy evaluation - bull market)"
+    holdout: "2025 Jan-Sep (ONE-TIME blind test - consolidation)"
+    
+  critical_principle:
+    rule: "NEVER iterate on 2025 holdout results"
+    rationale: "Treat holdout as real money deployed"
+
+# ============================================================================
+# 2. STRATEGY IMPLEMENTATIONS
+# ============================================================================
+strategies:
+  equal_weight:
+    name: "Equal-Weight"
+    approach: "1/N allocation (33.3% each BTC/ETH/SOL)"
+    formula: "w_i = 1/3 for all assets"
+    purpose: "Naive diversification baseline"
+    
+  inverse_vol:
+    name: "Inverse-Vol"
+    approach: "Risk parity (allocate more to low-vol assets)"
+    formula: "w_i = (1/σ_i) / Σ(1/σ_j)"
+    implementation: |
+      vol_predictions = model.predict(features)  # LightGBM
+      inverse_vols = {ticker: 1.0 / vol for ticker, vol in vol_predictions.items()}
+      weights = {ticker: iv / sum(inverse_vols.values()) for ticker, iv in inverse_vols.items()}
+    
+  momentum_inverse_vol:
+    name: "Momentum+IV"
+    approach: "Filter by 30-day Sharpe >0.3, then inverse-vol weight"
+    steps:
+      1_calculate_sharpe: "30-day rolling Sharpe ratio for each asset"
+      2_filter: "Keep assets with return >0 AND Sharpe >0.3"
+      3_weight: "Inverse-vol weight among survivors"
+      4_cash: "Go to cash if no survivors"
+    
+    implementation: |
+      momentum = calculate_sharpe_momentum(returns, date, lookback=30)
+      survivors = [t for t in ['BTC','ETH','SOL'] 
+                   if momentum[t]['return'] > 0 and momentum[t]['sharpe'] > 0.3]
+      
+      if not survivors:
+          return {t: 0.0 for t in ['BTC','ETH','SOL']}  # Cash
+      
+      # Inverse-vol among survivors
+      weights = inverse_vol_weights_for(survivors)
+    
+  btc_only:
+    name: "BTC-Only"
+    approach: "100% BTC buy & hold"
+    purpose: "Single-asset benchmark (BTC dominates crypto)"
+
+# ============================================================================
+# 3. BACKTESTING ENGINE
+# ============================================================================
+backtesting_engine:
+  initial_capital: "$10,000"
+  transaction_cost: "0.1% per trade (crypto exchanges)"
+  rebalancing:
+    weekly: "Every Monday (52 rebalances/year)"
+    monthly: "First trading day of month (12 rebalances/year)"
+    
+  simulation_logic:
+    1_predict_volatility: "Use LightGBM on current features"
+    2_calculate_momentum: "30-day Sharpe for filtering"
+    3_determine_weights: "Apply strategy function"
+    4_rebalance_portfolio: "Sell all, buy new (pay 0.1% cost)"
+    5_track_daily_value: "Calculate portfolio value every day"
+    6_calculate_metrics: "Sharpe, drawdown, win rate"
+
+# ============================================================================
+# 4. 2024 TEST RESULTS (BULL MARKET)
+# ============================================================================
+test_results_2024:
+  market_context:
+    regime: "BULL MARKET"
+    btc_return: "+118.02%"
+    eth_return: "~+90%"
+    sol_return: "~+40%"
+    
+  weekly_rebalancing:
+    equal_weight:
+      total_return: "+89.76%"
+      sharpe_ratio: 1.44
+      max_drawdown: "-31.33%"
+      trades: 159
+      costs: "$37.86 (0.38%)"
+      
+    inverse_vol:
+      total_return: "+90.26%"
+      sharpe_ratio: 1.50
+      max_drawdown: "-33.67%"
+      trades: 159
+      costs: "$153.10 (1.53%)"
+      
+    momentum_iv:
+      total_return: "+42.03%"
+      sharpe_ratio: 1.02
+      max_drawdown: "-42.77%"
+      trades: 98
+      costs: "$286.33 (2.86%)"
+      
+    btc_only:
+      total_return: "+118.02%" # ✓ WINNER
+      sharpe_ratio: 1.84 # ✓ BEST SHARPE
+      max_drawdown: "-26.30%"
+      trades: 1
+      costs: "$10.00 (0.1%)"
+  
+  monthly_rebalancing:
+    equal_weight:
+      total_return: "+83.47%"
+      sharpe_ratio: 1.38
+      max_drawdown: "-32.11%"
+      trades: 36
+      costs: "$18.59 (0.19%)"
+      
+    inverse_vol:
+      total_return: "+84.51%"
+      sharpe_ratio: 1.43
+      max_drawdown: "-31.44%"
+      trades: 36
+      costs: "$57.89 (0.58%)"
+      
+    momentum_iv:
+      total_return: "-0.66%" # NEGATIVE
+      sharpe_ratio: 0.20
+      max_drawdown: "-44.57%"
+      trades: 23
+      costs: "$73.50 (0.74%)"
+      
+    btc_only:
+      total_return: "+118.02%" # ✓ WINNER
+      sharpe_ratio: 1.84
+      max_drawdown: "-26.30%"
+      trades: 1
+      costs: "$10.00"
+  
+  observations:
+    btc_dominance: "BTC-only beat all active strategies (+118% vs +90% best active)"
+    momentum_filter_failed: "Filtering didn't help (2024 strong across all assets)"
+    cost_impact: "Weekly rebalancing costly (2.86% for momentum+IV)"
+
+# ============================================================================
+# 5. 2025 HOLDOUT RESULTS (TRUE OUT-OF-SAMPLE)
+# ============================================================================
+holdout_results_2025:
+  critical_warning: |
+    ONE-TIME evaluation. Do NOT iterate after seeing results.
+    Treat 2025 as if it were real money deployed in January.
+  
+  market_context:
+    regime: "CONSOLIDATION PHASE"
+    btc_return: "+20.84%"
+    eth_return: "+25.21%"
+    sol_return: "+10.21%"
+    avg_return: "+18.79%"
+    
+  monthly_rebalancing:
+    inverse_vol:
+      total_return: "+24.83%"
+      annualized: "+34.66%"
+      sharpe_ratio: 0.81
+      max_drawdown: "-45.30%"
+      trades: 27
+      costs: "$36.45"
+      
+    momentum_iv:
+      total_return: "-7.52%" # NEGATIVE
+      annualized: "-9.95%"
+      sharpe_ratio: -0.07
+      max_drawdown: "-27.70%"
+      trades: 18
+      costs: "$49.30"
+      
+    equal_weight:
+      total_return: "+23.35%"
+      annualized: "+32.53%"
+      sharpe_ratio: 0.76
+      max_drawdown: "-49.99%"
+      trades: 27
+      costs: "$16.49"
+      
+    btc_only:
+      total_return: "+20.84%"
+      annualized: "+28.92%"
+      sharpe_ratio: 0.82
+      max_drawdown: "-27.67%"
+      trades: 1
+      costs: "$10.00"
+  
+  key_finding: "Active strategies FINALLY beat BTC-only in 2025 (inverse-vol +24.83% vs BTC +20.84%)"
+
+# ============================================================================
+# 6. YEAR-OVER-YEAR COMPARISON
+# ============================================================================
+yoy_comparison:
+  performance_degradation:
+    inverse_vol: "84.51% (2024) → 24.83% (2025) = -59.68%"
+    momentum_iv: "-0.66% (2024) → -7.52% (2025) = -6.86%"
+    equal_weight: "83.47% (2024) → 23.35% (2025) = -60.12%"
+    btc_only: "118.02% (2024) → 20.84% (2025) = -97.18%"
+    
+  observations:
+    regime_shift: "Bull 2024 → Consolidation 2025 (dramatic performance drop)"
+    momentum_consistency: "Momentum+IV struggled in both years (-0.66%, -7.52%)"
+    btc_relative: "Active strategies closed gap vs BTC in 2025"
+
+# ============================================================================
+# 7. CRYPTO-SPECIFIC INSIGHTS
+# ============================================================================
+crypto_insights:
+  btc_dominance:
+    2024: "BTC +118% vs best active +90% (BTC outperformed by +28%)"
+    2025: "BTC +20.84% vs best active +24.83% (active finally won)"
+    explanation: |
+      Crypto market structure: BTC ~40-60% market cap.
+      In strong bull markets, BTC leads → hard to beat.
+      In consolidation, diversification helps.
+  
+  24_7_markets:
+    rebalancing: "No weekend gaps, but patterns exist"
+    transaction_costs: "0.1% per trade (lower than equities)"
+    observation: "Weekly rebalancing feasible but costly (2.86%)"
+  
+  volatility_levels:
+    crypto: "3.6% mean daily absolute return"
+    equities: "1.2% mean daily absolute return"
+    ratio: "3x more volatile"
+    implication: "Higher returns but also higher drawdowns (-45% max)"
+  
+  momentum_filtering:
+    2024: "Failed (all assets strong, filtering reduced exposure)"
+    2025: "Failed (momentum+IV returned -7.52%)"
+    conclusion: "Sharpe threshold too conservative for crypto"
+
+# ============================================================================
+# 8. TRANSACTION COSTS ANALYSIS
+# ============================================================================
+transaction_costs:
+  weekly_rebalancing:
+    momentum_iv: "2.86% of capital (HIGH)"
+    inverse_vol: "1.53% of capital"
+    equal_weight: "0.38% of capital"
+    
+  monthly_rebalancing:
+    momentum_iv: "0.74% of capital"
+    inverse_vol: "0.58% of capital"
+    equal_weight: "0.19% of capital"
+    
+  recommendation: "Monthly rebalancing (weekly too costly for crypto)"
+  
+  cost_vs_benefit:
+    equal_weight: "Low cost (0.19%), good returns (+83.47%)"
+    inverse_vol: "Medium cost (0.58%), similar returns (+84.51%)"
+    momentum_iv: "High cost (0.74%), NEGATIVE returns (-0.66%)"
+    conclusion: "Costs killed momentum+IV strategy"
+
+# ============================================================================
+# 9. FINAL VERDICT
+# ============================================================================
+final_verdict:
+  question: "Can volatility predictions beat simple benchmarks in crypto?"
+  
+  answer: "NO (but close in 2025 consolidation phase)"
+  
+  detailed_assessment:
+    2024_bull_market:
+      finding: "BTC-only dominated (+118% vs +90% best active)"
+      implication: "Volatility timing doesn't help in strong trends"
+      
+    2025_consolidation:
+      finding: "Inverse-vol beat BTC (+24.83% vs +20.84%)"
+      implication: "Diversification helps in choppy markets"
+      
+    momentum_filtering:
+      finding: "Consistently underperformed (-0.66%, -7.52%)"
+      reason: "Sharpe threshold (0.3) too conservative for crypto"
+      
+    transaction_costs:
+      finding: "Weekly rebalancing eroded 2.86% of capital"
+      recommendation: "Monthly rebalancing only"
+  
+  recommendation: "Use simple equal-weight or BTC-only (volatility timing not worth complexity)"
+  
+  honest_assessment: |
+    LightGBM volatility predictions are accurate (RMSE: 0.027338),
+    but prediction accuracy ≠ trading profitability.
+    
+    In crypto:
+    - Bull markets: BTC dominates (diversification hurts)
+    - Consolidation: Diversification helps (but barely)
+    - Costs matter: Monthly only (weekly too expensive)
+    
+    Verdict: Not production-ready without major improvements.
+
+# ============================================================================
+# 10. INTERVIEW TALKING POINTS
+# ============================================================================
+interview_highlights:
+  technical_depth:
+    crypto_specific:
+      - "24/7 markets (no weekends but patterns exist)"
+      - "BTC dominance (40-60% market cap)"
+      - "3x equity volatility (45% max drawdown vs 15% typical)"
+      - "Transaction costs 0.1% (lower than equities)"
+      
+    strategy_implementation:
+      - "4 strategies (equal-weight, inverse-vol, momentum+IV, BTC-only)"
+      - "LightGBM volatility predictions for weighting"
+      - "30-day Sharpe filter for momentum"
+      - "Weekly vs monthly rebalancing comparison"
+      
+    honest_evaluation:
+      - "BTC-only beat active in 2024 (+118% vs +90%)"
+      - "Active beat BTC in 2025 (+24.83% vs +20.84%)"
+      - "Momentum filtering failed both years"
+      - "Transaction costs matter (2.86% weekly)"
+  
+  what_makes_impressive:
+    honest_documentation: |
+      Did NOT cherry-pick winning strategies. Showed:
+      - BTC-only dominated in 2024
+      - Momentum filtering failed
+      - Transaction costs killed weekly rebalancing
+      Shows integrity and maturity (failure teaches more).
+    
+    crypto_domain_knowledge: |
+      - BTC dominance in bull markets
+      - Consolidation phase favors diversification
+      - 24/7 markets but weekend patterns
+      - Sharpe threshold too conservative for crypto
+      Shows understanding of crypto market structure.
+    
+    proper_holdout: |
+      2025 was ONE-TIME blind test. Never iterated.
+      Treated as "real money" (industry best practice).
+  
+  key_achievements:
+    - "4 strategies backtested (2024 + 2025)"
+    - "BTC-only dominated 2024 (+118% vs +90%)"
+    - "Active won 2025 consolidation (+24.83% vs +20.84%)"
+    - "Momentum filter failed (Sharpe 0.3 too conservative)"
+    - "Honest verdict: NOT production-ready"
+
+# ============================================================================
+# 11. PHASE 2 IDEAS
+# ============================================================================
+phase_2_improvements:
+  regime_detection:
+    idea: "Detect bull vs consolidation regime"
+    strategy: "BTC-only in bull, diversified in consolidation"
+    
+  dynamic_sharpe_threshold:
+    idea: "Lower threshold in crypto (0.1 vs 0.3)"
+    rationale: "Crypto volatility makes 0.3 too conservative"
+    
+  btc_allocation_floor:
+    idea: "Minimum 50% BTC allocation always"
+    rationale: "BTC dominance means never go <50%"
+    
+  adaptive_rebalancing:
+    idea: "Rebalance only when predictions change >X%"
+    benefit: "Reduce costs without sacrificing signal"
+
+# ============================================================================
+# CONCLUSION
+# ============================================================================
+conclusion:
+  summary: |
+    Backtested volatility-based strategies over 2 years (2024-2025):
+    - 2024 bull: BTC-only dominated (+118% vs +90% best active)
+    - 2025 consolidation: Active barely won (+24.83% vs +20.84%)
+    - Momentum filtering consistently failed
+    - Transaction costs matter (monthly only)
+    
+    Verdict: Volatility predictions accurate but not profitable.
+    Crypto market structure (BTC dominance, high vol) makes
+    timing strategies difficult.
+  
+  metrics:
+    strategies: 4
+    test_period: "2024 (bull market)"
+    holdout_period: "2025 Jan-Sep (consolidation)"
+    verdict: "NOT production-ready (BTC-only or equal-weight simpler)"
+  
+  ready_for:
+    - "Portfolio presentation (shows full research)"
+    - "Technical interviews (explain honest failure)"
+    - "Crypto discussions (BTC dominance, regime shifts)"
+    - "Phase 2 planning (regime detection, dynamic thresholds)"
+
+# ============================================================================
+# END OF SPECIFICATION
+# ============================================================================

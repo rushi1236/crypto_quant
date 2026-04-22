@@ -1,0 +1,92 @@
+================================================================================
+CRYPTO VOLATILITY PREDICTION - TRAIN/VAL/TEST SPLIT
+================================================================================
+
+
+--- Processing BTC-USDT ---
+[LOAD] BTC-USDT: Found 2922 daily files
+[LOAD] BTC-USDT: Loaded 4,198,252 rows from 2017-09-30 to 2025-09-30
+[AGGREGATE] BTC-USDT: 2923 daily candles
+
+--- Processing ETH-USDT ---
+[LOAD] ETH-USDT: Found 2922 daily files
+[LOAD] ETH-USDT: Loaded 4,198,710 rows from 2017-09-30 to 2025-09-30
+[AGGREGATE] ETH-USDT: 2923 daily candles
+
+--- Processing SOL-USDT ---
+[LOAD] SOL-USDT: Found 1877 daily files
+[LOAD] SOL-USDT: Loaded 2,699,989 rows from 2020-08-11 to 2025-09-30
+[AGGREGATE] SOL-USDT: 1877 daily candles
+
+[COMBINE] Total daily data: 7723 rows across 3 symbols
+
+--- Splitting data by date ---
+
+--- Saving splits to /home/rushi/Documents/ML/crypto/data/processed ---
+✓ Saved: train.csv (4709 rows)
+✓ Saved: val.csv (1095 rows)                                                                                                                                                                                                               
+✓ Saved: test.csv (1098 rows)                                                                                                                                                                                                              
+✓ Saved: hold.csv (819 rows)                                                                                                                                                                                                               
+                                                                                                                                                                                                                                           
+================================================================================                                                                                                                                                           
+OUTPUT 1: DATA SPLIT SUMMARY                                                                                                                                                                                                               
+================================================================================                                                                                                                                                           
+                                                                                                                                                                                                                                           
+=== CRYPTO MARKETS ===                                                                                                                                                                                                                     
+                                                                                                                                                                                                                                           
+Data Range: 2017-10-01 to 2025-09-30                                                                                                                                                                                                       
+                                                                                                                                                                                                                                           
+Assets:                                                                                                                                                                                                                                    
+  - BTC  (2017-10-01 to 2025-09-30)                                                                                                                                                                                                        
+  - ETH  (2017-10-01 to 2025-09-30)                                                                                                                                                                                                        
+  - SOL  (2020-08-11 to 2025-09-30)                                                                                                                                                                                                        
+                                                                                                                                                                                                                                           
+Split:                                                                                                                                                                                                                                     
+  Train:      2017-10-01 to 2022-12-31                                                                                                                                                                                                     
+  Validation: 2023-01-01 to 2023-12-31                                                                                                                                                                                                     
+  Test:       2024-01-01 to 2024-12-31                                                                                                                                                                                                     
+  Hold-out:   2025-01-01 to 2025-09-30                                                                                                                                                                                                     
+
+Total rows per split:
+
+  Train:
+    BTC: 1918 days
+    ETH: 1918 days
+    SOL:  873 days
+
+  Val:
+    BTC:  365 days
+    ETH:  365 days
+    SOL:  365 days
+
+  Test:
+    BTC:  366 days
+    ETH:  366 days
+    SOL:  366 days
+
+  Hold:
+    BTC:  273 days
+    ETH:  273 days
+    SOL:  273 days
+
+================================================================================
+✓ Data split complete. Files saved to data/processed/
+================================================================================
+
+
+--- Quick Sanity Checks ---
+✓ Train ends before Val starts: 2022-12-31 < 2023-01-01
+✓ Val ends before Test starts: 2023-12-31 < 2024-01-01
+✓ Test ends before Hold starts: 2024-12-31 < 2025-01-01
+✓ BTC: No missing dates
+✓ ETH: No missing dates
+✓ SOL: No missing dates
+
+================================================================================
+PHASE 1 - STEP 1 COMPLETE ✓
+================================================================================
+
+Next step: Feature engineering (Phase 1, Step 2)
+You now have clean train/val/test/hold splits ready for modeling.
+
+(myenv311) rushi@kali-machine:~/Documents/ML/crypto/scripts$ 

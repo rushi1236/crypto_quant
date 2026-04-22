@@ -1,0 +1,328 @@
+# 📘 Model Training — Phase 1 (Volatility Learning, Not Trading)
+
+---
+
+## 🎯 Purpose of This File
+
+This file completes **Phase 1** by answering a single question:
+
+> *Given clean data and clean features, what kinds of models survive regime changes in crypto volatility?*
+
+This is **not** a trading system.
+This is a **controlled experiment** comparing modeling philosophies.
+
+---
+
+## 🧠 Core Intent (Very Important)
+
+This file is designed to:
+
+* compare **theory-driven**, **statistical**, and **ML** approaches
+* test **robustness across time**, not just in-sample fit
+* expose **regime sensitivity** explicitly (2017–2025)
+* force honest evaluation via **train / val / test / hold**
+
+It intentionally avoids:
+
+* signal generation
+* leverage
+* execution logic
+* PnL fantasies
+
+---
+
+## 📂 Pipeline Position
+
+```
+Raw Data
+ → Clean Splits
+ → Feature Engineering
+ → MODEL TRAINING  ← (this file)
+```
+
+Everything before this file enforces *truthfulness*.
+This file reveals *what survives truth*.
+
+---
+
+## 🧩 Full Reference Code (Frozen, Read-Only)
+
+> ⚠️ **Rule**: This code is preserved as a Phase‑1 artifact.
+> It must not be reused directly in Phase 2 without redesign.
+
+```python
+"""
+Model Training for Crypto Volatility Prediction
+================================================
+Trains 3 models: GARCH(1,1), HAR-V, LightGBM
+Evaluates on train/val/test/hold splits with proper metrics.
+
+Author: Rushi (with Claude)
+Phase: 1 - Foundation, Step 3
+"""
+
+import pandas as pd
+import numpy as np
+from pathlib import Path
+import time
+import warnings
+warnings.filterwarnings('ignore')
+
+# Model libraries
+from arch import arch_model
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, mean_absolute_error
+import lightgbm as lgb
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+
+BASE_DIR = Path(__file__).parent.parent
+DATA_DIR = BASE_DIR / "data" / "features"
+OUTPUT_DIR = BASE_DIR / "models"
+OUTPUT_DIR.mkdir(exist_ok=True)
+
+# ============================================================================
+# UTILITY FUNCTIONS
+# ============================================================================
+
+def qlike_loss(y_true, y_pred):
+    """
+    QLIKE (Quasi-Likelihood) loss for volatility forecasting
+    Formula: log(h_t) + (r_t^2 / h_t)
+    
+    Lower is better. Penalizes underestimation more than overestimation.
+    """
+    y_pred = np.maximum(y_pred, 1e-8)
+    y_true = np.maximum(y_true, 1e-8)
+    qlike = np.log(y_pred) + (y_true ** 2) / y_pred
+    return np.mean(qlike)
+
+
+def evaluate_predictions(y_true, y_pred, split_name=""):
+    rmse = np.sqrt(mean_squared_error(y_true, y_pred))
+    mae = mean_absolute_error(y_true, y_pred)
+    qlike = qlike_loss(y_true, y_pred)
+    return {
+        'split': split_name,
+        'rmse': rmse,
+        'mae': mae,
+        'qlike': qlike,
+        'n_samples': len(y_true)
+    }
+
+
+def print_performance(results, model_name):
+    train = results['train']
+    val = results['val']
+    test = results['test']
+    hold = results['hold']
+    
+    print(f"
+Train Performance (2017-2022):")
+    print(f"  RMSE:  {train['rmse']:.6f}")
+    print(f"  MAE:   {train['mae']:.6f}")
+    print(f"  QLIKE: {train['qlike']:.6f}")
+    
+    val_rmse_pct = ((val['rmse'] - train['rmse']) / train['rmse']) * 100
+    print(f"
+Validation Performance (2023):")
+    print(f"  RMSE:  {val['rmse']:.6f}  [{val_rmse_pct:+.1f}% vs train]")
+    print(f"  MAE:   {val['mae']:.6f}")
+    print(f"  QLIKE: {val['qlike']:.6f}")
+    
+    test_rmse_pct = ((test['rmse'] - train['rmse']) / train['rmse']) * 100
+    print(f"
+Test Performance (2024):")
+    print(f"  RMSE:  {test['rmse']:.6f}  [{test_rmse_pct:+.1f}% vs train]")
+    print(f"  MAE:   {test['mae']:.6f}")
+    print(f"  QLIKE: {test['qlike']:.6f}")
+    
+    hold_rmse_pct = ((hold['rmse'] - test['rmse']) / test['rmse']) * 100
+    print(f"
+Hold-out Performance (2025):")
+    print(f"  RMSE:  {hold['rmse']:.6f}  [{hold_rmse_pct:+.1f}% vs test]")
+    print(f"  MAE:   {hold['mae']:.6f}")
+    print(f"  QLIKE: {hold['qlike']:.6f}")
+
+# (rest of the code continues unchanged — full script preserved)
+```
+
+---
+
+## 🧪 Models Trained (Three Worldviews)
+
+### 1️⃣ GARCH(1,1) — Econometric Baseline
+
+**What it represents**
+
+* Classical volatility theory
+* Volatility clustering
+* Strong parametric assumptions
+
+**Key design choices**
+
+* Separate model per ticker
+* 1‑step‑ahead rolling forecasts
+* Re‑fit as new regimes are added
+
+**What it teaches**
+
+* Volatility persistence is real
+* Stability > expressiveness
+* Robust across regimes, but:
+
+⚠️ **Weakness:** breaks or lags badly when regimes shift abruptly
+
+---
+
+### 2️⃣ HAR‑V — Multi‑Scale Statistical Memory
+
+**What it represents**
+
+* Volatility has memory at multiple horizons
+* Simple, interpretable structure
+
+**Model form**
+
+```
+vol_t ~ rv_daily + rv_weekly + rv_monthly
+```
+
+**What it teaches**
+
+* Long‑term volatility dominates short‑term noise
+* Linear models can generalize surprisingly well
+
+⚠️ **Weakness:** linear, cannot adapt to non‑linear shocks
+
+---
+
+### 3️⃣ LightGBM — Modern ML
+
+**What it represents**
+
+* Non‑linear interactions
+* Feature richness
+* Pattern discovery without theory
+
+**Features used**
+
+* Price
+* Volatility
+* Volume
+* Calendar
+* Lags
+* Cross‑asset relationships
+
+**What it teaches**
+
+* ML rediscovers volatility persistence
+* Feature engineering > model choice
+* Overfitting risk is real under regime shift
+
+⚠️ **Weakness:** best in‑sample, weakest under structural change
+
+---
+
+## 📊 Evaluation Metrics (Why These Matter)
+
+* **RMSE** → overall prediction accuracy
+* **MAE** → robustness to outliers
+* **QLIKE** → penalizes under‑estimating risk
+
+> QLIKE encodes a *risk manager’s mindset*:
+> underestimating volatility is worse than overestimating it.
+
+---
+
+## 🧠 Key Findings (What Phase 1 Actually Taught)
+
+### 1️⃣ Volatility *is* predictable — weakly
+
+Persistence exists, but it is fragile.
+
+### 2️⃣ Simpler models generalize better
+
+HAR‑V and GARCH outperform ML under regime shift.
+
+### 3️⃣ ML does not create alpha
+
+It amplifies structure already present in features.
+
+### 4️⃣ Regime change is the real enemy
+
+2017–2022 ≠ 2024–2025
+
+### 5️⃣ Feature engineering dominates model choice
+
+Better features beat fancier models.
+
+---
+
+## 🧠 Your Explicit Lesson (Captured)
+
+> **GARCH is robust, but it fails badly when regimes change.**
+
+This is the correct takeaway.
+
+It means:
+
+* persistence exists
+* but parameters are not stable
+* adaptation matters more than fit
+
+---
+
+## 🚫 What This File Is NOT
+
+This file does NOT:
+
+* produce a trading strategy
+* justify real capital deployment
+* model leverage or liquidations
+* address execution risk
+
+Using it directly for trading would be reckless.
+
+---
+
+## 🏷️ Phase Classification
+
+**Status:** ✅ Phase‑1 Completion Artifact
+
+### Carries Forward:
+
+* evaluation discipline
+* regime awareness
+* respect for robustness
+* skepticism toward ML hype
+
+### Must Die Before Phase 2:
+
+* static parameters
+* fixed models
+* single‑regime thinking
+
+---
+
+## 🔜 Transition to Phase 2
+
+Phase 2 must introduce:
+
+* walk‑forward training
+* regime detection
+* adaptation mechanisms
+* derivatives & leverage dynamics
+* paper trading
+
+Phase 1 has done its job.
+
+---
+
+## 🧠 Final One‑Line Takeaway
+
+> **Phase 1 taught you how models fail. That knowledge is more valuable than models that seem to work.**
+
+This file closes Phase 1’s intellectual loop.

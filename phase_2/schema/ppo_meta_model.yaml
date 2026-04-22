@@ -1,0 +1,534 @@
+# ============================================================================
+# PPO META-MODEL SPECIFICATION
+# Phase 2: Reinforcement Learning Agent for Portfolio Allocation
+# ============================================================================
+#
+# Purpose: Learn optimal capital allocation policy based on regime model outputs
+#
+# Approach: Proximal Policy Optimization (PPO) agent that:
+#   - Observes: Regime probabilities + market state + portfolio state
+#   - Decides: How much capital to deploy + how to split across 13 assets
+#   - Optimizes: Sortino ratio (downside-risk-adjusted returns)
+#
+# Why PPO: Policy gradient method, stable, handles continuous action spaces
+# Library: stable-baselines3
+#
+# ============================================================================
+
+ppo_meta_model:
+  name: "Regime-Aware Portfolio Allocation Agent"
+  version: "1.0"
+  
+  objective: "Learn policy π(action | state) that maximizes Sortino ratio over time"
+  
+  philosophy: |
+    The three regime models tell us WHAT the market is doing.
+    The PPO agent learns HOW to respond to those regimes.
+    
+    Example logic the agent might learn:
+      - IF vol=high AND trend=strong_bull AND cross=convergent 
+        → Deploy 70% capital, concentrate in BTC (ride the bull, avoid diversification)
+      - IF vol=spike AND trend=bear AND cross=convergent
+        → Deploy 20% capital, BTC-only (preserve capital, everything falling together)
+
+# ============================================================================
+# ENVIRONMENT DESIGN (Gym-Compatible)
+# ============================================================================
+
+environment:
+  name: "RegimeAwarePortfolioEnv"
+  type: "gym.Env"
+  
+  state_space:
+    description: "All information agent observes to make decisions"
+    dimension: 25
+    
+    components:
+      regime_probabilities:
+        description: "Outputs from three regime models"
+        dimension: 12
+        features:
+          - "vol_regime_probs[4] (P_low, P_med, P_high, P_spike)"
+          - "trend_regime_probs[5] (P_strong_bull, P_weak_bull, P_sideways, P_weak_bear, P_strong_bear)"
+          - "cross_regime_probs[3] (P_convergent, P_neutral, P_divergent)"
+      
+      market_state:
+        description: "Current market conditions"
+        dimension: 6
+        features:
+          - "btc_dominance (BTC mcap / total crypto mcap)"
+          - "market_cap_change_7d (% change in total market cap)"
+          - "funding_rate_btc (perpetual futures funding, if available)"
+          - "avg_volume_change_7d (market-wide volume trend)"
+          - "fear_greed_index (0-100, external sentiment, optional)"
+          - "days_since_last_regime_change (regime stability indicator)"
+      
+      portfolio_state:
+        description: "Current portfolio status"
+        dimension: 7
+        features:
+          - "cash_pct (% of capital in cash, 0-1)"
+          - "total_exposure_pct (% of capital deployed, 0-0.9)"
+          - "drawdown_from_peak (current drawdown %, negative value)"
+          - "portfolio_beta_to_btc (systematic risk exposure)"
+          - "concentration_herfindahl (sum of squared weights, diversification measure)"
+          - "days_in_current_positions (position staleness)"
+          - "unrealized_pnl_pct (mark-to-market P&L since last rebalance)"
+    
+    normalization:
+      method: "z-score per feature (mean=0, std=1) using train set statistics"
+      rationale: "PPO performs better with normalized inputs"
+  
+  action_space:
+    description: "Decisions agent makes each rebalance period"
+    type: "Box (continuous)"
+    dimension: 14
+    
+    components:
+      capital_allocation:
+        description: "How much total capital to deploy"
+        range: "[0, 0.9]"
+        interpretation: "0 = 100% cash, 0.9 = 90% deployed (always keep 10% cash reserve)"
+      
+      asset_weights:
+        description: "How to split deployed capital across 13 assets"
+        range: "[0, 1] for each asset (normalized to sum=1)"
+        assets: ["BTC", "ETH", "SOL", "DOGE", "ADA", "BNB", "AVAX", "LINK", "UNI", "AAVE", "LDO", "SHIB", "ARB"]
+    
+    post_processing:
+      capital_clipping: "Clip to [0, 0.9]"
+      weight_normalization: "Softmax(asset_weights) to ensure sum=1"
+      
+      constraints:
+        max_position_size: 0.30
+        rationale: "No single asset > 30% of portfolio (risk management override)"
+        enforcement: "If any weight > 0.30, clip and renormalize"
+  
+  reward_function:
+    primary_metric: "Sortino Ratio"
+    
+    calculation:
+      formula: |
+        sortino_t = (R_t - R_f) / downside_deviation_t
+        
+        where:
+          R_t = portfolio return this week (%)
+          R_f = risk-free rate (0 for crypto, no cash yield)
+          downside_deviation_t = std(negative returns only) over last 4 weeks
+      
+      scaling: "Multiply by 10 to make rewards ~1.0 scale (easier for PPO)"
+    
+    secondary_metric: "Sharpe Ratio (tracked but not optimized)"
+    
+    penalty_terms:
+      turnover_penalty:
+        formula: "-0.001 * sum(|new_weights - old_weights|)"
+        rationale: "Discourage excessive trading (transaction costs)"
+      
+      drawdown_penalty:
+        formula: "-0.5 if drawdown_from_peak > 15%"
+        rationale: "Punish deep drawdowns (preserve capital)"
+      
+      rule_violation_penalty:
+        formula: "-1.0 if any risk rule broken (stop-loss hit, position limit violated)"
+        rationale: "Force agent to respect risk management"
+      
+      concentration_bonus:
+        formula: "+0.1 if in convergent regime AND herfindahl > 0.3 (concentrated)"
+        rationale: "Reward concentration during convergent regimes (BTC-heavy makes sense)"
+    
+    final_reward:
+      formula: "reward = sortino_t + turnover_penalty + drawdown_penalty + rule_violation + concentration_bonus"
+  
+  episode_structure:
+    episode_length: 52
+    description: "1 year of weekly rebalancing (52 weeks)"
+    
+    rebalancing_frequency: "Weekly (every Sunday 00:00 UTC)"
+    
+    episode_termination:
+      conditions:
+        - "52 weeks elapsed (normal termination)"
+        - "Drawdown > 30% (forced stop, large negative reward)"
+        - "Portfolio value < 50% of starting capital (bankruptcy, episode ends)"
+  
+  backtesting_environment:
+    data_source: "Historical features + regime labels (2020-2024)"
+    
+    execution_simulation:
+      order_type: "Market orders (simplest)"
+      slippage: "0.05% (realistic for crypto spot)"
+      transaction_cost: "0.1% taker fee (Binance default)"
+      total_cost: "slippage + fee = 0.15% per trade"
+    
+    initial_capital: "$10,000 (matches live trading capital)"
+
+# ============================================================================
+# PPO ALGORITHM CONFIGURATION
+# ============================================================================
+
+ppo_algorithm:
+  library: "stable-baselines3"
+  version: ">=2.0"
+  
+  hyperparameters:
+    learning_rate: 0.0003
+    
+    n_steps: 2048
+    description: "Number of steps to collect before policy update"
+    
+    batch_size: 64
+    description: "Minibatch size for gradient updates"
+    
+    n_epochs: 10
+    description: "Number of epochs to train on each batch"
+    
+    gamma: 0.99
+    description: "Discount factor (how much future rewards matter)"
+    
+    gae_lambda: 0.95
+    description: "Generalized Advantage Estimation parameter"
+    
+    clip_range: 0.2
+    description: "PPO clipping parameter (prevents large policy updates)"
+    
+    ent_coef: 0.01
+    description: "Entropy coefficient (encourages exploration)"
+    
+    vf_coef: 0.5
+    description: "Value function coefficient"
+    
+    max_grad_norm: 0.5
+    description: "Gradient clipping (prevents exploding gradients)"
+  
+  policy_network:
+    architecture: "MlpPolicy (Multi-Layer Perceptron)"
+    
+    actor_network:
+      description: "Outputs action (capital allocation + asset weights)"
+      layers: [128, 128, 64]
+      activation: "tanh"
+      output_activation: "None (logits → post-processed)"
+    
+    critic_network:
+      description: "Estimates value function V(state)"
+      layers: [128, 128, 64]
+      activation: "tanh"
+      output: "scalar value"
+  
+  training:
+    total_timesteps: 500_000
+    description: "500k steps ≈ 9600 episodes ≈ 9600 years of simulated trading"
+    
+    logging_frequency: 1000
+    description: "Log metrics every 1000 steps"
+    
+    checkpoint_frequency: 10_000
+    description: "Save model every 10k steps"
+    
+    tensorboard: true
+    description: "Log training curves (reward, policy loss, value loss)"
+
+# ============================================================================
+# TRAINING PROTOCOL
+# ============================================================================
+
+training:
+  data_preparation:
+    input: "data/features/train_features_with_labels.parquet (2020-2022)"
+    
+    regime_model_inference:
+      description: "Run trained regime models to get probabilities for each day"
+      output: "Augmented features with regime_probs columns"
+    
+    train_val_split:
+      train: "2020-2021 (for PPO training)"
+      validation: "2022 (for hyperparameter tuning)"
+  
+  training_loop:
+    step_1: "Initialize PPO agent with random policy"
+    
+    step_2: "Run episodes on 2020-2021 data"
+    description: "Agent explores different allocation strategies"
+    
+    step_3: "Update policy using PPO algorithm"
+    description: "Learn from episodes (increase probability of high-reward actions)"
+    
+    step_4: "Validate on 2022 data"
+    description: "Check if policy generalizes (not overfitting to 2020-2021)"
+    
+    step_5: "If validation Sortino > threshold, save checkpoint"
+    
+    step_6: "Repeat for 500k steps"
+  
+  convergence_criteria:
+    early_stopping:
+      metric: "Validation Sortino ratio"
+      patience: 50_000
+      description: "If no improvement for 50k steps, stop training"
+    
+    minimum_performance:
+      train_sortino: ">0.5"
+      val_sortino: ">0.3"
+      description: "Agent must beat naive strategies (equal-weight, BTC-only)"
+
+# ============================================================================
+# EVALUATION PROTOCOL
+# ============================================================================
+
+evaluation:
+  out_of_sample_test:
+    data: "2023-2024 (test + holdout, never seen during training)"
+    
+    metrics:
+      sortino_ratio: "Primary metric (what agent optimized)"
+      sharpe_ratio: "Secondary (for comparison)"
+      max_drawdown: "Risk metric"
+      win_rate: "% of profitable weeks"
+      total_return: "Absolute performance"
+      turnover: "Trading frequency (cost proxy)"
+    
+    baseline_comparisons:
+      - "Equal-weight (1/13 allocation, rebalance weekly)"
+      - "BTC-only (100% BTC, no rebalancing)"
+      - "Inverse-vol (Phase 1 strategy)"
+      - "Random policy (sanity check)"
+  
+  regime_analysis:
+    question: "Does agent learn regime-specific strategies?"
+    
+    method: "Group test episodes by dominant regime, compare allocations"
+    
+    expected_behaviors:
+      high_vol_spike_bear:
+        hypothesis: "Agent should reduce exposure, go to cash"
+        check: "Is capital_allocation < 0.3 on average in these regimes?"
+      
+      low_vol_strong_bull_convergent:
+        hypothesis: "Agent should deploy capital, concentrate in BTC"
+        check: "Is capital_allocation > 0.7 AND BTC_weight > 0.5?"
+      
+      divergent_regimes:
+        hypothesis: "Agent should diversify across sectors"
+        check: "Is herfindahl index < 0.2 (well-diversified)?"
+  
+  failure_mode_analysis:
+    overfitting_check:
+      metric: "Train Sortino - Test Sortino"
+      acceptable: "Gap < 0.3"
+      action: "If gap > 0.3, increase regularization (entropy, clip range)"
+    
+    policy_collapse:
+      symptom: "Agent always chooses same action (e.g., 100% BTC)"
+      check: "Action entropy over test episodes"
+      action: "If entropy < 0.5, increase ent_coef"
+    
+    regime_ignoring:
+      symptom: "Agent doesn't use regime signals (random w.r.t. regimes)"
+      check: "Mutual information between state (regime probs) and action"
+      action: "If MI < 0.1, regime models aren't predictive → revisit regime detection"
+
+# ============================================================================
+# DEPLOYMENT CONFIGURATION
+# ============================================================================
+
+deployment:
+  inference:
+    frequency: "Weekly (Sunday 00:00 UTC)"
+    
+    input_pipeline:
+      step_1: "Fetch latest OHLCV data (past 7 days)"
+      step_2: "Run feature engineering (calculate vol, momentum, correlations)"
+      step_3: "Run regime models → get regime probabilities"
+      step_4: "Construct state vector [regime_probs + market_state + portfolio_state]"
+      step_5: "PPO agent outputs action [capital_allocation, asset_weights]"
+      step_6: "Apply risk management constraints"
+      step_7: "Execute rebalance via Binance API"
+    
+    risk_override:
+      description: "Risk rules can override PPO decisions"
+      
+      rules:
+        - "If any position > 30% → clip to 30%"
+        - "If total exposure > 90% → clip to 90%"
+        - "If stop-loss hit on any asset → force exit that position"
+        - "If daily portfolio loss > 5% → halt trading for 24h"
+  
+  model_versioning:
+    format: "ppo_agent_v{date}.zip"
+    example: "ppo_agent_v2025-01-20.zip"
+    
+    rollback_policy: "If live Sortino < 0 for 2 consecutive weeks → roll back to previous version"
+  
+  retraining:
+    frequency: "Monthly (first Sunday of each month)"
+    
+    protocol:
+      - "Append last month's data to training set (rolling window)"
+      - "Retrain PPO agent for 100k steps (faster than initial training)"
+      - "Validate on most recent 3 months"
+      - "If validation Sortino > current model → deploy new version"
+      - "Else → keep current model"
+
+# ============================================================================
+# RISK MANAGEMENT INTEGRATION
+# ============================================================================
+
+risk_management:
+  position_sizing:
+    method: "Kelly Criterion (fractional)"
+    
+    formula: |
+      kelly_fraction = (p * b - q) / b
+      where:
+        p = win_prob (from historical regime performance)
+        q = 1 - p
+        b = avg_win / avg_loss
+      
+      position_size = kelly_fraction * 0.25  # Quarter-Kelly for safety
+    
+    integration: "PPO agent learns optimal sizing, Kelly is a constraint (override if PPO suggests too large)"
+  
+  stop_losses:
+    per_position: "15% from entry price"
+    daily_portfolio: "5% of starting capital"
+    weekly_portfolio: "10% of starting capital"
+    
+    enforcement:
+      - "Check after every market move (streaming prices)"
+      - "If stop hit → liquidate position immediately (override PPO)"
+      - "Log to database for PPO retraining (teach agent to avoid these scenarios)"
+  
+  drawdown_protocol:
+    level_1_15pct:
+      action: "PPO continues, but risk limits tightened (max_position_size → 20%)"
+    
+    level_2_25pct:
+      action: "Move to cash, pause PPO agent, manual review required"
+    
+    level_3_30pct:
+      action: "Phase 2 halted, full post-mortem, preserve remaining capital"
+
+# ============================================================================
+# EXPLAINABILITY & MONITORING
+# ============================================================================
+
+explainability:
+  action_logging:
+    format: "JSON log for each rebalance"
+    
+    fields:
+      - "timestamp"
+      - "state (regime_probs, market_state, portfolio_state)"
+      - "action (capital_allocation, asset_weights)"
+      - "reasoning (which regime combination drove decision?)"
+      - "expected_reward (agent's value estimate V(state))"
+      - "actual_reward (realized Sortino over next week)"
+  
+  llm_integration:
+    trigger: "After each rebalance"
+    
+    prompt_template: |
+      Given this PPO decision:
+      - Vol regime: {vol_probs}
+      - Trend regime: {trend_probs}
+      - Cross regime: {cross_probs}
+      - Action: Deploy {capital_pct}% capital, allocate {btc_weight}% to BTC, {eth_weight}% to ETH, ...
+      
+      Generate 2-3 sentence explanation of why this allocation makes sense given the regimes.
+    
+    output: "Human-readable trade explanation (saved to database)"
+  
+  monitoring_dashboard:
+    metrics_tracked:
+      - "Live Sortino (rolling 30-day)"
+      - "Cumulative P&L"
+      - "Current regime probabilities (bar chart)"
+      - "Portfolio composition (pie chart)"
+      - "Drawdown from peak (line chart)"
+      - "Action entropy (is agent exploring or exploiting?)"
+    
+    alerts:
+      - "If Sortino < 0 for 2 weeks → email alert"
+      - "If drawdown > 15% → SMS alert"
+      - "If regime models output low-confidence predictions → flag for review"
+
+# ============================================================================
+# DELIVERABLES
+# ============================================================================
+
+deliverables:
+  models:
+    - "models/ppo_agent.zip (trained agent)"
+    - "models/ppo_agent_best.zip (best checkpoint during training)"
+  
+  logs:
+    - "logs/ppo_training.log (TensorBoard logs)"
+    - "logs/ppo_actions.jsonl (every rebalance decision)"
+  
+  reports:
+    - "reports/ppo_backtest_results.md"
+    - "reports/regime_specific_performance.md"
+    - "reports/ppo_vs_baselines.md"
+  
+  notebooks:
+    - "notebooks/ppo_policy_visualization.ipynb"
+    - "notebooks/regime_action_correlation.ipynb"
+
+# ============================================================================
+# SUCCESS CRITERIA
+# ============================================================================
+
+success_criteria:
+  training:
+    - "Train Sortino > 0.5 (positive risk-adjusted returns)"
+    - "Validation Sortino > 0.3 (generalizes to unseen data)"
+    - "Policy learns regime-specific behaviors (verified via regime analysis)"
+  
+  testing:
+    - "Test Sortino (2024) > 0.3"
+    - "Beats BTC-only in Sortino (not necessarily raw return)"
+    - "Max drawdown < 30%"
+    - "No policy collapse (action entropy > 0.5)"
+  
+  live_deployment:
+    - "Survive first month without hitting 25% drawdown"
+    - "Positive Sortino over first 3 months"
+    - "Risk rules followed 100% (no overrides due to emotional decisions)"
+
+# ============================================================================
+# FAILURE MODES & MITIGATION
+# ============================================================================
+
+failure_modes:
+  - failure: "Agent learns to always go 100% BTC (policy collapse)"
+    mitigation: "Increase entropy coefficient, add diversity bonus to reward"
+  
+  - failure: "Agent ignores regime signals, makes random decisions"
+    mitigation: "Check if regime models are actually predictive (MI test), retrain regime models"
+  
+  - failure: "Agent overfits to training period (2020-2021 bull)"
+    mitigation: "Increase regularization, train on longer window, test on more diverse regimes"
+  
+  - failure: "Agent learns to exploit backtest artifacts (look-ahead bias)"
+    mitigation: "Strict temporal validation, ensure environment doesn't leak future info"
+  
+  - failure: "PPO diverges (policy loss explodes)"
+    mitigation: "Reduce learning rate, increase clip_range, check reward scaling"
+
+# ============================================================================
+# CHANGELOG
+# ============================================================================
+
+changelog:
+  - version: "1.0"
+    date: "2025-01-06"
+    changes:
+      - "Initial PPO meta-model specification"
+      - "Sortino-optimized reward function"
+      - "Integration with three regime models"
+      - "Risk management constraints"
+
+# ============================================================================
+# END OF SPEC
+# ============================================================================

@@ -1,0 +1,1174 @@
+[2026-02-21 14:59:44,193] INFO: Found 13 aggregates parquet files
+[2026-02-21 14:59:44,193] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 14:59:44,193] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 14:59:44,193] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 14:59:44,193] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 14:59:44,193] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 14:59:44,194] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:04:12,972] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:04:12,972] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:07:30,069] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:07:30,070] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:07:30,070] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:13:44,193] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:13:44,193] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:13:44,194] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:13:44,248] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,251] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,252] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,255] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,257] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,259] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,260] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,262] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,264] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,266] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,268] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,270] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:13:44,271] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:17:12,271] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:17:12,272] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:17:12,272] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:17:12,287] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,111] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:18:46,111] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:18:46,111] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:18:46,111] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:18:46,111] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:18:46,111] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:18:46,111] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:18:46,112] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:18:46,128] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,132] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,133] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,135] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,137] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,138] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,140] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,142] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,144] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,146] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,147] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,148] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:18:46,150] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,911] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:22:16,911] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:22:16,911] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:22:16,927] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,929] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,931] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,933] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,935] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,936] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,937] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,939] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,941] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,943] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,945] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,947] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:16,948] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:22:47,242] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:22:47,242] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:22:47,242] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:22:47,258] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,661] INFO: Found 13 aggregates parquet files
+[2026-02-21 15:25:37,661] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 15:25:37,661] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 15:25:37,661] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 15:25:37,661] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 15:25:37,661] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 15:25:37,661] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 15:25:37,662] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 15:25:37,677] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,680] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,682] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,685] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,687] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,689] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,691] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,693] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,695] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,697] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,698] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,700] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 15:25:37,702] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,941] INFO: Found 13 aggregates parquet files
+[2026-02-21 18:38:40,942] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 18:38:40,942] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 18:38:40,943] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 18:38:40,943] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 18:38:40,943] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 18:38:40,943] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 18:38:40,943] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 18:38:40,965] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,968] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,971] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,974] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,976] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,979] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,981] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,983] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,986] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,989] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,992] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,995] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:38:40,997] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,321] INFO: Found 13 aggregates parquet files
+[2026-02-21 18:52:31,322] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-21 18:52:31,325] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-21 18:52:31,325] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-21 18:52:31,326] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-21 18:52:31,327] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-21 18:52:31,327] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-21 18:52:31,327] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-21 18:52:31,327] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-21 18:52:31,410] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,418] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,421] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,433] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,439] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,449] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,454] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,465] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,474] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,478] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,486] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,489] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-21 18:52:31,496] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,056] INFO: Found 13 aggregates parquet files
+[2026-02-23 15:01:46,056] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 15:01:46,056] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 15:01:46,111] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,115] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,118] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,120] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,123] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,125] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,128] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,131] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,134] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,137] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,139] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,141] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,143] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:01:46,151] INFO: Processing AAVE-USDT...
+[2026-02-23 15:07:10,642] INFO: Found 13 aggregates parquet files
+[2026-02-23 15:07:10,643] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 15:07:10,643] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 15:07:10,661] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,663] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,664] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,666] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,667] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,669] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,671] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,672] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,674] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,676] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,679] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,680] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,682] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:07:10,682] INFO: Processing AAVE-USDT...
+[2026-02-23 15:07:10,709] INFO: Processing ADA-USDT...
+[2026-02-23 15:07:10,736] INFO: Processing ARB-USDT...
+[2026-02-23 15:07:10,753] INFO: Processing AVAX-USDT...
+[2026-02-23 15:07:10,779] INFO: Processing BNB-USDT...
+[2026-02-23 15:07:10,805] INFO: Processing BTC-USDT...
+[2026-02-23 15:07:10,832] INFO: Processing DOGE-USDT...
+[2026-02-23 15:07:10,860] INFO: Processing ETH-USDT...
+[2026-02-23 15:07:10,886] INFO: Processing LDO-USDT...
+[2026-02-23 15:07:10,905] INFO: Processing LINK-USDT...
+[2026-02-23 15:07:10,931] INFO: Processing SHIB-USDT...
+[2026-02-23 15:07:10,953] INFO: Processing SOL-USDT...
+[2026-02-23 15:07:10,978] INFO: Processing UNI-USDT...
+[2026-02-23 15:08:14,584] INFO: Found 13 aggregates parquet files
+[2026-02-23 15:08:14,584] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 15:08:14,584] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 15:08:14,585] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 15:08:14,585] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 15:08:14,585] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 15:08:14,585] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 15:08:14,585] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 15:08:14,602] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,604] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,605] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,607] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,609] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,610] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,612] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,613] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,616] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,618] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,620] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,622] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,624] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:14,624] INFO: Processing AAVE-USDT...
+[2026-02-23 15:08:14,652] INFO: Processing ADA-USDT...
+[2026-02-23 15:08:14,679] INFO: Processing ARB-USDT...
+[2026-02-23 15:08:14,696] INFO: Processing AVAX-USDT...
+[2026-02-23 15:08:14,721] INFO: Processing BNB-USDT...
+[2026-02-23 15:08:14,747] INFO: Processing BTC-USDT...
+[2026-02-23 15:08:14,774] INFO: Processing DOGE-USDT...
+[2026-02-23 15:08:14,801] INFO: Processing ETH-USDT...
+[2026-02-23 15:08:14,828] INFO: Processing LDO-USDT...
+[2026-02-23 15:08:14,848] INFO: Processing LINK-USDT...
+[2026-02-23 15:08:14,875] INFO: Processing SHIB-USDT...
+[2026-02-23 15:08:14,898] INFO: Processing SOL-USDT...
+[2026-02-23 15:08:14,924] INFO: Processing UNI-USDT...
+[2026-02-23 15:08:53,032] INFO: Found 13 aggregates parquet files
+[2026-02-23 15:08:53,033] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 15:08:53,033] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 15:08:53,049] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,051] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,052] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,054] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,055] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,057] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,059] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,061] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,063] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,064] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,065] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,066] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,068] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:08:53,068] INFO: Processing AAVE-USDT...
+[2026-02-23 15:08:53,095] INFO: Processing ADA-USDT...
+[2026-02-23 15:08:53,122] INFO: Processing ARB-USDT...
+[2026-02-23 15:08:53,138] INFO: Processing AVAX-USDT...
+[2026-02-23 15:08:53,164] INFO: Processing BNB-USDT...
+[2026-02-23 15:08:53,192] INFO: Processing BTC-USDT...
+[2026-02-23 15:08:53,218] INFO: Processing DOGE-USDT...
+[2026-02-23 15:08:53,244] INFO: Processing ETH-USDT...
+[2026-02-23 15:08:53,270] INFO: Processing LDO-USDT...
+[2026-02-23 15:08:53,289] INFO: Processing LINK-USDT...
+[2026-02-23 15:08:53,316] INFO: Processing SHIB-USDT...
+[2026-02-23 15:08:53,338] INFO: Processing SOL-USDT...
+[2026-02-23 15:08:53,364] INFO: Processing UNI-USDT...
+[2026-02-23 15:10:17,545] INFO: Found 13 aggregates parquet files
+[2026-02-23 15:10:17,545] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 15:10:17,546] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 15:10:17,565] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,567] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,569] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,571] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,573] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,575] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,576] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,578] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,579] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,581] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,582] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,583] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,584] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 15:10:17,584] INFO: Processing AAVE-USDT...
+[2026-02-23 15:10:17,611] INFO: Processing ADA-USDT...
+[2026-02-23 15:10:17,639] INFO: Processing ARB-USDT...
+[2026-02-23 15:10:17,656] INFO: Processing AVAX-USDT...
+[2026-02-23 15:10:17,680] INFO: Processing BNB-USDT...
+[2026-02-23 15:10:17,707] INFO: Processing BTC-USDT...
+[2026-02-23 15:10:17,733] INFO: Processing DOGE-USDT...
+[2026-02-23 15:10:17,760] INFO: Processing ETH-USDT...
+[2026-02-23 15:10:17,786] INFO: Processing LDO-USDT...
+[2026-02-23 15:10:17,808] INFO: Processing LINK-USDT...
+[2026-02-23 15:10:17,833] INFO: Processing SHIB-USDT...
+[2026-02-23 15:10:17,856] INFO: Processing SOL-USDT...
+[2026-02-23 15:10:17,881] INFO: Processing UNI-USDT...
+[2026-02-23 22:14:30,358] INFO: Found 13 aggregates parquet files
+[2026-02-23 22:14:30,358] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 22:14:30,358] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 22:14:30,359] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 22:14:30,359] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 22:14:30,359] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 22:14:30,359] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 22:14:30,432] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,437] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,443] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,447] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,451] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,457] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,464] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,469] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,473] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,476] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,479] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,482] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,485] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:14:30,485] INFO: ================================================================================
+[2026-02-23 22:14:30,485] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-23 22:14:30,485] INFO: ================================================================================
+[2026-02-23 22:14:30,485] INFO: 
+[2026-02-23 22:14:30,485] INFO: ================================================================================
+[2026-02-23 22:14:30,485] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-23 22:14:30,485] INFO: ================================================================================
+[2026-02-23 22:14:30,486] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-23 22:14:30,551] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-23 22:14:30,551] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-23 22:14:30,551] INFO: [2/13] Processing ADA-USDT...
+[2026-02-23 22:14:30,591] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-23 22:14:30,591] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:14:30,591] INFO: [3/13] Processing ARB-USDT...
+[2026-02-23 22:14:30,616] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-23 22:14:30,616] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-23 22:14:30,616] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-23 22:14:30,650] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-23 22:14:30,650] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:14:30,651] INFO: [5/13] Processing BNB-USDT...
+[2026-02-23 22:14:30,688] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-23 22:14:30,689] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:14:30,689] INFO: [6/13] Processing BTC-USDT...
+[2026-02-23 22:14:30,727] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-23 22:14:30,727] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:14:30,727] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-23 22:14:30,764] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-23 22:14:30,764] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:14:30,764] INFO: [8/13] Processing ETH-USDT...
+[2026-02-23 22:14:30,802] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-23 22:14:30,802] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:14:30,802] INFO: [9/13] Processing LDO-USDT...
+[2026-02-23 22:14:30,831] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-23 22:14:30,831] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-23 22:14:30,831] INFO: [10/13] Processing LINK-USDT...
+[2026-02-23 22:14:30,867] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-23 22:14:30,868] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:14:30,868] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-23 22:14:30,929] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-23 22:14:30,929] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-23 22:14:30,929] INFO: [12/13] Processing SOL-USDT...
+[2026-02-23 22:14:30,965] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-23 22:14:30,965] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-23 22:14:30,965] INFO: [13/13] Processing UNI-USDT...
+[2026-02-23 22:14:30,999] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-23 22:14:30,999] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:14:30,999] INFO: 
+[2026-02-23 22:14:30,999] INFO: ================================================================================
+[2026-02-23 22:14:30,999] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-23 22:14:30,999] INFO: ================================================================================
+[2026-02-23 22:14:30,999] INFO: Total assets attempted: 13
+[2026-02-23 22:14:30,999] INFO: Successfully processed:  13
+[2026-02-23 22:14:30,999] INFO: Failed:                  0
+[2026-02-23 22:14:30,999] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-23 22:14:30,999] INFO: Total rows across all assets: 24,813
+[2026-02-23 22:14:30,999] INFO: ================================================================================
+[2026-02-23 22:14:31,000] INFO: 
+[2026-02-23 22:14:31,000] INFO: ================================================================================
+[2026-02-23 22:14:31,000] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-23 22:14:31,000] INFO: ================================================================================
+[2026-02-23 22:14:31,000] INFO: ⚠️  Stacking not implemented yet
+[2026-02-23 22:14:31,000] INFO: 
+[2026-02-23 22:14:31,000] INFO: ================================================================================
+[2026-02-23 22:14:31,000] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-23 22:14:31,000] INFO: ================================================================================
+[2026-02-23 22:16:39,614] INFO: Found 13 aggregates parquet files
+[2026-02-23 22:16:39,614] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 22:16:39,614] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 22:16:39,615] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 22:16:39,636] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,638] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,640] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,642] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,645] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,647] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,650] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,652] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,654] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,655] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,658] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,660] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,662] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:16:39,662] INFO: ================================================================================
+[2026-02-23 22:16:39,662] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-23 22:16:39,662] INFO: ================================================================================
+[2026-02-23 22:16:39,663] INFO: 
+[2026-02-23 22:16:39,663] INFO: ================================================================================
+[2026-02-23 22:16:39,663] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-23 22:16:39,663] INFO: ================================================================================
+[2026-02-23 22:16:39,663] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-23 22:16:39,700] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-23 22:16:39,700] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-23 22:16:39,700] INFO: [2/13] Processing ADA-USDT...
+[2026-02-23 22:16:39,737] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-23 22:16:39,737] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:16:39,737] INFO: [3/13] Processing ARB-USDT...
+[2026-02-23 22:16:39,760] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-23 22:16:39,760] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-23 22:16:39,760] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-23 22:16:39,795] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-23 22:16:39,795] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:16:39,795] INFO: [5/13] Processing BNB-USDT...
+[2026-02-23 22:16:39,830] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-23 22:16:39,830] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:16:39,830] INFO: [6/13] Processing BTC-USDT...
+[2026-02-23 22:16:39,865] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-23 22:16:39,865] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:16:39,865] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-23 22:16:39,904] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-23 22:16:39,904] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:16:39,904] INFO: [8/13] Processing ETH-USDT...
+[2026-02-23 22:16:39,940] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-23 22:16:39,940] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:16:39,940] INFO: [9/13] Processing LDO-USDT...
+[2026-02-23 22:16:39,966] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-23 22:16:39,966] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-23 22:16:39,966] INFO: [10/13] Processing LINK-USDT...
+[2026-02-23 22:16:40,002] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-23 22:16:40,002] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:16:40,002] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-23 22:16:40,059] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-23 22:16:40,059] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-23 22:16:40,059] INFO: [12/13] Processing SOL-USDT...
+[2026-02-23 22:16:40,093] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-23 22:16:40,094] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-23 22:16:40,094] INFO: [13/13] Processing UNI-USDT...
+[2026-02-23 22:16:40,127] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-23 22:16:40,127] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:16:40,127] INFO: 
+[2026-02-23 22:16:40,127] INFO: ================================================================================
+[2026-02-23 22:16:40,127] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-23 22:16:40,127] INFO: ================================================================================
+[2026-02-23 22:16:40,127] INFO: Total assets attempted: 13
+[2026-02-23 22:16:40,127] INFO: Successfully processed:  13
+[2026-02-23 22:16:40,127] INFO: Failed:                  0
+[2026-02-23 22:16:40,127] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-23 22:16:40,127] INFO: Total rows across all assets: 24,813
+[2026-02-23 22:16:40,127] INFO: ================================================================================
+[2026-02-23 22:16:40,127] INFO: 
+[2026-02-23 22:16:40,127] INFO: ================================================================================
+[2026-02-23 22:16:40,127] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-23 22:16:40,127] INFO: ================================================================================
+[2026-02-23 22:16:40,150] INFO: Stacked shape: 24,813 rows x 37 columns
+[2026-02-23 22:16:40,151] INFO: 
+[2026-02-23 22:16:40,151] INFO: ================================================================================
+[2026-02-23 22:16:40,151] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-23 22:16:40,151] INFO: ================================================================================
+[2026-02-23 22:27:39,204] INFO: Found 13 aggregates parquet files
+[2026-02-23 22:27:39,205] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 22:27:39,205] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 22:27:39,230] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,232] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,234] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,235] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,238] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,241] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,244] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,247] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,249] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,250] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,252] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,255] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,257] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:39,257] INFO: ================================================================================
+[2026-02-23 22:27:39,257] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-23 22:27:39,257] INFO: ================================================================================
+[2026-02-23 22:27:39,257] INFO: 
+[2026-02-23 22:27:39,257] INFO: ================================================================================
+[2026-02-23 22:27:39,257] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-23 22:27:39,257] INFO: ================================================================================
+[2026-02-23 22:27:39,257] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-23 22:27:39,300] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-23 22:27:39,300] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-23 22:27:39,300] INFO: [2/13] Processing ADA-USDT...
+[2026-02-23 22:27:39,338] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:39,338] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:39,339] INFO: [3/13] Processing ARB-USDT...
+[2026-02-23 22:27:39,364] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-23 22:27:39,364] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-23 22:27:39,364] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-23 22:27:39,399] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-23 22:27:39,399] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:27:39,399] INFO: [5/13] Processing BNB-USDT...
+[2026-02-23 22:27:39,438] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-23 22:27:39,438] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:27:39,438] INFO: [6/13] Processing BTC-USDT...
+[2026-02-23 22:27:39,480] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:39,480] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:39,480] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-23 22:27:39,520] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:39,520] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:39,520] INFO: [8/13] Processing ETH-USDT...
+[2026-02-23 22:27:39,560] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:39,560] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:39,560] INFO: [9/13] Processing LDO-USDT...
+[2026-02-23 22:27:39,588] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-23 22:27:39,588] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-23 22:27:39,589] INFO: [10/13] Processing LINK-USDT...
+[2026-02-23 22:27:39,629] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-23 22:27:39,629] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:27:39,629] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-23 22:27:39,691] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-23 22:27:39,691] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-23 22:27:39,691] INFO: [12/13] Processing SOL-USDT...
+[2026-02-23 22:27:39,728] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-23 22:27:39,728] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-23 22:27:39,728] INFO: [13/13] Processing UNI-USDT...
+[2026-02-23 22:27:39,764] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-23 22:27:39,764] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:27:39,764] INFO: 
+[2026-02-23 22:27:39,764] INFO: ================================================================================
+[2026-02-23 22:27:39,764] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-23 22:27:39,764] INFO: ================================================================================
+[2026-02-23 22:27:39,764] INFO: Total assets attempted: 13
+[2026-02-23 22:27:39,764] INFO: Successfully processed:  13
+[2026-02-23 22:27:39,764] INFO: Failed:                  0
+[2026-02-23 22:27:39,764] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-23 22:27:39,764] INFO: Total rows across all assets: 24,813
+[2026-02-23 22:27:39,764] INFO: ================================================================================
+[2026-02-23 22:27:39,764] INFO: 
+[2026-02-23 22:27:39,764] INFO: ================================================================================
+[2026-02-23 22:27:39,764] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-23 22:27:39,765] INFO: ================================================================================
+[2026-02-23 22:27:39,779] INFO: Stacked shape: 24,813 rows x 37 columns
+[2026-02-23 22:27:39,779] INFO: 
+[2026-02-23 22:27:39,779] INFO: ================================================================================
+[2026-02-23 22:27:39,779] INFO: STEP 7: CROSS-ASSET FEATURES
+[2026-02-23 22:27:39,779] INFO: ================================================================================
+[2026-02-23 22:27:40,062] INFO: Cross-asset features added: rolling_correlation_to_btc_30d, rolling_beta_to_btc_60d, correlation_change_7d, pca_pc1_explained_variance, average_pairwise_correlation
+[2026-02-23 22:27:40,062] INFO: 
+[2026-02-23 22:27:40,062] INFO: ================================================================================
+[2026-02-23 22:27:40,062] INFO: STEP 8: TIME-BASED SPLITS
+[2026-02-23 22:27:40,062] INFO: ================================================================================
+[2026-02-23 22:27:40,111] INFO: Train split (2020-2022): 10,700 rows
+[2026-02-23 22:27:40,112] INFO: Validation split (2023): 4,631 rows
+[2026-02-23 22:27:40,113] INFO: Test split (2024): 4,758 rows
+[2026-02-23 22:27:40,113] INFO: Holdout split (2025): 4,720 rows
+[2026-02-23 22:27:40,113] INFO: 
+[2026-02-23 22:27:40,113] INFO: ================================================================================
+[2026-02-23 22:27:40,113] INFO: STEP 9: SAVE OUTPUTS
+[2026-02-23 22:27:40,113] INFO: ================================================================================
+[2026-02-23 22:27:40,246] INFO: Saved: /home/rushi/crypto/phase_2/data/features/train_features_2020_2022.parquet
+[2026-02-23 22:27:40,246] INFO: Saved: /home/rushi/crypto/phase_2/data/features/val_features_2023.parquet
+[2026-02-23 22:27:40,246] INFO: Saved: /home/rushi/crypto/phase_2/data/features/test_features_2024.parquet
+[2026-02-23 22:27:40,246] INFO: Saved: /home/rushi/crypto/phase_2/data/features/holdout_features_2025.parquet
+[2026-02-23 22:27:40,246] INFO: 
+[2026-02-23 22:27:40,246] INFO: ================================================================================
+[2026-02-23 22:27:40,246] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-23 22:27:40,246] INFO: ================================================================================
+[2026-02-23 22:27:59,178] INFO: Found 13 aggregates parquet files
+[2026-02-23 22:27:59,178] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 22:27:59,178] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 22:27:59,179] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 22:27:59,179] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 22:27:59,204] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,206] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,209] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,212] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,214] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,217] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,219] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,221] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,223] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,225] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,228] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,230] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,233] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:27:59,233] INFO: ================================================================================
+[2026-02-23 22:27:59,233] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-23 22:27:59,233] INFO: ================================================================================
+[2026-02-23 22:27:59,233] INFO: 
+[2026-02-23 22:27:59,233] INFO: ================================================================================
+[2026-02-23 22:27:59,233] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-23 22:27:59,233] INFO: ================================================================================
+[2026-02-23 22:27:59,233] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-23 22:27:59,276] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-23 22:27:59,276] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-23 22:27:59,276] INFO: [2/13] Processing ADA-USDT...
+[2026-02-23 22:27:59,319] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:59,319] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:59,319] INFO: [3/13] Processing ARB-USDT...
+[2026-02-23 22:27:59,345] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-23 22:27:59,345] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-23 22:27:59,345] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-23 22:27:59,384] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-23 22:27:59,384] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:27:59,384] INFO: [5/13] Processing BNB-USDT...
+[2026-02-23 22:27:59,427] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-23 22:27:59,427] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:27:59,427] INFO: [6/13] Processing BTC-USDT...
+[2026-02-23 22:27:59,467] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:59,467] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:59,467] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-23 22:27:59,508] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:59,508] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:59,508] INFO: [8/13] Processing ETH-USDT...
+[2026-02-23 22:27:59,549] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-23 22:27:59,550] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:27:59,550] INFO: [9/13] Processing LDO-USDT...
+[2026-02-23 22:27:59,580] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-23 22:27:59,580] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-23 22:27:59,580] INFO: [10/13] Processing LINK-USDT...
+[2026-02-23 22:27:59,619] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-23 22:27:59,620] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:27:59,620] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-23 22:27:59,681] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-23 22:27:59,682] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-23 22:27:59,682] INFO: [12/13] Processing SOL-USDT...
+[2026-02-23 22:27:59,719] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-23 22:27:59,719] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-23 22:27:59,719] INFO: [13/13] Processing UNI-USDT...
+[2026-02-23 22:27:59,757] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-23 22:27:59,757] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:27:59,757] INFO: 
+[2026-02-23 22:27:59,757] INFO: ================================================================================
+[2026-02-23 22:27:59,757] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-23 22:27:59,757] INFO: ================================================================================
+[2026-02-23 22:27:59,757] INFO: Total assets attempted: 13
+[2026-02-23 22:27:59,757] INFO: Successfully processed:  13
+[2026-02-23 22:27:59,757] INFO: Failed:                  0
+[2026-02-23 22:27:59,757] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-23 22:27:59,757] INFO: Total rows across all assets: 24,813
+[2026-02-23 22:27:59,757] INFO: ================================================================================
+[2026-02-23 22:27:59,757] INFO: 
+[2026-02-23 22:27:59,757] INFO: ================================================================================
+[2026-02-23 22:27:59,757] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-23 22:27:59,757] INFO: ================================================================================
+[2026-02-23 22:27:59,773] INFO: Stacked shape: 24,813 rows x 37 columns
+[2026-02-23 22:27:59,773] INFO: 
+[2026-02-23 22:27:59,773] INFO: ================================================================================
+[2026-02-23 22:27:59,773] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-23 22:27:59,773] INFO: ================================================================================
+[2026-02-23 22:32:49,171] INFO: Found 13 aggregates parquet files
+[2026-02-23 22:32:49,171] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-23 22:32:49,171] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-23 22:32:49,195] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,197] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,199] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,201] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,204] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,206] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,209] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,211] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,213] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,215] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,217] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,219] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,220] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-23 22:32:49,220] INFO: ================================================================================
+[2026-02-23 22:32:49,221] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-23 22:32:49,221] INFO: ================================================================================
+[2026-02-23 22:32:49,221] INFO: 
+[2026-02-23 22:32:49,221] INFO: ================================================================================
+[2026-02-23 22:32:49,221] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-23 22:32:49,221] INFO: ================================================================================
+[2026-02-23 22:32:49,221] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-23 22:32:49,267] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-23 22:32:49,267] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-23 22:32:49,267] INFO: [2/13] Processing ADA-USDT...
+[2026-02-23 22:32:49,305] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-23 22:32:49,305] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:32:49,305] INFO: [3/13] Processing ARB-USDT...
+[2026-02-23 22:32:49,330] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-23 22:32:49,330] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-23 22:32:49,330] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-23 22:32:49,364] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-23 22:32:49,364] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:32:49,364] INFO: [5/13] Processing BNB-USDT...
+[2026-02-23 22:32:49,401] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-23 22:32:49,401] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:32:49,401] INFO: [6/13] Processing BTC-USDT...
+[2026-02-23 22:32:49,437] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-23 22:32:49,437] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:32:49,437] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-23 22:32:49,474] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-23 22:32:49,475] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:32:49,475] INFO: [8/13] Processing ETH-USDT...
+[2026-02-23 22:32:49,511] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-23 22:32:49,512] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-23 22:32:49,512] INFO: [9/13] Processing LDO-USDT...
+[2026-02-23 22:32:49,539] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-23 22:32:49,539] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-23 22:32:49,539] INFO: [10/13] Processing LINK-USDT...
+[2026-02-23 22:32:49,575] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-23 22:32:49,575] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-23 22:32:49,575] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-23 22:32:49,633] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-23 22:32:49,633] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-23 22:32:49,633] INFO: [12/13] Processing SOL-USDT...
+[2026-02-23 22:32:49,667] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-23 22:32:49,668] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-23 22:32:49,668] INFO: [13/13] Processing UNI-USDT...
+[2026-02-23 22:32:49,700] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-23 22:32:49,700] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-23 22:32:49,700] INFO: 
+[2026-02-23 22:32:49,700] INFO: ================================================================================
+[2026-02-23 22:32:49,700] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-23 22:32:49,700] INFO: ================================================================================
+[2026-02-23 22:32:49,700] INFO: Total assets attempted: 13
+[2026-02-23 22:32:49,700] INFO: Successfully processed:  13
+[2026-02-23 22:32:49,700] INFO: Failed:                  0
+[2026-02-23 22:32:49,700] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-23 22:32:49,700] INFO: Total rows across all assets: 24,813
+[2026-02-23 22:32:49,700] INFO: ================================================================================
+[2026-02-23 22:32:49,701] INFO: 
+[2026-02-23 22:32:49,701] INFO: ================================================================================
+[2026-02-23 22:32:49,701] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-23 22:32:49,701] INFO: ================================================================================
+[2026-02-23 22:32:49,715] INFO: Stacked shape: 24,813 rows x 37 columns
+[2026-02-23 22:32:49,716] INFO: 
+[2026-02-23 22:32:49,716] INFO: ================================================================================
+[2026-02-23 22:32:49,716] INFO: STEP 7: CROSS-ASSET FEATURES
+[2026-02-23 22:32:49,716] INFO: ================================================================================
+[2026-02-23 22:32:49,842] INFO: Cross-asset features added: rolling_correlation_to_btc_30d, rolling_beta_to_btc_60d, correlation_change_7d, pca_pc1_explained_variance, average_pairwise_correlation
+[2026-02-23 22:32:49,842] INFO: 
+[2026-02-23 22:32:49,842] INFO: ================================================================================
+[2026-02-23 22:32:49,842] INFO: STEP 8: TIME-BASED SPLITS
+[2026-02-23 22:32:49,842] INFO: ================================================================================
+[2026-02-23 22:32:49,861] INFO: Train split (2020-2022): 10,700 rows
+[2026-02-23 22:32:49,861] INFO: Validation split (2023): 4,631 rows
+[2026-02-23 22:32:49,861] INFO: Test split (2024): 4,758 rows
+[2026-02-23 22:32:49,861] INFO: Holdout split (2025): 4,720 rows
+[2026-02-23 22:32:49,861] INFO: 
+[2026-02-23 22:32:49,861] INFO: ================================================================================
+[2026-02-23 22:32:49,861] INFO: STEP 9: SAVE OUTPUTS
+[2026-02-23 22:32:49,861] INFO: ================================================================================
+[2026-02-23 22:32:49,984] INFO: Saved: /home/rushi/crypto/phase_2/data/features/train_features_2020_2022.parquet
+[2026-02-23 22:32:49,984] INFO: Saved: /home/rushi/crypto/phase_2/data/features/val_features_2023.parquet
+[2026-02-23 22:32:49,984] INFO: Saved: /home/rushi/crypto/phase_2/data/features/test_features_2024.parquet
+[2026-02-23 22:32:49,984] INFO: Saved: /home/rushi/crypto/phase_2/data/features/holdout_features_2025.parquet
+[2026-02-23 22:32:49,985] INFO: 
+[2026-02-23 22:32:49,985] INFO: ================================================================================
+[2026-02-23 22:32:49,985] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-23 22:32:49,985] INFO: ================================================================================
+[2026-02-25 15:16:41,390] INFO: Found 13 aggregates parquet files
+[2026-02-25 15:16:41,390] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-25 15:16:41,391] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-25 15:16:41,392] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-25 15:16:41,392] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-25 15:16:41,392] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-25 15:16:41,392] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-25 15:16:41,392] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-25 15:16:41,392] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-25 15:16:41,490] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,493] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,496] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,501] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,507] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,512] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,516] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,519] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,522] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,525] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,527] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,529] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,533] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:16:41,533] INFO: ================================================================================
+[2026-02-25 15:16:41,534] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-25 15:16:41,534] INFO: ================================================================================
+[2026-02-25 15:16:41,534] INFO: 
+[2026-02-25 15:16:41,534] INFO: ================================================================================
+[2026-02-25 15:16:41,534] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-25 15:16:41,534] INFO: ================================================================================
+[2026-02-25 15:16:41,534] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-25 15:16:41,609] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-25 15:16:41,609] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-25 15:16:41,609] INFO: [2/13] Processing ADA-USDT...
+[2026-02-25 15:16:41,656] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-25 15:16:41,656] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:16:41,656] INFO: [3/13] Processing ARB-USDT...
+[2026-02-25 15:16:41,692] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-25 15:16:41,692] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-25 15:16:41,692] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-25 15:16:41,737] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-25 15:16:41,737] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-25 15:16:41,737] INFO: [5/13] Processing BNB-USDT...
+[2026-02-25 15:16:41,795] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-25 15:16:41,795] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-25 15:16:41,796] INFO: [6/13] Processing BTC-USDT...
+[2026-02-25 15:16:41,845] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-25 15:16:41,845] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:16:41,845] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-25 15:16:41,900] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-25 15:16:41,900] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:16:41,900] INFO: [8/13] Processing ETH-USDT...
+[2026-02-25 15:16:41,939] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-25 15:16:41,940] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:16:41,940] INFO: [9/13] Processing LDO-USDT...
+[2026-02-25 15:16:41,974] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-25 15:16:41,974] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-25 15:16:41,974] INFO: [10/13] Processing LINK-USDT...
+[2026-02-25 15:16:42,018] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-25 15:16:42,018] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-25 15:16:42,018] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-25 15:16:42,092] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-25 15:16:42,092] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-25 15:16:42,092] INFO: [12/13] Processing SOL-USDT...
+[2026-02-25 15:16:42,130] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-25 15:16:42,130] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-25 15:16:42,130] INFO: [13/13] Processing UNI-USDT...
+[2026-02-25 15:16:42,170] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-25 15:16:42,170] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-25 15:16:42,170] INFO: 
+[2026-02-25 15:16:42,170] INFO: ================================================================================
+[2026-02-25 15:16:42,170] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-25 15:16:42,170] INFO: ================================================================================
+[2026-02-25 15:16:42,170] INFO: Total assets attempted: 13
+[2026-02-25 15:16:42,170] INFO: Successfully processed:  13
+[2026-02-25 15:16:42,170] INFO: Failed:                  0
+[2026-02-25 15:16:42,170] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-25 15:16:42,170] INFO: Total rows across all assets: 24,813
+[2026-02-25 15:16:42,170] INFO: ================================================================================
+[2026-02-25 15:16:42,170] INFO: 
+[2026-02-25 15:16:42,170] INFO: ================================================================================
+[2026-02-25 15:16:42,170] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-25 15:16:42,170] INFO: ================================================================================
+[2026-02-25 15:16:42,195] INFO: Stacked shape: 24,813 rows x 37 columns
+[2026-02-25 15:16:42,196] INFO: 
+[2026-02-25 15:16:42,196] INFO: ================================================================================
+[2026-02-25 15:16:42,196] INFO: STEP 7: CROSS-ASSET FEATURES
+[2026-02-25 15:16:42,196] INFO: ================================================================================
+[2026-02-25 15:16:42,424] INFO: Cross-asset features added: rolling_correlation_to_btc_30d, rolling_beta_to_btc_60d, correlation_change_7d, pca_pc1_explained_variance, average_pairwise_correlation
+[2026-02-25 15:16:42,424] INFO: 
+[2026-02-25 15:16:42,424] INFO: ================================================================================
+[2026-02-25 15:16:42,425] INFO: STEP 8: TIME-BASED SPLITS
+[2026-02-25 15:16:42,425] INFO: ================================================================================
+[2026-02-25 15:16:42,453] INFO: Train split (2020-2022): 10,700 rows
+[2026-02-25 15:16:42,453] INFO: Validation split (2023): 4,631 rows
+[2026-02-25 15:16:42,453] INFO: Test split (2024): 4,758 rows
+[2026-02-25 15:16:42,454] INFO: Holdout split (2025): 4,720 rows
+[2026-02-25 15:16:42,454] INFO: 
+[2026-02-25 15:16:42,454] INFO: ================================================================================
+[2026-02-25 15:16:42,454] INFO: STEP 9: SAVE OUTPUTS
+[2026-02-25 15:16:42,454] INFO: ================================================================================
+[2026-02-25 15:16:42,589] INFO: Saved: /home/rushi/crypto/phase_2/data/features/train_features_2020_2022.parquet
+[2026-02-25 15:16:42,589] INFO: Saved: /home/rushi/crypto/phase_2/data/features/val_features_2023.parquet
+[2026-02-25 15:16:42,589] INFO: Saved: /home/rushi/crypto/phase_2/data/features/test_features_2024.parquet
+[2026-02-25 15:16:42,589] INFO: Saved: /home/rushi/crypto/phase_2/data/features/holdout_features_2025.parquet
+[2026-02-25 15:16:42,590] INFO: Report saved to: /home/rushi/crypto/phase_2/data/features/features_report.md
+[2026-02-25 15:16:42,590] INFO: 
+[2026-02-25 15:16:42,590] INFO: ================================================================================
+[2026-02-25 15:16:42,590] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-25 15:16:42,590] INFO: ================================================================================
+[2026-02-25 15:18:31,592] INFO: Found 13 aggregates parquet files
+[2026-02-25 15:18:31,592] INFO: Aggregates file: AAVE-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: ADA-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: ARB-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: AVAX-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: BNB-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: BTC-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: DOGE-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: ETH-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: LDO-USDT_daily.parquet
+[2026-02-25 15:18:31,592] INFO: Aggregates file: LINK-USDT_daily.parquet
+[2026-02-25 15:18:31,593] INFO: Aggregates file: SHIB-USDT_daily.parquet
+[2026-02-25 15:18:31,593] INFO: Aggregates file: SOL-USDT_daily.parquet
+[2026-02-25 15:18:31,593] INFO: Aggregates file: UNI-USDT_daily.parquet
+[2026-02-25 15:18:31,593] INFO: Asset Universe (13): ['AAVE-USDT', 'ADA-USDT', 'ARB-USDT', 'AVAX-USDT', 'BNB-USDT', 'BTC-USDT', 'DOGE-USDT', 'ETH-USDT', 'LDO-USDT', 'LINK-USDT', 'SHIB-USDT', 'SOL-USDT', 'UNI-USDT']
+[2026-02-25 15:18:31,614] INFO: Loaded AAVE-USDT: 1891 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,616] INFO: Loaded ADA-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,618] INFO: Loaded ARB-USDT: 987 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,620] INFO: Loaded AVAX-USDT: 1914 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,622] INFO: Loaded BNB-USDT: 2175 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,624] INFO: Loaded BTC-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,626] INFO: Loaded DOGE-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,628] INFO: Loaded ETH-USDT: 2191 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,630] INFO: Loaded LDO-USDT: 1329 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,632] INFO: Loaded LINK-USDT: 2176 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,634] INFO: Loaded SHIB-USDT: 1691 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,635] INFO: Loaded SOL-USDT: 1967 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,637] INFO: Loaded UNI-USDT: 1919 rows, columns=['date', 'open', 'high', 'low', 'close', 'volume', 'num_candles']
+[2026-02-25 15:18:31,637] INFO: ================================================================================
+[2026-02-25 15:18:31,637] INFO: CRYPTO REGIME-AWARE TRADING - FEATURE ENGINEERING
+[2026-02-25 15:18:31,637] INFO: ================================================================================
+[2026-02-25 15:18:31,637] INFO: 
+[2026-02-25 15:18:31,637] INFO: ================================================================================
+[2026-02-25 15:18:31,637] INFO: STEP 5: CALCULATING SINGLE-ASSET FEATURES
+[2026-02-25 15:18:31,637] INFO: ================================================================================
+[2026-02-25 15:18:31,637] INFO: [1/13] Processing AAVE-USDT...
+[2026-02-25 15:18:31,683] INFO:   ✅ AAVE-USDT: 1891 rows, 30 features added
+[2026-02-25 15:18:31,683] INFO:      NaN percentage: 1.28% (expected due to rolling windows)
+[2026-02-25 15:18:31,683] INFO: [2/13] Processing ADA-USDT...
+[2026-02-25 15:18:31,719] INFO:   ✅ ADA-USDT: 2191 rows, 30 features added
+[2026-02-25 15:18:31,720] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:18:31,720] INFO: [3/13] Processing ARB-USDT...
+[2026-02-25 15:18:31,744] INFO:   ✅ ARB-USDT: 987 rows, 30 features added
+[2026-02-25 15:18:31,744] INFO:      NaN percentage: 2.46% (expected due to rolling windows)
+[2026-02-25 15:18:31,744] INFO: [4/13] Processing AVAX-USDT...
+[2026-02-25 15:18:31,779] INFO:   ✅ AVAX-USDT: 1914 rows, 30 features added
+[2026-02-25 15:18:31,779] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-25 15:18:31,779] INFO: [5/13] Processing BNB-USDT...
+[2026-02-25 15:18:31,816] INFO:   ✅ BNB-USDT: 2175 rows, 30 features added
+[2026-02-25 15:18:31,816] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-25 15:18:31,816] INFO: [6/13] Processing BTC-USDT...
+[2026-02-25 15:18:31,852] INFO:   ✅ BTC-USDT: 2191 rows, 30 features added
+[2026-02-25 15:18:31,852] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:18:31,852] INFO: [7/13] Processing DOGE-USDT...
+[2026-02-25 15:18:31,888] INFO:   ✅ DOGE-USDT: 2191 rows, 30 features added
+[2026-02-25 15:18:31,888] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:18:31,888] INFO: [8/13] Processing ETH-USDT...
+[2026-02-25 15:18:31,929] INFO:   ✅ ETH-USDT: 2191 rows, 30 features added
+[2026-02-25 15:18:31,929] INFO:      NaN percentage: 1.11% (expected due to rolling windows)
+[2026-02-25 15:18:31,929] INFO: [9/13] Processing LDO-USDT...
+[2026-02-25 15:18:31,957] INFO:   ✅ LDO-USDT: 1329 rows, 30 features added
+[2026-02-25 15:18:31,957] INFO:      NaN percentage: 1.83% (expected due to rolling windows)
+[2026-02-25 15:18:31,957] INFO: [10/13] Processing LINK-USDT...
+[2026-02-25 15:18:31,993] INFO:   ✅ LINK-USDT: 2176 rows, 30 features added
+[2026-02-25 15:18:31,993] INFO:      NaN percentage: 1.12% (expected due to rolling windows)
+[2026-02-25 15:18:31,993] INFO: [11/13] Processing SHIB-USDT...
+[2026-02-25 15:18:32,048] INFO:   ✅ SHIB-USDT: 1691 rows, 30 features added
+[2026-02-25 15:18:32,048] INFO:      NaN percentage: 1.44% (expected due to rolling windows)
+[2026-02-25 15:18:32,048] INFO: [12/13] Processing SOL-USDT...
+[2026-02-25 15:18:32,083] INFO:   ✅ SOL-USDT: 1967 rows, 30 features added
+[2026-02-25 15:18:32,083] INFO:      NaN percentage: 1.24% (expected due to rolling windows)
+[2026-02-25 15:18:32,083] INFO: [13/13] Processing UNI-USDT...
+[2026-02-25 15:18:32,116] INFO:   ✅ UNI-USDT: 1919 rows, 30 features added
+[2026-02-25 15:18:32,116] INFO:      NaN percentage: 1.27% (expected due to rolling windows)
+[2026-02-25 15:18:32,116] INFO: 
+[2026-02-25 15:18:32,116] INFO: ================================================================================
+[2026-02-25 15:18:32,116] INFO: FEATURE CALCULATION SUMMARY
+[2026-02-25 15:18:32,116] INFO: ================================================================================
+[2026-02-25 15:18:32,116] INFO: Total assets attempted: 13
+[2026-02-25 15:18:32,116] INFO: Successfully processed:  13
+[2026-02-25 15:18:32,116] INFO: Failed:                  0
+[2026-02-25 15:18:32,116] INFO: ✅ ALL ASSETS PROCESSED SUCCESSFULLY
+[2026-02-25 15:18:32,116] INFO: Total rows across all assets: 24,813
+[2026-02-25 15:18:32,116] INFO: ================================================================================
+[2026-02-25 15:18:32,116] INFO: 
+[2026-02-25 15:18:32,117] INFO: ================================================================================
+[2026-02-25 15:18:32,117] INFO: STEP 6: STACKING TO LONG FORMAT
+[2026-02-25 15:18:32,117] INFO: ================================================================================
+[2026-02-25 15:18:32,133] INFO: Stacked shape: 24,813 rows x 37 columns
+[2026-02-25 15:18:32,133] INFO: 
+[2026-02-25 15:18:32,134] INFO: ================================================================================
+[2026-02-25 15:18:32,134] INFO: STEP 7: CROSS-ASSET FEATURES
+[2026-02-25 15:18:32,134] INFO: ================================================================================
+[2026-02-25 15:18:32,260] INFO: Cross-asset features added: rolling_correlation_to_btc_30d, rolling_beta_to_btc_60d, correlation_change_7d, pca_pc1_explained_variance, average_pairwise_correlation
+[2026-02-25 15:18:32,261] INFO: 
+[2026-02-25 15:18:32,261] INFO: ================================================================================
+[2026-02-25 15:18:32,261] INFO: STEP 8: TIME-BASED SPLITS
+[2026-02-25 15:18:32,261] INFO: ================================================================================
+[2026-02-25 15:18:32,278] INFO: Train split (2020-2022): 10,700 rows
+[2026-02-25 15:18:32,278] INFO: Validation split (2023): 4,631 rows
+[2026-02-25 15:18:32,278] INFO: Test split (2024): 4,758 rows
+[2026-02-25 15:18:32,278] INFO: Holdout split (2025): 4,720 rows
+[2026-02-25 15:18:32,278] INFO: 
+[2026-02-25 15:18:32,278] INFO: ================================================================================
+[2026-02-25 15:18:32,278] INFO: STEP 9: SAVE OUTPUTS
+[2026-02-25 15:18:32,278] INFO: ================================================================================
+[2026-02-25 15:18:32,379] INFO: Saved: /home/rushi/crypto/phase_2/data/features/train_features_2020_2022.parquet
+[2026-02-25 15:18:32,380] INFO: Saved: /home/rushi/crypto/phase_2/data/features/val_features_2023.parquet
+[2026-02-25 15:18:32,380] INFO: Saved: /home/rushi/crypto/phase_2/data/features/test_features_2024.parquet
+[2026-02-25 15:18:32,380] INFO: Saved: /home/rushi/crypto/phase_2/data/features/holdout_features_2025.parquet
+[2026-02-25 15:18:32,380] INFO: Report saved to: /home/rushi/crypto/phase_2/data/features/features_report.md
+[2026-02-25 15:18:32,380] INFO: 
+[2026-02-25 15:18:32,380] INFO: ================================================================================
+[2026-02-25 15:18:32,380] INFO: FEATURE ENGINEERING COMPLETE
+[2026-02-25 15:18:32,380] INFO: ================================================================================

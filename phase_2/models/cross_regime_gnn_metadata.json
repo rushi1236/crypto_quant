@@ -1,0 +1,76 @@
+{
+  "generated_at": "2026-03-11 20:09:21",
+  "feature_cols": [
+    "rolling_correlation_to_btc_30d",
+    "rolling_beta_to_btc_60d",
+    "correlation_change_7d",
+    "average_pairwise_correlation"
+  ],
+  "selected_feature_payload": {
+    "features": [
+      "rolling_correlation_to_btc_30d",
+      "rolling_beta_to_btc_60d",
+      "correlation_change_7d",
+      "average_pairwise_correlation"
+    ],
+    "selection_method": "use_all_cross_asset_features",
+    "num_candidates": 4,
+    "note": "Cross-sectional features define the regime, no selection needed"
+  },
+  "ticker_universe": [
+    "AAVE-USDT",
+    "ADA-USDT",
+    "ARB-USDT",
+    "AVAX-USDT",
+    "BNB-USDT",
+    "BTC-USDT",
+    "DOGE-USDT",
+    "ETH-USDT",
+    "LDO-USDT",
+    "LINK-USDT",
+    "SHIB-USDT",
+    "SOL-USDT",
+    "UNI-USDT"
+  ],
+  "num_nodes": 13,
+  "num_classes": 3,
+  "state_names": [
+    "divergent",
+    "neutral",
+    "convergent"
+  ],
+  "edge_threshold": 0.3,
+  "graph_construction_note": "Adjacency approximated with abs cosine similarity over selected cross features.",
+  "class_weights": {
+    "divergent": 1.324393391609192,
+    "neutral": 0.6817883253097534,
+    "convergent": 1.2850061655044556
+  },
+  "standardizer_mean": {
+    "rolling_correlation_to_btc_30d": 0.7363497731724847,
+    "rolling_beta_to_btc_60d": 1.1296412308936201,
+    "correlation_change_7d": 0.0027185156269359063,
+    "average_pairwise_correlation": 0.6502671013786842
+  },
+  "standardizer_std": {
+    "rolling_correlation_to_btc_30d": 0.22467182171640082,
+    "rolling_beta_to_btc_60d": 0.338770410634346,
+    "correlation_change_7d": 0.09887998934302003,
+    "average_pairwise_correlation": 0.18834287195894253
+  },
+  "training_args": {
+    "epochs": 100,
+    "batch_size": 16,
+    "learning_rate": 0.001,
+    "patience": 10,
+    "seed": 42
+  },
+  "graph_counts": {
+    "train": 1037,
+    "val": 365,
+    "test": 366,
+    "holdout": 363
+  },
+  "best_epoch": 20,
+  "best_val_accuracy": 0.9780821917808219
+}

@@ -1,0 +1,252 @@
+================================================================================
+CRYPTO VOLATILITY BACKTESTING - PHASE 1 FINAL STEP
+================================================================================
+
+Loading trained LightGBM model...
+✓ Model loaded with 29 features
+
+Loading feature sets...
+✓ Loaded 1095 feature rows for 2024
+
+Loading price data for backtesting...
+✓ Loaded 1098 price rows
+✓ Calculated daily returns
+
+================================================================================
+RUNNING BACKTESTS...
+================================================================================
+
+Weekly Rebalancing:
+
+  Running equal_weight (W)...
+
+  Running inverse_vol (W)...
+
+  Running momentum_inverse_vol (W)...
+
+  Running btc_only (W)...
+
+Monthly Rebalancing:
+
+  Running equal_weight (M)...
+
+  Running inverse_vol (M)...
+
+  Running momentum_inverse_vol (M)...
+
+  Running btc_only (M)...
+
+================================================================================
+OUTPUT TEMPLATE 2: CRYPTO MARKETS BACKTEST
+================================================================================
+
+BACKTESTING RESULTS - MULTIPLE STRATEGIES (CRYPTO MARKETS)
+================================================================================
+
+Universe: 3 Major Cryptocurrencies
+Assets: BTC-USD (Bitcoin), ETH-USD (Ethereum), SOL-USD (Solana)
+
+Time Period:
+  Backtesting: 2024-01-01 to 2024-12-31
+  Capital: $10,000 (initial)
+  Transaction costs: 0.1% per trade
+
+================================================================================
+BACKTEST RESULTS - 2024 TEST PERIOD
+================================================================================
+
+================================================================================
+WEEKLY REBALANCING RESULTS
+================================================================================
+
+Equal Weight:
+  Starting Capital:        $10,000
+  Ending Capital:          $18,976.42
+  --------------------------------------------------
+  Total Return:            +89.76%
+  Annualized Return:       89.76%
+  Volatility (annual):     55.23%
+  Sharpe Ratio:            1.44
+  Max Drawdown:            -31.33%
+  Max Drawdown Duration:   363 days
+  --------------------------------------------------
+  Win Rate (daily):        53.2%
+  Average Win:             +2.29%
+  Average Loss:            -2.14%
+  --------------------------------------------------
+  Total Trades:            159
+  Transaction Costs Paid:  $37.86
+
+Inverse Vol:
+  Starting Capital:        $10,000
+  Ending Capital:          $19,025.81
+  --------------------------------------------------
+  Total Return:            +90.26%
+  Annualized Return:       90.26%
+  Volatility (annual):     52.04%
+  Sharpe Ratio:            1.50
+  Max Drawdown:            -33.67%
+  Max Drawdown Duration:   363 days
+  --------------------------------------------------
+  Win Rate (daily):        51.2%
+  Average Win:             +2.26%
+  Average Loss:            -1.93%
+  --------------------------------------------------
+  Total Trades:            159
+  Transaction Costs Paid:  $153.10
+
+Momentum Inverse Vol:
+  Starting Capital:        $10,000
+  Ending Capital:          $14,203.13
+  --------------------------------------------------
+  Total Return:            +42.03%
+  Annualized Return:       42.03%
+  Volatility (annual):     43.63%
+  Sharpe Ratio:            1.02
+  Max Drawdown:            -42.77%
+  Max Drawdown Duration:   344 days
+  --------------------------------------------------
+  Win Rate (daily):        31.5%
+  Average Win:             +2.47%
+  Average Loss:            -1.95%
+  --------------------------------------------------
+  Total Trades:            98
+  Transaction Costs Paid:  $286.33
+
+Btc Only:
+  Starting Capital:        $10,000
+  Ending Capital:          $21,801.87
+  --------------------------------------------------
+  Total Return:            +118.02%
+  Annualized Return:       118.02%
+  Volatility (annual):     48.90%
+  Sharpe Ratio:            1.84
+  Max Drawdown:            -26.30%
+  Max Drawdown Duration:   363 days
+  --------------------------------------------------
+  Win Rate (daily):        53.2%
+  Average Win:             +2.07%
+  Average Loss:            -1.82%
+  --------------------------------------------------
+  Total Trades:            1
+  Transaction Costs Paid:  $10.00
+
+================================================================================
+MONTHLY REBALANCING RESULTS
+================================================================================
+
+Equal Weight:
+  Starting Capital:        $10,000
+  Ending Capital:          $18,347.22
+  --------------------------------------------------
+  Total Return:            +83.47%
+  Annualized Return:       83.47%
+  Volatility (annual):     55.07%
+  Sharpe Ratio:            1.38
+  Max Drawdown:            -32.11%
+  Max Drawdown Duration:   363 days
+  --------------------------------------------------
+  Win Rate (daily):        52.1%
+  Average Win:             +2.32%
+  Average Loss:            -2.09%
+  --------------------------------------------------
+  Total Trades:            36
+  Transaction Costs Paid:  $18.59
+
+Inverse Vol:
+  Starting Capital:        $10,000
+  Ending Capital:          $18,450.51
+  --------------------------------------------------
+  Total Return:            +84.51%
+  Annualized Return:       84.51%
+  Volatility (annual):     52.28%
+  Sharpe Ratio:            1.43
+  Max Drawdown:            -31.44%
+  Max Drawdown Duration:   363 days
+  --------------------------------------------------
+  Win Rate (daily):        51.2%
+  Average Win:             +2.25%
+  Average Loss:            -1.94%
+  --------------------------------------------------
+  Total Trades:            36
+  Transaction Costs Paid:  $57.89
+
+Momentum Inverse Vol:
+  Starting Capital:        $10,000
+  Ending Capital:          $9,933.66
+  --------------------------------------------------
+  Total Return:            -0.66%
+  Annualized Return:       -0.66%
+  Volatility (annual):     44.36%
+  Sharpe Ratio:            0.20
+  Max Drawdown:            -44.57%
+  Max Drawdown Duration:   305 days
+  --------------------------------------------------
+  Win Rate (daily):        26.3%
+  Average Win:             +2.63%
+  Average Loss:            -2.02%
+  --------------------------------------------------
+  Total Trades:            23
+  Transaction Costs Paid:  $73.50
+
+Btc Only:
+  Starting Capital:        $10,000
+  Ending Capital:          $21,801.87
+  --------------------------------------------------
+  Total Return:            +118.02%
+  Annualized Return:       118.02%
+  Volatility (annual):     48.90%
+  Sharpe Ratio:            1.84
+  Max Drawdown:            -26.30%
+  Max Drawdown Duration:   363 days
+  --------------------------------------------------
+  Win Rate (daily):        53.2%
+  Average Win:             +2.07%
+  Average Loss:            -1.82%
+  --------------------------------------------------
+  Total Trades:            1
+  Transaction Costs Paid:  $10.00
+
+================================================================================
+COMPARISON TABLE - WEEKLY REBALANCING
+================================================================================
+
+Metric               | Equal-Weight |  Inverse Vol |  Momentum+IV |     BTC-Only
+--------------------------------------------------------------------------------
+Total Return %       |        89.76 |        90.26 |        42.03 |       118.02
+Sharpe Ratio         |         1.44 |         1.50 |         1.02 |         1.84
+Max DD %             |       -31.33 |       -33.67 |       -42.77 |       -26.30
+
+
+Best Return: BTC-Only (118.02%)
+Best Sharpe: BTC-Only (1.84)
+
+================================================================================
+KEY OBSERVATIONS
+================================================================================
+
+1. Did Momentum + Inverse Vol beat benchmarks?
+   vs BTC-only: -76.0% ✗ LOSS
+
+2. Did filtering work?
+   Sharpe improvement over naive inverse vol: -0.48
+   ✗ Filtering didn't help (2024 was strong across all assets)
+
+3. Transaction costs impact:
+   Weekly rebalancing costs: 2.86% of capital
+   ⚠ High - consider monthly rebalancing
+
+================================================================================
+PHASE 1 COMPLETE ✓
+================================================================================
+
+You've successfully:
+  1. ✓ Built train/val/test/hold splits
+  2. ✓ Engineered 28 features
+  3. ✓ Trained 3 models (GARCH, HAR-V, LightGBM)
+  4. ✓ Backtested 4 strategies on real crypto data
+  5. ✓ Learned why inverse vol fails in momentum markets
+
+Ready for Phase 2: Advanced techniques, walk-forward analysis, ensembles.
+
+(myenv311) rushi@kali-machine:~/Documents/ML/crypto/scripts$ 
